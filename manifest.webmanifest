@@ -1,13 +1,36 @@
 {
-  "name": "Mana Bhasha – Learn Telugu",
-  "short_name": "మన భాష",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#fff8ef",
-  "theme_color": "#ff7a59",
-  "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
-  ]
+ "name": "Mana Bhasha – Learn Telugu",
+ "short_name": "మన భాష",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#fff8ef",
+ "theme_color": "#ff7a59",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/",
+ "scope": "./",
+ "orientation": "portrait",
+ "description": "Learn Telugu at home — letters, words, speaking, songs and tests.",
+ "categories": [
+  "education",
+  "kids"
+ ]
 }

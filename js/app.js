@@ -8,12 +8,13 @@ const app = $("#app");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const today = () => new Date().toISOString().slice(0, 10);
+const wait = ms => new Promise(r => setTimeout(r, ms));
 const PASS = 0.8;
 const PREVIEW = new URLSearchParams(location.search).has("preview");
 
 // ---------- state ----------
 const KEY = "mb_" + C.lang;
-let S = Object.assign({ who: null, stars: 0, done: {}, exams: {}, streak: 0, last: null, plan: "free", name: "" },
+let S = Object.assign({ who: null, stars: 0, done: {}, exams: {}, streak: 0, last: null, plan: "free", name: "", noInstall: false },
   JSON.parse(localStorage.getItem(KEY) || "{}"));
 const save = () => { localStorage.setItem(KEY, JSON.stringify(S)); paintChips(); };
 function touchStreak() {
@@ -21,51 +22,70 @@ function touchStreak() {
   const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
   S.streak = S.last === y ? S.streak + 1 : 1; S.last = t; save();
 }
-function paintChips() { $("#stars").textContent = "⭐ " + S.stars; $("#streak").textContent = "🔥 " + S.streak; }
-function earn(n = 1) { S.stars += n; save(); }
+function paintChips() { $("#stars").textContent = "⭐ " + S.stars; $("#streak").textContent = "🔥 " + S.streak; $("#snd").textContent = FX.muted ? "🔇" : "🔊"; }
+function earn(n) { S.stars += n; save(); const c = $("#stars"); c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); }
 const unlocked = w => PREVIEW || w.free || S.plan === "full";
 const adult = () => S.who === "adult";
+const starsFor = pct => pct >= 95 ? 3 : pct >= 80 ? 2 : pct >= 50 ? 1 : 0;
 
-// ---------- audio ----------
-let AMAP = {};
+// ---------- voice ----------
+let AMAP = {}, player = null, TEV = null;
 fetch("audio/" + C.lang + "/map.json").then(r => r.ok ? r.json() : {}).then(m => AMAP = m).catch(() => {});
-let player, TEV = null;
-// Fallback: the phone's own Telugu voice (free, on-device), when we have no recorded clip yet.
-function findVoice() { if (!("speechSynthesis" in window)) return; TEV = speechSynthesis.getVoices().find(v => /^te/i.test(v.lang)) || null; }
-if ("speechSynthesis" in window) { findVoice(); speechSynthesis.onvoiceschanged = findVoice; }
+if ("speechSynthesis" in window) { const f = () => { TEV = speechSynthesis.getVoices().find(v => /^te/i.test(v.lang)) || null; }; f(); speechSynthesis.onvoiceschanged = f; }
+function setTalk(on) { document.querySelectorAll("[data-talk]").forEach(el => el.classList.toggle("talk", on)); }
+function stopSpeech() {
+  if (player) { player.onended = player.onerror = player.onpause = player.onplay = null; player.pause(); player = null; }
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  setTalk(false); document.querySelectorAll(".audio.playing").forEach(b => b.classList.remove("playing"));
+}
 function speak(text, btn) {
+  stopSpeech(); if (FX.muted || !text) return false;
+  const end = () => { setTalk(false); btn && btn.classList.remove("playing"); };
   const f = AMAP[text];
-  if (!f) {
-    if (!TEV) return false;
-    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.voice = TEV; u.lang = TEV.lang; u.rate = .8;
-    if (btn) { btn.classList.add("playing"); u.onend = u.onerror = () => btn.classList.remove("playing"); }
+  if (f) {
+    player = new Audio("audio/" + C.lang + "/" + f);
+    player.onplay = () => { setTalk(true); btn && btn.classList.add("playing"); };
+    player.onended = player.onerror = player.onpause = end;
+    player.play().catch(end); return true;
+  }
+  if (TEV) {
+    const u = new SpeechSynthesisUtterance(text); u.voice = TEV; u.lang = TEV.lang; u.rate = .8;
+    u.onstart = () => { setTalk(true); btn && btn.classList.add("playing"); }; u.onend = u.onerror = end;
     speechSynthesis.speak(u); return true;
   }
-  if (player) player.pause();
-  player = new Audio("audio/" + C.lang + "/" + f);
-  if (btn) { btn.classList.add("playing"); player.onended = player.onerror = () => btn.classList.remove("playing"); }
-  player.play().catch(() => btn && btn.classList.remove("playing"));
-  return true;
+  return false;
 }
-const audioBtn = text => (AMAP[text] || TEV) ? `<button class="audio" data-say="${esc(text)}" aria-label="Listen">🔊</button>` : "";
-function wireAudio(root) { root.querySelectorAll("[data-say]").forEach(b => b.onclick = e => { e.stopPropagation(); speak(b.dataset.say, b); }); }
+const audioBtn = text => text ? `<button class="audio" data-say="${esc(text)}" data-q aria-label="Listen">🔊</button>` : "";
+function wireAudio(root) { root.querySelectorAll("[data-say]").forEach(b => b.onclick = e => { e.stopPropagation(); FX.pop(); speak(b.dataset.say, b); }); }
+const guide = (msg, e) => `<div class="guide">${ART.chitti(e || "happy")}<div class="bubble">${msg}</div></div>`;
 
-// ---------- effects ----------
-function confetti(n = 24) {
-  const fx = $("#fx"); const bits = ["⭐", "🎉", "🌸", "✨", "🎈"];
-  for (let i = 0; i < n; i++) {
-    const s = document.createElement("span"); s.textContent = bits[i % bits.length];
-    s.style.left = Math.random() * 100 + "vw"; s.style.animationDelay = Math.random() * .6 + "s";
-    fx.appendChild(s); setTimeout(() => s.remove(), 2600);
-  }
+// ---------- install (so it feels like an app) ----------
+let deferred = null;
+const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; const b = $("#inst"); if (b) b.outerHTML = installBanner(); wireInstall(); });
+window.addEventListener("appinstalled", () => { S.noInstall = true; save(); const b = $("#inst"); if (b) b.remove(); });
+function installBanner() {
+  if (standalone() || S.noInstall) return "";
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const msg = deferred ? `<b>Get the app</b><br>Full screen, works offline.` :
+    ios ? `<b>Get the app</b><br>Tap Share ⬆️ then “Add to Home Screen”.` :
+    `<b>Get the app</b><br>Open this page in Chrome, tap ⋮ then “Install app”.`;
+  return `<div class="install" id="inst"><span style="font-size:34px">📲</span><span>${msg}</span>${deferred ? '<button class="btn go" id="doinst">Install</button>' : ""}<button class="x" id="noinst" aria-label="Close">✕</button></div>`;
 }
-const guide = msg => `<div class="guide"><img src="art/chitti.svg" alt=""><div class="bubble">${msg}</div></div>`;
+function wireInstall() {
+  const i = $("#doinst"); if (i) i.onclick = async () => { deferred.prompt(); await deferred.userChoice; deferred = null; const b = $("#inst"); if (b) b.remove(); };
+  const x = $("#noinst"); if (x) x.onclick = () => { S.noInstall = true; save(); $("#inst").remove(); };
+}
 
 // ---------- router ----------
 function go(path) { location.hash = path; }
 window.addEventListener("hashchange", route);
 $("#back").onclick = () => history.length > 1 ? history.back() : go("");
+$("#snd").onclick = () => { FX.setMuted(!FX.muted); if (FX.muted) stopSpeech(); else FX.pop(); paintChips(); };
+document.addEventListener("click", e => { FX.unlock(); if (e.target.closest("button:not([data-q]):not(#snd)")) FX.tap(); }, true);
+let tok = 0;
 function route() {
+  tok++; stopSpeech();
   const [v, a, b] = location.hash.slice(1).split("/");
   $("#back").hidden = !v;
   window.scrollTo(0, 0);
@@ -77,39 +97,35 @@ function route() {
 // ---------- views ----------
 function onboarding() {
   $("#back").hidden = true;
-  app.innerHTML = `${guide("నమస్తే! I'm <b>Chitti</b> 🦜<br>I'll teach you Telugu. Who is learning today?")}
+  app.innerHTML = `${guide("నమస్తే! I'm <b>Chitti</b> 🦜<br>I'll help you learn Telugu. Who is learning today?")}
     <div class="who">
       <button data-w="kid"><span>🧒</span>A child<br><small class="muted">with Amma/Nanna nearby</small></button>
       <button data-w="adult"><span>🧑</span>A grown-up<br><small class="muted">learning for myself</small></button>
-    </div>
-    <p class="foot">No sign-up. We never collect any data about your child.</p>`;
-  app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { S.who = b.dataset.w; save(); route(); });
+    </div>${installBanner()}<p class="foot">No sign-up. We never collect any data about your child.</p>`;
+  wireInstall();
+  app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { S.who = b.dataset.w; save(); FX.good(); route(); });
 }
 
-function worldProgress(w) {
-  const ls = w.lessons; const d = ls.filter(l => S.done[l.id]).length;
-  return { d, n: ls.length, pct: Math.round(100 * d / ls.length) };
-}
+function worldProgress(w) { const d = w.lessons.filter(l => S.done[l.id]).length; return { d, n: w.lessons.length, pct: Math.round(100 * d / w.lessons.length) }; }
 
 function home() {
   document.body.classList.toggle("adult", adult());
-  const next = C.worlds.find(w => !S.exams[w.id]) || C.worlds[0];
+  const nowW = C.worlds.find(w => !S.exams[w.id] && unlocked(w));
+  const next = nowW || C.worlds[0];
   const hello = adult() ? `Welcome back! Next up: <b>${next.en}</b>.` : `Hi! Let's play in the <b class="te">${next.te}</b> today! 🎈`;
-  app.innerHTML = guide(hello) + `<div class="map">${C.worlds.map((w, i) => {
-      const p = worldProgress(w); const lock = !unlocked(w);
-      return `${i ? '<div class="path"></div>' : ""}<button class="node ${lock ? "locked" : ""}" style="--c:${w.color};animation-delay:${i * .06}s" data-w="${w.id}">
-        <span class="orb te">${w.icon}</span>
-        <span style="flex:1"><span class="t1 te">${w.te}</span><br><span class="t2">${i + 1}. ${w.en}${w.free ? " · FREE" : ""}</span>
-        <span class="meter"><i style="width:${p.pct}%"></i></span></span>
-        ${S.exams[w.id] ? '<span class="badge">🏅</span>' : ""}</button>`;
+  app.innerHTML = guide(hello) + installBanner() + `<div class="map">${C.worlds.map((w, i) => {
+      const lock = !unlocked(w); const st = S.exams[w.id] ? starsFor(S.exams[w.id]) : 0;
+      return `${i ? '<div class="path"></div>' : ""}<button class="node ${lock ? "locked" : ""} ${nowW === w ? "now" : ""}" style="--c:${w.color};animation-delay:${i * .06}s" data-w="${w.id}">
+        <span class="orb te">${w.icon}${lock ? '<span class="lock">🔒</span>' : ""}</span>
+        <span class="t1 te">${w.te}</span><span class="t2">${i + 1}. ${w.en}${w.free ? " · FREE" : ""}</span>
+        <span class="sts">${S.exams[w.id] ? "⭐".repeat(st) + "☆".repeat(3 - st) : ""}</span></button>`;
     }).join("")}<div class="path"></div>
-    <button class="node cert-node" data-cert><span class="orb" style="--c:#f2a900">🎓</span><span><span class="t1">Certificate</span><br><span class="t2">Pass all 8 tests</span></span></button></div>
-    <aside class="tip"><b>💡 Tip for Amma &amp; Nanna</b>10 minutes a day is enough. Sit together, tap 🔊, repeat aloud, and praise every try. The 🔥 counts days in a row.</aside>
-    <div class="row"><button class="btn" data-plans>⭐ Unlock all worlds</button><button class="btn" data-about>ℹ️ About</button></div>
+    <button class="node cert-node" data-cert><span class="orb">🎓</span><span class="t1">Certificate</span><span class="t2">Pass all ${C.worlds.length} tests</span></button></div>
+    <aside class="tip"><b>💡 Tip for Amma &amp; Nanna</b>10 minutes a day is enough. Sit together, listen, repeat aloud, and praise every try. 🔥 counts days in a row.</aside>
+    <div class="row"><button class="btn go" data-plans>⭐ Unlock all worlds</button><button class="btn" data-about>ℹ️ About</button></div>
     <p class="foot">We never collect any data about your child. Progress stays only on this device.</p>`;
-  app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => {
-    const w = C.worlds.find(x => x.id === b.dataset.w); go(unlocked(w) ? "world/" + w.id : "plans");
-  });
+  wireInstall();
+  app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { const w = C.worlds.find(x => x.id === b.dataset.w); go(unlocked(w) ? "world/" + w.id : "plans"); });
   $("[data-cert]").onclick = () => go("cert");
   $("[data-plans]").onclick = () => go("plans");
   $("[data-about]").onclick = () => go("about");
@@ -120,40 +136,39 @@ function world(id) {
   if (!unlocked(w)) return plans();
   document.documentElement.style.setProperty("--c", w.color);
   const allDone = w.lessons.every(l => S.done[l.id]);
-  app.innerHTML = `<div class="whead"><span class="orb te" style="--c:${w.color}">${w.icon}</span><div><h2 class="te" style="margin:0">${w.te}</h2><div class="muted">${w.en}</div></div></div>
-    ${guide(w.intro)}
+  app.innerHTML = `<div class="whead"><span class="orb te">${w.icon}</span><div><h2 class="te" style="margin:0">${w.te}</h2><div class="muted">${w.en}</div></div></div>
+    ${guide(w.intro, "think")}
     <div class="lessons">${w.lessons.map((l, i) => `<button class="lesson ${S.done[l.id] ? "done" : ""}" data-l="${l.id}" style="animation-delay:${i * .05}s">
       <span class="n">${S.done[l.id] ? "✓" : i + 1}</span><span class="lt te">${l.title}</span><span>›</span></button>`).join("")}
-      <button class="lesson exam" data-exam><span class="n">${S.exams[w.id] ? "🏅" : "📝"}</span><span class="lt">పరీక్ష · Test${S.exams[w.id] ? " — passed " + S.exams[w.id] + "%" : allDone ? "" : " (finish the lessons first, or try anyway!)"}</span><span>›</span></button>
+      <button class="lesson exam" data-exam><span class="n" style="background:#f2a900">${S.exams[w.id] ? "🏅" : "📝"}</span><span class="lt">పరీక్ష · Test${S.exams[w.id] ? " — " + S.exams[w.id] + "% " + "⭐".repeat(starsFor(S.exams[w.id])) : allDone ? "" : "<br><small class='muted'>Finish the lessons first, or try anyway!</small>"}</span><span>›</span></button>
     </div>`;
   app.querySelectorAll("[data-l]").forEach(b => b.onclick = () => go(`lesson/${w.id}/${b.dataset.l}`));
   $("[data-exam]").onclick = () => go("exam/" + w.id);
 }
 
-// Build "pages" for a lesson
+// Build "pages" for a lesson: h = html, say = audio text, b = what the teacher's speech bubble shows
 function pagesFor(l) {
-  if (l.type === "letters") return l.items.map(it => `
-      <div class="big te">${it.t}</div>
+  const L = it => ({
+    b: it.t + (it.w ? " … " + it.w : ""), say: it.w ? it.t + ". " + it.w : it.t,
+    h: `<div class="ltr"><div class="rays"></div><div class="big te">${it.t}</div></div>
       ${it.s ? `<div class="say">Say <b>"${esc(it.s)}"</b>${it.hint ? " — " + esc(it.hint) : ""}</div>` : ""}
-      <div class="pic">${it.pic}</div>
-      ${it.w ? `<div class="word te">${it.w}</div>` : ""}<div class="en">${esc(it.en)}</div>
-      ${audioBtn(it.w ? it.t + ". " + it.w : it.t)}`);
+      <div class="pic wig">${it.pic}</div>${it.w ? `<div class="word te">${it.w}</div>` : ""}<div class="en">${esc(it.en)}</div>${audioBtn(it.w ? it.t + ". " + it.w : it.t)}` });
+  if (l.type === "letters") return l.items.map(L);
   if (l.type === "gunintham") {
     const row = gunintham(l.base);
-    return [`<div class="mid te">${l.base} + ా = ${l.base}ా</div><div class="say">Each vowel sign changes the sound of <b class="te">${l.base}</b>.</div>
-        <div class="grid4">${row.map((r, i) => `<span class="cell te" style="animation-delay:${i * .04}s">${r.t}</span>`).join("")}</div>`,
-      ...row.map(r => `<div class="big te">${r.t}</div><div class="say">${l.base} + "${r.s}"</div>${audioBtn(r.t)}`)];
+    return [{ b: `${l.base} + ా = ${l.base}ా`, say: null,
+      h: `<div class="mid te">${l.base} + ా = ${l.base}ా</div><div class="say">Each vowel sign changes the sound of <b class="te">${l.base}</b>.</div>
+        <div class="grid4">${row.map((r, i) => `<span class="cell te" style="animation-delay:${i * .04}s">${r.t}</span>`).join("")}</div>` },
+      ...row.map(r => ({ b: r.t, say: r.t, h: `<div class="ltr"><div class="rays"></div><div class="big te">${r.t}</div></div><div class="say">${l.base} + "${r.s}"</div>${audioBtn(r.t)}` }))];
   }
-  if (l.type === "words") return l.items.map(it => `
-      <div class="pic">${it.pic}</div><div class="mid te">${it.t}</div><div class="en">${esc(it.en)}</div>
-      ${it.note ? `<div class="note te">${it.note}</div>` : ""}${audioBtn(it.t)}`);
-  if (l.type === "sentences" || l.type === "story") return l.items.map(it => `
-      ${l.type === "story" ? '<img src="art/chitti.svg" alt="" style="width:110px;animation:bob 2.6s infinite">' : '<div class="pic">💬</div>'}
-      <div class="sent te">${it.t}</div><div class="en">${esc(it.en)}</div>${audioBtn(it.t)}`);
+  if (l.type === "words") return l.items.map(it => ({ b: it.t, say: it.t,
+    h: `<div class="pic wig" style="font-size:84px">${it.pic}</div><div class="mid te">${it.t}</div><div class="en">${esc(it.en)}</div>${it.note ? `<div class="note te">${it.note}</div>` : ""}${audioBtn(it.t)}` }));
+  if (l.type === "sentences" || l.type === "story") return l.items.map(it => ({ b: it.t, say: it.t,
+    h: `<div class="pic wig">${l.type === "story" ? "🦜" : "💬"}</div><div class="sent te">${it.t}</div><div class="en">${esc(it.en)}</div>${audioBtn(it.t)}` }));
   if (l.type === "poem") return [
-      `<div class="pic">🎵</div><div class="mid te">${l.title}</div><div class="en">${esc(l.kind)}</div>`,
-      `<div class="poem te">${l.lines.map((x, i) => `<div style="animation-delay:${i * .3}s">${x}</div>`).join("")}</div>${audioBtn(l.lines.join(" "))}`,
-      `<div class="pic">💡</div><div class="say"><b>Meaning</b></div><div class="en" style="font-size:18px">${esc(l.meaning)}</div>`];
+    { b: l.title, say: null, h: `<div class="pic wig">🎵</div><div class="mid te" style="font-size:40px">${l.title}</div><div class="en">${esc(l.kind)}</div>` },
+    { b: "వినండి… listen", say: l.lines.join(". "), h: `<div class="poem te">${l.lines.map((x, i) => `<div style="animation-delay:${i * .3}s">${x}</div>`).join("")}</div>${audioBtn(l.lines.join(". "))}` },
+    { b: "💡", say: null, h: `<div class="pic wig">💡</div><div class="say"><b>Meaning</b></div><div class="en" style="font-size:18px">${esc(l.meaning)}</div>` }];
   return [];
 }
 
@@ -163,19 +178,23 @@ function lesson(wid, lid) {
   document.documentElement.style.setProperty("--c", w.color);
   if (l.type === "trace") return trace(w, l);
   const pages = pagesFor(l); let i = 0;
-  app.innerHTML = `<h2 class="te">${l.title}</h2><div class="book" id="book"></div>
-    <div class="navrow"><button class="btn" id="prev">←</button><div class="dots" id="dots"></div><button class="btn go" id="next">→</button></div>
-    <aside class="tip"><b>💡 Tip for Amma &amp; Nanna</b>${adult() ? "Say each one aloud 3 times. Swipe to turn the page." : "Tap 🔊, then say it together. Swipe like a real book!"}</aside>`;
+  app.innerHTML = `<div class="classtop">${ART.teacher()}<div class="bubble te" id="bub"></div></div>
+    <div class="book" id="book"></div>
+    <div class="navrow"><button class="btn" id="prev" data-q>←</button><div class="dots" id="dots"></div><button class="btn go" id="next" data-q>→</button></div>
+    <aside class="tip"><b>💡 Tip for Amma &amp; Nanna</b>${adult() ? "Repeat each one aloud 3 times. Swipe to turn the page." : "Listen together, then say it back. Swipe like a real book!"}</aside>`;
   const book = $("#book");
   function show(dir) {
+    const my = ++tok;
     const old = book.querySelector(".page");
     const p = document.createElement("div"); p.className = "page" + (dir ? (dir > 0 ? " in-next" : " in-prev") : "");
-    p.innerHTML = pages[i] + `<span class="pg-no">${i + 1} / ${pages.length}</span>`;
-    if (old) { old.style.zIndex = 2; old.classList.add(dir > 0 ? "out-next" : "out-prev"); setTimeout(() => old.remove(), 600); }
+    p.innerHTML = pages[i].h + `<span class="pg-no">${i + 1} / ${pages.length}</span>`;
+    if (old) { old.classList.add(dir > 0 ? "out-next" : "out-prev"); setTimeout(() => old.remove(), 650); }
     book.appendChild(p); wireAudio(p);
+    const bub = $("#bub"); bub.textContent = pages[i].b || ""; bub.style.animation = "none"; void bub.offsetWidth; bub.style.animation = "";
     $("#dots").innerHTML = pages.map((_, k) => `<i class="${k <= i ? "on" : ""}"></i>`).join("");
-    $("#prev").disabled = i === 0;
-    $("#next").textContent = i === pages.length - 1 ? "Done ⭐" : "→";
+    $("#prev").disabled = i === 0; $("#next").textContent = i === pages.length - 1 ? "Done ⭐" : "→";
+    if (dir) FX.flip();
+    setTimeout(() => { if (my === tok && pages[i].say) speak(pages[i].say); }, dir ? 420 : 700);
   }
   const next = () => { if (i < pages.length - 1) { i++; show(1); } else finish(); };
   const prev = () => { if (i > 0) { i--; show(-1); } };
@@ -184,10 +203,12 @@ function lesson(wid, lid) {
   book.onpointerdown = e => x0 = e.clientX;
   book.onpointerup = e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (dx < -40) next(); else if (dx > 40) prev(); };
   function finish() {
-    if (!S.done[l.id]) { S.done[l.id] = 1; earn(3); }
-    confetti();
-    app.innerHTML = `<div class="result">${guide(adult() ? "Lesson complete! +3 ⭐" : "బాగుంది! Super! You earned 3 stars! ⭐⭐⭐")}
-      <div class="row"><button class="btn go big" id="play">🎯 Quick game</button><button class="btn" id="back2">Back to ${esc(w.en)}</button></div></div>`;
+    stopSpeech();
+    const first = !S.done[l.id]; if (first) { S.done[l.id] = 1; earn(3); }
+    FX.win(); FX.rain(34);
+    app.innerHTML = `<div class="result"><div class="big-ch">${ART.chitti("cheer")}</div>
+      <div class="bubble" style="display:inline-block;margin:6px 0">${adult() ? "Lesson complete! " + (first ? "+3 ⭐" : "") : "బాగుంది! Super! " + (first ? "You earned 3 stars! ⭐⭐⭐" : "")}</div>
+      <div class="row"><button class="btn go big" id="play">🎯 Play the game</button><button class="btn" id="back2">Back</button></div></div>`;
     $("#play").onclick = () => go(`exam/${w.id}/${l.id}`);
     $("#back2").onclick = () => go("world/" + w.id);
   }
@@ -198,13 +219,13 @@ function lesson(wid, lid) {
 function qPool(w, onlyLesson) {
   const out = [];
   w.lessons.filter(l => !onlyLesson || l.id === onlyLesson).forEach(l => {
-    if (l.type === "letters") l.items.forEach(it => out.push({ ans: it.t, show: it.w ? `<div class="pic">${it.pic}</div><div class="word te">${it.w}</div><div class="en">${esc(it.en)}</div>` : `<div class="say">Which letter says <b>"${esc(it.s)}"</b>?</div>`,
-      prompt: it.w ? "Which letter does this word start with?" : "Find the letter", pool: l.items.map(x => x.t), say: it.t }));
+    if (l.type === "letters") l.items.forEach(it => out.push({ ans: it.t, show: it.w ? `<div class="pic wig">${it.pic}</div><div class="word te">${it.w}</div><div class="en">${esc(it.en)}</div>` : `<div class="say" style="font-size:20px">Which letter says <b>"${esc(it.s)}"</b>?</div>`,
+      prompt: it.w ? "Which letter does this word start with?" : "Find the letter", pool: l.items.map(x => x.t), say: it.w ? it.t + ". " + it.w : it.t }));
     if (l.type === "gunintham") gunintham(l.base).slice(0, 14).forEach(r => out.push({ ans: r.t, prompt: `Which one is ${l.base} + "${r.s}"?`, show: "", pool: gunintham(l.base).map(x => x.t), say: r.t }));
-    if (l.type === "words") l.items.forEach(it => out.push({ ans: it.t, prompt: "Which word is this?", show: `<div class="pic">${it.pic}</div><div class="en">${esc(it.en)}</div>`, pool: l.items.map(x => x.t), small: true, say: it.t }));
+    if (l.type === "words") l.items.forEach(it => out.push({ ans: it.t, prompt: "Which word is this?", show: `<div class="pic wig">${it.pic}</div><div class="en">${esc(it.en)}</div>`, pool: l.items.map(x => x.t), small: true, say: it.t }));
     if (l.type === "sentences" || l.type === "story") l.items.forEach(it => out.push({ ans: it.t, prompt: "Which one means:", show: `<div class="word" style="font-size:24px">"${esc(it.en)}"</div>`, pool: l.items.map(x => x.t), small: true, two: true, say: it.t }));
     if (l.type === "poem") out.push({ ans: l.lines[1], prompt: "What comes next?", show: `<div class="te" style="font-size:20px;font-weight:700">${l.lines[0]}</div>`, pool: w.lessons.filter(x => x.type === "poem").flatMap(x => x.lines.slice(1)), small: true, two: true });
-    if (l.type === "trace") l.items.forEach(t => out.push({ ans: t, prompt: "Find this letter", show: `<div class="say">Tap the letter you traced!</div>${audioBtn(t)}`, pool: l.items }));
+    if (l.type === "trace") l.items.forEach(t => out.push({ ans: t, prompt: "Find this letter", show: `<div class="say">Listen, then tap the letter!</div>${audioBtn(t)}`, pool: l.items, say: t }));
   });
   return out;
 }
@@ -213,40 +234,46 @@ function exam(wid, onlyLesson) {
   const w = C.worlds.find(x => x.id === wid); if (!w || !unlocked(w)) return home();
   document.documentElement.style.setProperty("--c", w.color);
   const isTest = !onlyLesson;
-  const qs = shuffle(qPool(w, onlyLesson)).slice(0, isTest ? 10 : 5);
-  let k = 0, right = 0;
+  const qs = shuffle(qPool(w, onlyLesson)).slice(0, isTest ? 10 : 6);
+  let k = 0, right = 0, combo = 0;
   function ask() {
     const q = qs[k];
     const wrongs = shuffle([...new Set(q.pool)].filter(x => x !== q.ans)).slice(0, q.two ? 1 : 2);
     const opts = shuffle([q.ans, ...wrongs]);
-    app.innerHTML = `<h2>${isTest ? "📝 పరీక్ష · Test" : "🎯 Quick game"} <span class="muted" style="font-size:16px">${k + 1}/${qs.length}</span></h2>
-      <div class="qbar"><i style="width:${100 * k / qs.length}%"></i></div>
-      <div class="qcard"><div class="qprompt">${q.prompt}</div>${q.show}
-      <div class="choices ${q.two ? "two" : ""}">${opts.map(o => `<button class="choice te ${q.small ? "small" : ""}" data-o="${esc(o)}">${o}</button>`).join("")}</div>
+    app.innerHTML = `<div class="qtop">${ART.chitti("happy")}<div class="qbar"><i style="width:${100 * k / qs.length}%"></i></div><div class="combo" id="combo"></div></div>
+      <div class="qcard"><div class="qprompt">${isTest ? "📝 " : "🎯 "}${k + 1}/${qs.length} · ${q.prompt}</div>${q.show}
+      <div class="choices ${q.two ? "two" : ""}">${opts.map(o => `<button class="choice te ${q.small ? "small" : ""}" data-o="${esc(o)}" data-q>${o}</button>`).join("")}</div>
       <div class="cheer" id="cheer"></div></div>`;
     wireAudio(app);
+    const ch = $(".qtop .ch"); const mood = e => { ch.dataset.e = e; setTimeout(() => { if (ch.dataset.e === e) ch.dataset.e = "happy"; }, 1000); };
     let tried = false;
     app.querySelectorAll(".choice").forEach(b => b.onclick = () => {
+      FX.unlock();
       if (b.dataset.o === q.ans) {
-        b.classList.add("right"); if (!tried) right++;
-        $("#cheer").textContent = tried ? "Got it 👍" : ["బాగుంది! ⭐", "Super! 🎉", "భలే! 🌟"][k % 3];
-        if (q.say) speak(q.say);
+        b.classList.add("right"); const r = b.getBoundingClientRect();
+        FX.good(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, ["⭐", "✨", "🍬", "💖"], 14);
+        if (!tried) { right++; combo++; } else combo = 0;
+        const cb = $("#combo"); if (combo >= 2) { cb.textContent = `×${combo} 🔥`; cb.classList.remove("show"); void cb.offsetWidth; cb.classList.add("show"); }
+        $("#cheer").className = "cheer"; $("#cheer").textContent = tried ? "Got it 👍" : ["బాగుంది! ⭐", "Super! 🎉", "భలే! 🌟", "Wow! 💖"][k % 4];
+        mood("cheer"); if (q.say) speak(q.say);
         app.querySelectorAll(".choice").forEach(x => x.disabled = true);
-        setTimeout(() => { k++; k < qs.length ? ask() : done(); }, 1000);
-      } else { tried = true; b.classList.add("wrong"); $("#cheer").textContent = isTest ? "Not this one…" : "Try again 🙂"; }
+        setTimeout(() => { k++; k < qs.length ? ask() : done(); }, 1200);
+      } else { tried = true; combo = 0; FX.bad(); b.classList.add("wrong"); mood("oops"); $("#cheer").className = "cheer no"; $("#cheer").textContent = isTest ? "Not this one…" : "Try again 🙂"; $("#combo").textContent = ""; }
     });
   }
-  function done() {
-    const pct = Math.round(100 * right / qs.length);
-    const pass = pct >= PASS * 100;
-    if (isTest && pass && (!S.exams[w.id] || S.exams[w.id] < pct)) { S.exams[w.id] = pct; earn(10); }
-    else if (!isTest) earn(right);
-    if (pass) confetti(40);
-    app.innerHTML = `<div class="result"><div class="score">${pct}%</div>
-      ${guide(isTest ? (pass ? `🏅 You passed the <b class="te">${w.te}</b> test! +10 ⭐` : "Almost! You need 80% to pass. Practice a little and try again — you can do it! 💪") : `You got ${right} of ${qs.length}! +${right} ⭐`)}
+  async function done() {
+    const pct = Math.round(100 * right / qs.length), pass = pct >= PASS * 100, st = starsFor(pct);
+    if (isTest && pass && (!S.exams[w.id] || S.exams[w.id] < pct)) { S.exams[w.id] = pct; earn(10); } else if (!isTest) earn(right);
+    app.innerHTML = `<div class="result"><div class="big-ch">${ART.chitti(pass ? "cheer" : "think")}</div>
+      <div class="stars">${[0, 1, 2].map(i => `<span class="${i < st ? "" : "off"}" style="animation-delay:${i * .35}s">⭐</span>`).join("")}</div>
+      <div class="score">${pct}%</div>
+      <div class="bubble" style="display:inline-block;margin:6px 0">${isTest ? (pass ? `🏅 You passed the <b class="te">${w.te}</b> test! +10 ⭐` : "Almost! You need 80% to pass. Practice a little and try again — you can do it! 💪") : `You got ${right} of ${qs.length}! +${right} ⭐`}</div>
       <div class="row"><button class="btn go big" id="again">${pass ? "Play again" : "Try again"}</button><button class="btn" id="back2">Back</button></div></div>`;
     $("#again").onclick = () => exam(wid, onlyLesson);
     $("#back2").onclick = () => go("world/" + w.id);
+    const my = tok;
+    if (pass) { FX.win(); FX.rain(40); }
+    for (let i = 0; i < st; i++) { await wait(350); if (my !== tok) return; FX.star(i); }
   }
   qs.length ? ask() : home();
 }
@@ -255,13 +282,13 @@ function trace(w, l) {
   let i = 0;
   function draw() {
     const t = l.items[i];
-    app.innerHTML = `<h2 class="te">${l.title}</h2>${guide(adult() ? "Trace the letter with your finger." : "Draw over the letter with your finger! ✍️")}
+    app.innerHTML = `${guide(adult() ? "Trace the letter with your finger." : "Draw over the letter with your finger! ✍️", "think")}
       <div class="tracebox" id="tb"><div class="ghost te">${t}</div><canvas id="cv"></canvas></div>
       <div class="row"><button class="btn" id="clr">🧽 Clear</button>${audioBtn(t)}<button class="btn go" id="ok">${i < l.items.length - 1 ? "Next →" : "Done ⭐"}</button></div>`;
-    wireAudio(app);
+    wireAudio(app); setTimeout(() => speak(t), 500);
     const cv = $("#cv"), tb = $("#tb"); const r = tb.getBoundingClientRect(); const dpr = devicePixelRatio || 1;
     cv.width = r.width * dpr; cv.height = r.height * dpr; const g = cv.getContext("2d"); g.scale(dpr, dpr);
-    g.lineCap = g.lineJoin = "round"; g.lineWidth = 16; g.strokeStyle = w.color;
+    g.lineCap = g.lineJoin = "round"; g.lineWidth = 18; g.strokeStyle = w.color;
     let down = false, inked = 0;
     const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
     cv.onpointerdown = e => { down = true; cv.setPointerCapture(e.pointerId); g.beginPath(); g.moveTo(...pos(e)); };
@@ -270,16 +297,16 @@ function trace(w, l) {
     $("#clr").onclick = () => { g.clearRect(0, 0, cv.width, cv.height); inked = 0; };
     $("#ok").onclick = () => {
       if (inked < 15) { $(".bubble").textContent = "Trace it first! ✍️"; return; }
-      earn(1); confetti(10);
-      if (i < l.items.length - 1) { i++; setTimeout(draw, 300); }
-      else { if (!S.done[l.id]) { S.done[l.id] = 1; earn(3); } go("world/" + w.id); }
+      earn(1); FX.good(); const r2 = $("#ok").getBoundingClientRect(); FX.burst(r2.left + r2.width / 2, r2.top, ["⭐", "✨"], 10);
+      if (i < l.items.length - 1) { i++; setTimeout(draw, 350); }
+      else { if (!S.done[l.id]) { S.done[l.id] = 1; earn(3); } FX.win(); go("world/" + w.id); }
     };
   }
   draw();
 }
 
 function plans() {
-  app.innerHTML = `${guide("Unlock all 8 worlds: consonants, guninthalu, words, speaking, reading, songs & poems — plus all tests and the certificate! 🎓")}
+  app.innerHTML = `${guide("Unlock all 8 worlds: consonants, guninthalu, words, speaking, reading, songs & poems — plus all tests and the certificate! 🎓", "cheer")}
     <div class="plans">
       <div class="plan best"><span class="ribbon">BEST VALUE</span><div class="price">$39 <small>/ year</small></div>
         <ul><li>All 8 worlds + tests + certificate</li><li>All children in your home</li><li>Works offline</li><li>7-day full refund, no questions</li></ul></div>
@@ -293,11 +320,11 @@ function cert() {
   const all = C.worlds.every(w => S.exams[w.id]);
   if (!all && !PREVIEW) {
     const n = Object.keys(S.exams).length;
-    app.innerHTML = `${guide(`Pass all 8 world tests to get your certificate! You have passed <b>${n}</b> of 8. 🏅`)}
-      <div class="map">${C.worlds.map(w => `<div class="lesson"><span class="n">${S.exams[w.id] ? "🏅" : "·"}</span><span class="lt te">${w.te}</span></div>`).join("")}</div>`;
+    app.innerHTML = `${guide(`Pass all ${C.worlds.length} world tests to get your certificate! You have passed <b>${n}</b>. 🏅`, "think")}
+      <div class="lessons">${C.worlds.map(w => `<div class="lesson"><span class="n" style="background:${S.exams[w.id] ? "#2bb673" : "#bbb"}">${S.exams[w.id] ? "🏅" : "·"}</span><span class="lt te">${w.te}</span></div>`).join("")}</div>`;
     return;
   }
-  app.innerHTML = `${guide("Congratulations! 🎉 Type the learner's name — it stays only on this device.")}
+  app.innerHTML = `${guide("Congratulations! 🎉 Type the learner's name — it stays only on this device.", "cheer")}
     <input class="name" id="nm" maxlength="40" placeholder="Name" value="${esc(S.name)}">
     <canvas class="cert" id="cv" width="1400" height="1000"></canvas>
     <div class="row"><button class="btn go" id="dl">⬇️ Save / print</button></div>
@@ -314,7 +341,7 @@ function cert() {
     g.font = "400 34px 'Noto Sans Telugu'"; g.fillText("This certifies that", 700, 360);
     g.font = "700 80px 'Noto Sans Telugu'"; g.fillStyle = "#ff7a59"; g.fillText(name, 700, 470);
     g.fillStyle = "#2b2140"; g.font = "400 34px 'Noto Sans Telugu'";
-    g.fillText("completed all 8 worlds of the Mana Bhasha Telugu course:", 700, 560);
+    g.fillText(`completed all ${C.worlds.length} worlds of the Mana Bhasha Telugu course:`, 700, 560);
     g.font = "400 28px 'Noto Sans Telugu'";
     const names = C.worlds.map(w => w.en);
     g.fillText(names.slice(0, 4).join(" · "), 700, 615);
@@ -324,15 +351,17 @@ function cert() {
   }
   $("#nm").oninput = () => { S.name = $("#nm").value.trim(); save(); paint(); };
   $("#dl").onclick = () => { const a = document.createElement("a"); a.download = "mana-bhasha-certificate.png"; a.href = cv.toDataURL("image/png"); a.click(); };
-  document.fonts.ready.then(paint); confetti(40);
+  document.fonts.ready.then(paint); FX.win(); FX.rain(40);
 }
 
 function about() {
   app.innerHTML = `<h2>About Mana Bhasha</h2>
     <p>Mana Bhasha helps children and grown-ups living abroad learn their mother tongue at home. Telugu first — more Indian languages coming.</p>
+    ${installBanner()}
     <div class="row"><button class="btn" data-who>🔁 Switch learner (child / grown-up)</button></div>
     <p class="foot">Privacy: no account, no tracking, no child data. Progress is saved only in this browser.</p>
-    <p class="foot">Credits: Telugu voice made with Piper "padmavathi" (trained on AI4Bharat IndicVoices-R, CC BY 4.0). Font: Noto Sans Telugu (SIL Open Font License). Chitti and all artwork: Mana Bhasha.</p>`;
+    <p class="foot">Credits: Telugu voice made with Piper (trained on AI4Bharat IndicVoices-R, CC BY 4.0). Font: Noto Sans Telugu (SIL Open Font License). Chitti, Teacher Amma and all artwork and sounds: Mana Bhasha.</p>`;
+  wireInstall();
   $("[data-who]").onclick = () => { S.who = null; save(); go(""); };
 }
 
