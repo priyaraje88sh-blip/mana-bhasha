@@ -1,0 +1,5 @@
+.git
+tools
+*.md
+wrangler.jsonc
+.assetsignore
