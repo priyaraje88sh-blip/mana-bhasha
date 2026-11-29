@@ -11,9 +11,10 @@ TEACH = "Speak in Telugu like a warm, caring, clear Telugu school teacher teachi
 CONV = "Speak in Telugu in a natural, friendly, conversational tone, clearly and a little slowly, like a family member talking to a child."
 CHEER = "Speak in Telugu in a cheerful, encouraging, expressive voice, like a teacher praising and encouraging a child."
 LULLABY = "Sing this traditional Telugu lullaby in a soft, sweet, melodious sing-song voice, as one flowing verse, like a loving grandmother singing to a child."
+WARN = "Speak in Telugu sternly and firmly, like a strict teacher correcting a mistake in class: short, sharp and serious, but not shouting and not cruel."
 PADYAM = "Recite each classical Telugu padyam in the traditional melodic poetic chanting style, rhythmic and clear, as one continuous verse."
 PLAN = [  # group, style, batch size, pause seconds, min silence to cut on
-    ("letters", TEACH, 28, 3, 1.2), ("phrases", CHEER, 19, 3, 1.2), ("sentences", CONV, 19, 3, 1.2),
+    ("letters", TEACH, 28, 3, 1.2), ("phrases", CHEER, 19, 3, 1.2), ("warn", WARN, 5, 3, 1.2), ("sentences", CONV, 19, 3, 1.2),
     ("words", TEACH, 36, 3, 1.2), ("gunin", TEACH, 32, 3, 1.2), ("lullaby", LULLABY, 1, 3, 1.2), ("padyam", PADYAM, 3, 5, 2.5)]
 
 def load_map(): return json.load(open(MAP, encoding="utf-8")) if os.path.exists(MAP) else {}

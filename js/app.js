@@ -24,6 +24,29 @@ function touchStreak() {
 }
 function paintChips() { $("#stars").textContent = "⭐ " + S.stars; $("#streak").textContent = "🔥 " + S.streak; $("#snd").textContent = FX.muted ? "🔇" : "🔊"; }
 function earn(n) { S.stars += n; save(); const c = $("#stars"); c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); }
+
+// Telugu → simple English letters (approximate; helps beginners read along). Capitals = tongue-curled sounds.
+const ROM = (() => {
+  const V = { "అ": "a", "ఆ": "aa", "ఇ": "i", "ఈ": "ee", "ఉ": "u", "ఊ": "oo", "ఋ": "ru", "ౠ": "roo", "ఎ": "e", "ఏ": "ē", "ఐ": "ai", "ఒ": "o", "ఓ": "ō", "ఔ": "au" };
+  const M = { "ా": "aa", "ి": "i", "ీ": "ee", "ు": "u", "ూ": "oo", "ృ": "ru", "ౄ": "roo", "ె": "e", "ే": "ē", "ై": "ai", "ొ": "o", "ో": "ō", "ౌ": "au" };
+  const K = { "క": "k", "ఖ": "kh", "గ": "g", "ఘ": "gh", "ఙ": "ng", "చ": "ch", "ఛ": "chh", "జ": "j", "ఝ": "jh", "ఞ": "ny", "ట": "T", "ఠ": "Th", "డ": "D", "ఢ": "Dh", "ణ": "N",
+    "త": "t", "థ": "th", "ద": "d", "ధ": "dh", "న": "n", "ప": "p", "ఫ": "ph", "బ": "b", "భ": "bh", "మ": "m", "య": "y", "ర": "r", "ఱ": "r", "ల": "l", "ళ": "L", "వ": "v", "శ": "sh", "ష": "sh", "స": "s", "హ": "h" };
+  return t => {
+    let o = "";
+    const cs = [...t];
+    for (let i = 0; i < cs.length; i++) {
+      const c = cs[i], n = cs[i + 1];
+      if (K[c]) { o += K[c]; if (n === "్") i++; else if (M[n]) { o += M[n]; i++; } else o += "a"; }
+      else if (V[c]) o += V[c];
+      else if (c === "ం") o += (!n || /[పబమ]/.test(n) || !K[n]) ? "m" : "n";
+      else if (c === "ః") o += "h";
+      else if (c === "ఁ") o += "n";
+      else o += c;
+    }
+    return o;
+  };
+})();
+const trLine = t => /[ఀ-౿]/.test(t) ? `<div class="tr">${esc(ROM(t))}</div>` : "";
 const unlocked = w => PREVIEW || w.free || S.plan === "full";
 const adult = () => S.who === "adult";
 const starsFor = pct => pct >= 95 ? 3 : pct >= 80 ? 2 : pct >= 50 ? 1 : 0;
@@ -157,7 +180,7 @@ function pagesFor(l) {
     b: it.t + (it.w ? " … " + it.w : ""), say: it.w ? it.t + ". " + it.w : it.t,
     h: `<div class="ltr"><div class="rays"></div><div class="big te">${it.t}</div></div>
       ${it.s ? `<div class="say">Say <b>"${esc(it.s)}"</b>${it.hint ? " — " + esc(it.hint) : ""}</div>` : ""}
-      <div class="pic wig">${it.pic}</div>${it.w ? `<div class="word te">${it.w}</div>` : ""}<div class="en">${esc(it.en)}</div>${audioBtn(it.w ? it.t + ". " + it.w : it.t)}` });
+      <div class="pic wig">${it.pic}</div>${it.w ? `<div class="word te">${it.w}</div>${trLine(it.w)}` : ""}<div class="en">${esc(it.en)}</div>${audioBtn(it.w ? it.t + ". " + it.w : it.t)}` });
   if (l.type === "letters") return l.items.map(L);
   if (l.type === "gunintham") {
     const row = gunintham(l.base);
@@ -167,9 +190,9 @@ function pagesFor(l) {
       ...row.map(r => ({ b: r.t, say: r.t, h: `<div class="ltr"><div class="rays"></div><div class="big te">${r.t}</div></div><div class="say">${l.base} + "${r.s}"</div>${audioBtn(r.t)}` }))];
   }
   if (l.type === "words") return l.items.map(it => ({ b: it.t, say: it.t,
-    h: `<div class="pic wig" style="font-size:84px">${it.pic}</div><div class="mid te">${it.t}</div><div class="en">${esc(it.en)}</div>${it.note ? `<div class="note te">${it.note}</div>` : ""}${audioBtn(it.t)}` }));
+    h: `<div class="pic wig" style="font-size:84px">${it.pic}</div><div class="mid te">${it.t}</div>${trLine(it.t)}<div class="en">${esc(it.en)}</div>${it.note ? `<div class="note te">${it.note}</div>` : ""}${audioBtn(it.t)}` }));
   if (l.type === "sentences" || l.type === "story") return l.items.map(it => ({ b: it.t, say: it.t,
-    h: `<div class="pic wig">${l.type === "story" ? "🦜" : "💬"}</div><div class="sent te">${it.t}</div><div class="en">${esc(it.en)}</div>${audioBtn(it.t)}` }));
+    h: `<div class="pic wig">${l.type === "story" ? "🦜" : "💬"}</div><div class="sent te">${it.t}</div>${trLine(it.t)}<div class="en">${esc(it.en)}</div>${it.note ? `<div class="note te">${it.note}</div>` : ""}${audioBtn(it.t)}` }));
   if (l.type === "poem") return [
     { b: l.title, say: null, h: `<div class="pic wig">🎵</div><div class="mid te" style="font-size:40px">${l.title}</div><div class="en">${esc(l.kind)}</div>` },
     { b: "🎵", poem: true, say: l.lines.join(". "), h: `<div class="poem te">${l.lines.map((x, i) => `<div style="animation-delay:${i * .3}s">${x}</div>`).join("")}</div>${audioBtn(l.lines.join(". "))}` },
@@ -214,7 +237,7 @@ function lesson(wid, lid) {
   function finish() {
     stopSpeech();
     const first = !S.done[l.id]; if (first) { S.done[l.id] = 1; earn(3); }
-    FX.win(); FX.rain(34); setTimeout(() => speak(PHRASES.lesson_done), 600);
+    FX.win(); FX.applause(2); FX.rain(34); setTimeout(() => speak(PHRASES.lesson_done), 600);
     app.innerHTML = `<div class="result"><div class="big-ch">${ART.chitti("cheer")}</div>
       <div class="bubble" style="display:inline-block;margin:6px 0">${adult() ? "Lesson complete! " + (first ? "+3 ⭐" : "") : "బాగుంది! Super! " + (first ? "You earned 3 stars! ⭐⭐⭐" : "")}</div>
       <div class="row"><button class="btn go big" id="play">🎯 Play the game</button><button class="btn" id="back2">Back</button></div></div>`;
@@ -264,14 +287,14 @@ function exam(wid, onlyLesson) {
       FX.unlock();
       if (b.dataset.o === q.ans) {
         b.classList.add("right"); const r = b.getBoundingClientRect();
-        FX.good(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, ["⭐", "✨", "🍬", "💖"], 14);
+        FX.good(); FX.applause(1); FX.burst(r.left + r.width / 2, r.top + r.height / 2, ["⭐", "✨", "🍬", "💖"], 14);
         if (!tried) { right++; combo++; } else combo = 0;
         const cb = $("#combo"); if (combo >= 2) { cb.textContent = `×${combo} 🔥`; cb.classList.remove("show"); void cb.offsetWidth; cb.classList.add("show"); }
         $("#cheer").className = "cheer"; $("#cheer").textContent = tried ? "Got it 👍" : ["బాగుంది! ⭐", "Super! 🎉", "భలే! 🌟", "Wow! 💖"][k % 4];
         mood("cheer"); const pr = pick(PHRASES.praise); if (q.say) speak(q.say, null, () => speak(pr)); else speak(pr);
         app.querySelectorAll(".choice").forEach(x => x.disabled = true);
         setTimeout(() => { k++; k < qs.length ? ask() : done(); }, 2200);
-      } else { tried = true; combo = 0; FX.bad(); b.classList.add("wrong"); mood("oops"); $("#cheer").className = "cheer no"; $("#cheer").textContent = isTest ? "Not this one…" : "Try again 🙂"; $("#combo").textContent = ""; speak(pick(PHRASES.retry)); }
+      } else { tried = true; combo = 0; FX.bad(); b.classList.add("wrong"); mood("oops"); $("#cheer").className = "cheer no"; $("#cheer").textContent = isTest ? "Not this one…" : "Try again 🙂"; $("#combo").textContent = ""; speak(pick(PHRASES.warn)); }
     });
   }
   async function done() {
@@ -285,7 +308,7 @@ function exam(wid, onlyLesson) {
     $("#again").onclick = () => exam(wid, onlyLesson);
     $("#back2").onclick = () => go("world/" + w.id);
     const my = tok;
-    if (pass) { FX.win(); FX.rain(40); }
+    if (pass) { FX.win(); FX.applause(2.8); FX.rain(40); }
     setTimeout(() => { if (my === tok) speak(isTest ? (pass ? PHRASES.test_pass : PHRASES.test_fail) : pick(PHRASES.praise)); }, 700);
     for (let i = 0; i < st; i++) { await wait(350); if (my !== tok) return; FX.star(i); }
   }
@@ -338,10 +361,10 @@ function roadmap() {
 }
 
 function plans() {
-  app.innerHTML = `${guide("Unlock all 8 worlds: consonants, guninthalu, words, speaking, reading, songs & poems — plus all tests and the certificate! 🎓", "cheer")}
+  app.innerHTML = `${guide("Unlock every world — from your first letter to professional Telugu — with all tests and the certificate! 🎓", "cheer")}
     <div class="plans">
       <div class="plan best"><span class="ribbon">BEST VALUE</span><div class="price">$99 <small>/ year · family</small></div>
-        <ul><li>All 8 worlds, tests and certificate</li><li>Every child and grown-up in your home</li><li>Teacher voice, songs, games, works offline</li><li>New lessons added all year</li><li>7-day full refund, no questions</li></ul></div>
+        <ul><li>Every world, test and the certificate</li><li>Every child and grown-up in your home</li><li>Teacher voice, songs, games, works offline</li><li>New lessons added all year</li><li>7-day full refund, no questions</li></ul></div>
       <div class="plan"><div class="price">$12.99 <small>/ month</small></div><ul><li>Everything, month to month</li><li>Cancel any time</li></ul></div>
     </div>
     <div class="row"><button class="btn go big" disabled>Payments open very soon 🙏</button></div>
@@ -376,9 +399,9 @@ function cert() {
     g.fillText(`completed all ${C.worlds.length} worlds of the Mana Bhasha Telugu course:`, 700, 560);
     g.font = "400 28px 'Noto Sans Telugu'";
     const names = C.worlds.map(w => w.en);
-    g.fillText(names.slice(0, 4).join(" · "), 700, 615);
-    g.fillText(names.slice(4).join(" · "), 700, 660);
-    g.font = "700 30px 'Noto Sans Telugu'"; g.fillText(new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }), 700, 750);
+    g.font = "400 26px 'Noto Sans Telugu'";
+    for (let k = 0; k < names.length; k += 4) g.fillText(names.slice(k, k + 4).join(" · "), 700, 610 + (k / 4) * 42);
+    g.font = "700 30px 'Noto Sans Telugu'"; g.fillText(new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }), 700, 770);
     g.font = "400 24px 'Noto Sans Telugu'"; g.fillStyle = "#8a7f99"; g.fillText("బాగా నేర్చుకున్నావు! Well done!", 700, 860);
   }
   $("#nm").oninput = () => { S.name = $("#nm").value.trim(); save(); paint(); };

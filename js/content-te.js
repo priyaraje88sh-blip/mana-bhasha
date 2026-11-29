@@ -282,13 +282,13 @@ const PHRASES = {
 // The full learning path. "worlds" = world ids that are already built; stages without worlds are in development.
 const ROADMAP = [
   { n: 1, en: "Foundation", te: "పునాది", icon: "🔤", worlds: ["achulu", "hallulu", "gunintalu", "vattulu"], goal: "Read and write every Telugu letter, sound and joined letter." },
-  { n: 2, en: "Everyday words", te: "పదాలు", icon: "🏠", worlds: ["padalu"], goal: "Build a vocabulary for home: family, food, body, colours, numbers, animals, festivals." },
-  { n: 3, en: "First conversations", te: "మాటలు", icon: "💬", worlds: ["matalu"], goal: "Greet, ask and answer — and talk with grandparents and relatives." },
-  { n: 4, en: "Reading & writing", te: "చదువు-రాత", icon: "✍️", worlds: ["chaduvu"], goal: "Trace letters and read short stories." },
-  { n: 5, en: "Songs & poems", te: "పాటలు-పద్యాలు", icon: "🎵", worlds: ["patalu"], goal: "Sing lullabies and recite classic poems with their meaning." },
-  { n: 6, en: "Sentences & grammar", te: "వాక్యాలు", icon: "🧩", worlds: [], goal: "Build your own sentences: questions, tenses, polite forms." },
-  { n: 7, en: "Real-life Telugu", te: "నిజ జీవితం", icon: "📞", worlds: [], goal: "Phone calls, shopping, travel, festivals — Telugu you can use with family." },
-  { n: 8, en: "Fluent & professional", te: "ధారాళంగా", icon: "🎓", worlds: [], goal: "Formal and workplace Telugu, reading stories and news, writing letters and messages." },
+  { n: 2, en: "Everyday words", te: "పదాలు", icon: "🏠", worlds: ["padalu"], goal: "Build a vocabulary for home: family, food, clothes, body, colours, numbers, days, animals, nature, festivals." },
+  { n: 3, en: "First conversations", te: "మాటలు", icon: "💬", worlds: ["matalu"], goal: "Introduce yourself, eat, phone, wish — talk with grandparents and relatives." },
+  { n: 4, en: "Sentences & grammar", te: "వాక్యాలు", icon: "🧩", worlds: ["vakyalu"], goal: "Build your own sentences: I / you / he / she, questions, places, past, future, polite forms." },
+  { n: 5, en: "Real-life Telugu", te: "నిజ జీవితం", icon: "📞", worlds: ["jeevitam"], goal: "Shopping, travel, doctor, restaurant, festivals, relatives — Telugu you can use in India." },
+  { n: 6, en: "Reading & writing", te: "చదువు-రాత", icon: "✍️", worlds: ["chaduvu"], goal: "Trace letters and read short stories." },
+  { n: 7, en: "Songs, poems & proverbs", te: "పాటలు-పద్యాలు", icon: "🎵", worlds: ["patalu"], goal: "Sing lullabies, recite classic poems and know common proverbs." },
+  { n: 8, en: "Fluent & professional", te: "ధారాళంగా", icon: "🎓", worlds: ["vruttiparam"], goal: "Formal and workplace Telugu, opinions, longer stories and writing messages." },
 ];
 
 // Build gunintham rows from Unicode vowel signs (always correct by construction).

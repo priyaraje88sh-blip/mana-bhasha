@@ -38,7 +38,14 @@ const FX = (() => {
     tap() { osc("sine", 520, 780, 0, 0.07, 0.16); },
     flip() { noise(0, 0.3, 0.55, 800, 5200, 0.7); noise(0.06, 0.2, 0.3, 3000, 700, 1.2); osc("triangle", 130, 70, 0, 0.1, 0.1); },
     good() { [523, 659, 784].forEach((f, i) => osc("triangle", f, 0, i * 0.07, 0.2, 0.22)); },
-    bad() { osc("sawtooth", 210, 110, 0, 0.24, 0.12); },
+    bad() { osc("sawtooth", 150, 95, 0, 0.17, 0.15); osc("sawtooth", 150, 95, 0.22, 0.24, 0.15); },
+    applause(dur) {
+      dur = dur || 1; const n = Math.round(dur * 70);
+      for (let i = 0; i < n; i++) {
+        const t = Math.random() * dur, env = Math.sin(Math.PI * Math.min(1, t / dur)) ** 0.6;
+        noise(t, 0.035 + Math.random() * 0.03, 0.09 * env, 1500 + Math.random() * 2500, 700 + Math.random() * 900, 0.7);
+      }
+    },
     star(i) { const k = 1 + (i || 0) * 0.25; osc("sine", 880 * k, 1320 * k, 0, 0.28, 0.22); osc("triangle", 1760 * k, 0, 0.05, 0.2, 0.08); },
     win() { [523, 659, 784, 1047, 1319].forEach((f, i) => osc("triangle", f, 0, i * 0.09, 0.4, 0.22)); },
     pop() { osc("sine", 300, 900, 0, 0.12, 0.2); },
