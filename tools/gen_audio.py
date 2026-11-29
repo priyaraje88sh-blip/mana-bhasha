@@ -14,10 +14,10 @@ LULLABY = "Sing this traditional Telugu lullaby in a soft, sweet, melodious sing
 WARN = "Speak in Telugu sternly and firmly, like a strict teacher correcting a mistake in class: short, sharp and serious, but not shouting and not cruel."
 PADYAM = "Recite each classical Telugu padyam in the traditional melodic poetic chanting style, rhythmic and clear, as one continuous verse."
 PLAN = [  # group, style, batch size, pause seconds, min silence to cut on
-    ("letters", TEACH, 18, 3, 1.2), ("phrases", CHEER, 16, 3, 1.2), ("warn", WARN, 5, 3, 1.2), ("sentences", CONV, 16, 3, 1.2),
-    ("words", TEACH, 20, 3, 1.2), ("gunin", TEACH, 20, 3, 1.2), ("lullaby", LULLABY, 1, 3, 1.2), ("padyam", PADYAM, 3, 5, 2.5)]
+    ("letters", TEACH, 12, 3, 1.2), ("phrases", CHEER, 12, 3, 1.2), ("warn", WARN, 3, 3, 1.2), ("sentences", CONV, 10, 3, 1.2),
+    ("words", TEACH, 14, 3, 1.2), ("gunin", TEACH, 16, 3, 1.2), ("lullaby", LULLABY, 1, 3, 1.2), ("padyam", PADYAM, 3, 5, 2.5)]
 
-MODELS = ["gemini-3.1-flash-tts-preview", "gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts"]  # same Vindemiatrix voice (owner checked: they sound alike)
+MODELS = ["gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts"]  # same Vindemiatrix voice (owner checked: they sound alike)
 EXHAUSTED = set()
 
 def call(items, style, pause, min_sil):
@@ -43,6 +43,7 @@ def do_batch(items, style, pause, min_sil, m):
     chunks, got = call([i["text"] for i in items], style, pause, min_sil)
     if chunks == "QUOTA": return "quota"
     if chunks is None or got != len(items):
+        print(f"  split not clear for {len(items)} items (got {got}) -> bisect", flush=True)
         if len(items) <= 3: print("  skipped (split mismatch):", [i["key"] for i in items]); return "ok"
         h = len(items) // 2; time.sleep(20)
         return _two(items[:h], items[h:], style, pause, min_sil, m)
