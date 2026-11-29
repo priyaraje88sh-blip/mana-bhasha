@@ -14,8 +14,20 @@ LULLABY = "Sing this traditional Telugu lullaby in a soft, sweet, melodious sing
 WARN = "Speak in Telugu sternly and firmly, like a strict teacher correcting a mistake in class: short, sharp and serious, but not shouting and not cruel."
 PADYAM = "Recite each classical Telugu padyam in the traditional melodic poetic chanting style, rhythmic and clear, as one continuous verse."
 PLAN = [  # group, style, batch size, pause seconds, min silence to cut on
-    ("letters", TEACH, 28, 3, 1.2), ("phrases", CHEER, 19, 3, 1.2), ("warn", WARN, 5, 3, 1.2), ("sentences", CONV, 19, 3, 1.2),
-    ("words", TEACH, 36, 3, 1.2), ("gunin", TEACH, 32, 3, 1.2), ("lullaby", LULLABY, 1, 3, 1.2), ("padyam", PADYAM, 3, 5, 2.5)]
+    ("letters", TEACH, 18, 3, 1.2), ("phrases", CHEER, 16, 3, 1.2), ("warn", WARN, 5, 3, 1.2), ("sentences", CONV, 16, 3, 1.2),
+    ("words", TEACH, 20, 3, 1.2), ("gunin", TEACH, 20, 3, 1.2), ("lullaby", LULLABY, 1, 3, 1.2), ("padyam", PADYAM, 3, 5, 2.5)]
+
+MODELS = ["gemini-3.1-flash-tts-preview", "gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts"]  # same Vindemiatrix voice (owner checked: they sound alike)
+EXHAUSTED = set()
+
+def call(items, style, pause, min_sil):
+    for m in MODELS:
+        if m in EXHAUSTED: continue
+        chunks, got = A.run(items, style, model=m, pause=pause, min_sil=min_sil)
+        if chunks == "QUOTA":
+            print("  model out of quota:", m); EXHAUSTED.add(m); continue
+        return chunks, got           # chunks may be None (failure / split mismatch) -> caller bisects
+    return "QUOTA", 0
 
 def load_map(): return json.load(open(MAP, encoding="utf-8")) if os.path.exists(MAP) else {}
 def save_map(m): json.dump(m, open(MAP, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
@@ -28,8 +40,8 @@ def save_clip(pcm, key, m):
 
 def do_batch(items, style, pause, min_sil, m):
     """items: [{key,text}]. Returns 'quota' or 'ok'. Bisects when the silence split does not match."""
-    chunks, got = A.run([i["text"] for i in items], style, pause=pause, min_sil=min_sil)
-    if chunks is None: return "quota"
+    chunks, got = call([i["text"] for i in items], style, pause, min_sil)
+    if chunks == "QUOTA": return "quota"
     if chunks is None or got != len(items):
         if len(items) <= 3: print("  skipped (split mismatch):", [i["key"] for i in items]); return "ok"
         h = len(items) // 2; time.sleep(20)

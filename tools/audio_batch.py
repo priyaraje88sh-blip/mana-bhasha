@@ -36,6 +36,7 @@ def split_pcm(pcm, n, min_sil=1.2):
 
 def run(items, style, model=MODEL, voice=VOICE, pause=PAUSE, min_sil=1.2):
     pcm = tts(build_prompt(items, style, pause), voice=voice, model=model, tries=2)
-    if pcm is None: return None, "quota/err"
+    if pcm == "QUOTA": return "QUOTA", 0
+    if pcm is None: return None, 0          # other failure: caller should try a smaller batch
     chunks, got = split_pcm(pcm, len(items), min_sil)
     return chunks, got

@@ -19,7 +19,7 @@ def tts(text, voice="Kore", model="gemini-2.5-flash-preview-tts", style=STYLE, t
         except urllib.error.HTTPError as e:
             msg = e.read().decode()[:300]
             print("HTTP", e.code, msg, file=sys.stderr)
-            if e.code == 429: return None            # quota — stop, don't hammer
+            if e.code == 429: return "QUOTA"          # daily quota — stop, don't hammer
             time.sleep(8 * (k + 1))
         except Exception as e:
             print("err", repr(e), file=sys.stderr); time.sleep(8 * (k + 1))
