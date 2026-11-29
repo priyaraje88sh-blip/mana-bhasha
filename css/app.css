@@ -222,3 +222,32 @@ input.name{width:100%;font:inherit;font-size:20px;padding:12px 14px;border-radiu
 
 body.adult .pic.wig{animation:pop .5s both}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+
+
+/* ===== premium layer: deep indigo + gold, calmer sky, richer depth ===== */
+body{background:linear-gradient(180deg,#f7ecff 0%,#fff3e0 45%,#eaf4ff 100%) fixed}
+body::before{opacity:.55}
+.top{background:linear-gradient(135deg,#3d2a8c,#6a3fb0 60%,#8b4fc4);box-shadow:0 3px 0 #ffd54a,0 10px 22px #2b1a6655}
+.brand .te{color:#ffe08a;text-shadow:0 2px 0 #0004}
+.chip{background:linear-gradient(#fff,#f6edff)}
+.lesson,.qcard,.plan,.install,.tip,.who button{border:2px solid #f3dfa6}
+.node .orb{box-shadow:0 8px 0 #0003,0 12px 18px #0003,inset 0 -8px 0 #0002,0 0 0 4px #ffd54a}
+.node.locked .orb{box-shadow:0 8px 0 #0003,0 12px 18px #0003,inset 0 -8px 0 #0002,0 0 0 4px #d8d0c0}
+.page{box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 6px #f3dfa6,0 6px 0 #c9a85a,0 14px 28px #0003}
+.big,.mid{text-shadow:0 5px 0 #0002,0 0 0 #fff,0 0 22px #fff}
+.btn.go{background:linear-gradient(#a6f78e,#22a566);box-shadow:0 5px 0 #14764a,0 9px 14px #0003,inset 0 3px 0 #fff8}
+h2{color:#2b1a66}
+.poem div.hl{color:var(--c);text-shadow:0 0 14px #fff,0 3px 0 #0002}
+.poem div{transition:color .3s}
+
+/* roadmap */
+.road{display:grid;gap:12px;margin:10px 0}
+.stage{display:flex;gap:12px;align-items:center;background:linear-gradient(#fff,#fff8ea);border:2px solid #f3dfa6;border-radius:22px;padding:12px;box-shadow:0 5px 0 #d9b99d,0 8px 14px #0002}
+.stage .sn{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:linear-gradient(#ffe08a,#f2a900);box-shadow:inset 0 -5px 0 #0002;flex:none}
+.stage.soon{opacity:.75}.stage.soon .sn{background:linear-gradient(#e4e0f0,#b9b2d3)}
+.stage.done .sn{background:linear-gradient(#9cf58a,#2bb673)}
+.stage .st1{font-weight:700;font-size:17px}.stage .sg{font-size:14px;opacity:.8;margin:2px 0 6px}
+.stage .sm{display:flex;align-items:center;gap:8px}
+.stage .tag{font-size:12px;font-weight:700;border-radius:10px;padding:2px 10px;background:#ffe9d6}
+.stage .tag.now{background:#d9f5e5;color:#14764a}.stage .tag.done{background:#2bb673;color:#fff}.stage .tag.soon{background:#e4e0f0;color:#4b3f7a}
+.stage .bar{flex:1;height:9px;border-radius:9px;background:#eee;overflow:hidden}.stage .bar i{display:block;height:100%;background:linear-gradient(#a8f58a,#2bb673)}

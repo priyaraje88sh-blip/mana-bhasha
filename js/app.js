@@ -38,21 +38,25 @@ function stopSpeech() {
   if ("speechSynthesis" in window) speechSynthesis.cancel();
   setTalk(false); document.querySelectorAll(".audio.playing").forEach(b => b.classList.remove("playing"));
 }
-function speak(text, btn) {
+const pick = a => a[Math.random() * a.length | 0];
+function speak(text, btn, then) {
   stopSpeech(); if (FX.muted || !text) return false;
+  const my = tok;
   const end = () => { setTalk(false); btn && btn.classList.remove("playing"); };
+  const done = () => { end(); if (then && my === tok) then(); };
   const f = AMAP[text];
   if (f) {
     player = new Audio("audio/" + C.lang + "/" + f);
     player.onplay = () => { setTalk(true); btn && btn.classList.add("playing"); };
-    player.onended = player.onerror = player.onpause = end;
-    player.play().catch(end); return true;
+    player.onended = done; player.onerror = done; player.onpause = end;
+    player.play().catch(done); return true;
   }
   if (TEV) {
     const u = new SpeechSynthesisUtterance(text); u.voice = TEV; u.lang = TEV.lang; u.rate = .8;
-    u.onstart = () => { setTalk(true); btn && btn.classList.add("playing"); }; u.onend = u.onerror = end;
+    u.onstart = () => { setTalk(true); btn && btn.classList.add("playing"); }; u.onend = u.onerror = done;
     speechSynthesis.speak(u); return true;
   }
+  if (then) then();
   return false;
 }
 const audioBtn = text => text ? `<button class="audio" data-say="${esc(text)}" data-q aria-label="Listen">🔊</button>` : "";
@@ -91,7 +95,7 @@ function route() {
   window.scrollTo(0, 0);
   if (!S.who) return onboarding();
   touchStreak();
-  ({ world, lesson, exam, plans, cert, about }[v] || home)(a, b);
+  ({ world, lesson, exam, plans, cert, about, roadmap }[v] || home)(a, b);
 }
 
 // ---------- views ----------
@@ -103,7 +107,7 @@ function onboarding() {
       <button data-w="adult"><span>🧑</span>A grown-up<br><small class="muted">learning for myself</small></button>
     </div>${installBanner()}<p class="foot">No sign-up. We never collect any data about your child.</p>`;
   wireInstall();
-  app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { S.who = b.dataset.w; save(); FX.good(); route(); });
+  app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { S.who = b.dataset.w; save(); FX.good(); route(); setTimeout(() => speak(PHRASES.welcome), 400); });
 }
 
 function worldProgress(w) { const d = w.lessons.filter(l => S.done[l.id]).length; return { d, n: w.lessons.length, pct: Math.round(100 * d / w.lessons.length) }; }
@@ -122,12 +126,13 @@ function home() {
     }).join("")}<div class="path"></div>
     <button class="node cert-node" data-cert><span class="orb">🎓</span><span class="t1">Certificate</span><span class="t2">Pass all ${C.worlds.length} tests</span></button></div>
     <aside class="tip"><b>💡 Tip for Amma &amp; Nanna</b>10 minutes a day is enough. Sit together, listen, repeat aloud, and praise every try. 🔥 counts days in a row.</aside>
-    <div class="row"><button class="btn go" data-plans>⭐ Unlock all worlds</button><button class="btn" data-about>ℹ️ About</button></div>
+    <div class="row"><button class="btn go" data-plans>⭐ Unlock all worlds</button><button class="btn" data-road>🗺️ Roadmap</button><button class="btn" data-about>ℹ️ About</button></div>
     <p class="foot">We never collect any data about your child. Progress stays only on this device.</p>`;
   wireInstall();
   app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { const w = C.worlds.find(x => x.id === b.dataset.w); go(unlocked(w) ? "world/" + w.id : "plans"); });
   $("[data-cert]").onclick = () => go("cert");
   $("[data-plans]").onclick = () => go("plans");
+  $("[data-road]").onclick = () => go("roadmap");
   $("[data-about]").onclick = () => go("about");
 }
 
@@ -167,7 +172,7 @@ function pagesFor(l) {
     h: `<div class="pic wig">${l.type === "story" ? "🦜" : "💬"}</div><div class="sent te">${it.t}</div><div class="en">${esc(it.en)}</div>${audioBtn(it.t)}` }));
   if (l.type === "poem") return [
     { b: l.title, say: null, h: `<div class="pic wig">🎵</div><div class="mid te" style="font-size:40px">${l.title}</div><div class="en">${esc(l.kind)}</div>` },
-    { b: "వినండి… listen", say: l.lines.join(". "), h: `<div class="poem te">${l.lines.map((x, i) => `<div style="animation-delay:${i * .3}s">${x}</div>`).join("")}</div>${audioBtn(l.lines.join(". "))}` },
+    { b: "🎵", poem: true, say: l.lines.join(". "), h: `<div class="poem te">${l.lines.map((x, i) => `<div style="animation-delay:${i * .3}s">${x}</div>`).join("")}</div>${audioBtn(l.lines.join(". "))}` },
     { b: "💡", say: null, h: `<div class="pic wig">💡</div><div class="say"><b>Meaning</b></div><div class="en" style="font-size:18px">${esc(l.meaning)}</div>` }];
   return [];
 }
@@ -194,7 +199,11 @@ function lesson(wid, lid) {
     $("#dots").innerHTML = pages.map((_, k) => `<i class="${k <= i ? "on" : ""}"></i>`).join("");
     $("#prev").disabled = i === 0; $("#next").textContent = i === pages.length - 1 ? "Done ⭐" : "→";
     if (dir) FX.flip();
-    setTimeout(() => { if (my === tok && pages[i].say) speak(pages[i].say); }, dir ? 420 : 700);
+    setTimeout(() => {
+      if (my !== tok || !pages[i].say) return;
+      speak(pages[i].say);
+      if (pages[i].poem && player) { const pl = player; pl.ontimeupdate = () => { const ls = document.querySelectorAll(".poem div"); if (!ls.length || !pl.duration) return; const idx = Math.min(ls.length - 1, Math.floor(pl.currentTime / pl.duration * ls.length)); ls.forEach((d, k) => d.classList.toggle("hl", k === idx)); }; }
+    }, dir ? 420 : 700);
   }
   const next = () => { if (i < pages.length - 1) { i++; show(1); } else finish(); };
   const prev = () => { if (i > 0) { i--; show(-1); } };
@@ -205,7 +214,7 @@ function lesson(wid, lid) {
   function finish() {
     stopSpeech();
     const first = !S.done[l.id]; if (first) { S.done[l.id] = 1; earn(3); }
-    FX.win(); FX.rain(34);
+    FX.win(); FX.rain(34); setTimeout(() => speak(PHRASES.lesson_done), 600);
     app.innerHTML = `<div class="result"><div class="big-ch">${ART.chitti("cheer")}</div>
       <div class="bubble" style="display:inline-block;margin:6px 0">${adult() ? "Lesson complete! " + (first ? "+3 ⭐" : "") : "బాగుంది! Super! " + (first ? "You earned 3 stars! ⭐⭐⭐" : "")}</div>
       <div class="row"><button class="btn go big" id="play">🎯 Play the game</button><button class="btn" id="back2">Back</button></div></div>`;
@@ -220,12 +229,12 @@ function qPool(w, onlyLesson) {
   const out = [];
   w.lessons.filter(l => !onlyLesson || l.id === onlyLesson).forEach(l => {
     if (l.type === "letters") l.items.forEach(it => out.push({ ans: it.t, show: it.w ? `<div class="pic wig">${it.pic}</div><div class="word te">${it.w}</div><div class="en">${esc(it.en)}</div>` : `<div class="say" style="font-size:20px">Which letter says <b>"${esc(it.s)}"</b>?</div>`,
-      prompt: it.w ? "Which letter does this word start with?" : "Find the letter", pool: l.items.map(x => x.t), say: it.w ? it.t + ". " + it.w : it.t }));
-    if (l.type === "gunintham") gunintham(l.base).slice(0, 14).forEach(r => out.push({ ans: r.t, prompt: `Which one is ${l.base} + "${r.s}"?`, show: "", pool: gunintham(l.base).map(x => x.t), say: r.t }));
-    if (l.type === "words") l.items.forEach(it => out.push({ ans: it.t, prompt: "Which word is this?", show: `<div class="pic wig">${it.pic}</div><div class="en">${esc(it.en)}</div>`, pool: l.items.map(x => x.t), small: true, say: it.t }));
-    if (l.type === "sentences" || l.type === "story") l.items.forEach(it => out.push({ ans: it.t, prompt: "Which one means:", show: `<div class="word" style="font-size:24px">"${esc(it.en)}"</div>`, pool: l.items.map(x => x.t), small: true, two: true, say: it.t }));
-    if (l.type === "poem") out.push({ ans: l.lines[1], prompt: "What comes next?", show: `<div class="te" style="font-size:20px;font-weight:700">${l.lines[0]}</div>`, pool: w.lessons.filter(x => x.type === "poem").flatMap(x => x.lines.slice(1)), small: true, two: true });
-    if (l.type === "trace") l.items.forEach(t => out.push({ ans: t, prompt: "Find this letter", show: `<div class="say">Listen, then tap the letter!</div>${audioBtn(t)}`, pool: l.items, say: t }));
+      prompt: it.w ? "Which letter does this word start with?" : "Find the letter", pool: l.items.map(x => x.t), say: it.w ? it.t + ". " + it.w : it.t, pq: it.w ? PHRASES.q_letter : PHRASES.q_sound, stim: it.w ? null : it.t }));
+    if (l.type === "gunintham") gunintham(l.base).slice(0, 14).forEach(r => out.push({ ans: r.t, prompt: `Which one is ${l.base} + "${r.s}"?`, show: "", pool: gunintham(l.base).map(x => x.t), say: r.t, pq: PHRASES.q_sound, stim: r.t }));
+    if (l.type === "words") l.items.forEach(it => out.push({ ans: it.t, prompt: "Which word is this?", show: `<div class="pic wig">${it.pic}</div><div class="en">${esc(it.en)}</div>`, pool: l.items.map(x => x.t), small: true, say: it.t, pq: PHRASES.q_word }));
+    if (l.type === "sentences" || l.type === "story") l.items.forEach(it => out.push({ ans: it.t, prompt: "Which one means:", show: `<div class="word" style="font-size:24px">"${esc(it.en)}"</div>`, pool: l.items.map(x => x.t), small: true, two: true, say: it.t, pq: PHRASES.q_mean }));
+    if (l.type === "poem") out.push({ ans: l.lines[1], prompt: "What comes next?", show: `<div class="te" style="font-size:20px;font-weight:700">${l.lines[0]}</div>`, pool: w.lessons.filter(x => x.type === "poem").flatMap(x => x.lines.slice(1)), small: true, two: true, pq: PHRASES.q_next });
+    if (l.type === "trace") l.items.forEach(t => out.push({ ans: t, prompt: "Find this letter", show: `<div class="say">Listen, then tap the letter!</div>${audioBtn(t)}`, pool: l.items, say: t, pq: PHRASES.q_find, stim: t }));
   });
   return out;
 }
@@ -241,10 +250,14 @@ function exam(wid, onlyLesson) {
     const wrongs = shuffle([...new Set(q.pool)].filter(x => x !== q.ans)).slice(0, q.two ? 1 : 2);
     const opts = shuffle([q.ans, ...wrongs]);
     app.innerHTML = `<div class="qtop">${ART.chitti("happy")}<div class="qbar"><i style="width:${100 * k / qs.length}%"></i></div><div class="combo" id="combo"></div></div>
-      <div class="qcard"><div class="qprompt">${isTest ? "📝 " : "🎯 "}${k + 1}/${qs.length} · ${q.prompt}</div>${q.show}
+      <div class="qcard"><div class="qprompt">${isTest ? "📝 " : "🎯 "}${k + 1}/${qs.length} · ${q.prompt}</div>${q.show}<button class="audio" id="qplay" data-q aria-label="Listen again">🔊</button>
       <div class="choices ${q.two ? "two" : ""}">${opts.map(o => `<button class="choice te ${q.small ? "small" : ""}" data-o="${esc(o)}" data-q>${o}</button>`).join("")}</div>
       <div class="cheer" id="cheer"></div></div>`;
     wireAudio(app);
+    const myq = tok;
+    const playQ = () => speak(q.pq, null, q.stim ? () => speak(q.stim) : null);
+    $("#qplay").onclick = () => { FX.pop(); playQ(); };
+    setTimeout(() => { if (myq === tok) playQ(); }, 500);
     const ch = $(".qtop .ch"); const mood = e => { ch.dataset.e = e; setTimeout(() => { if (ch.dataset.e === e) ch.dataset.e = "happy"; }, 1000); };
     let tried = false;
     app.querySelectorAll(".choice").forEach(b => b.onclick = () => {
@@ -255,10 +268,10 @@ function exam(wid, onlyLesson) {
         if (!tried) { right++; combo++; } else combo = 0;
         const cb = $("#combo"); if (combo >= 2) { cb.textContent = `×${combo} 🔥`; cb.classList.remove("show"); void cb.offsetWidth; cb.classList.add("show"); }
         $("#cheer").className = "cheer"; $("#cheer").textContent = tried ? "Got it 👍" : ["బాగుంది! ⭐", "Super! 🎉", "భలే! 🌟", "Wow! 💖"][k % 4];
-        mood("cheer"); if (q.say) speak(q.say);
+        mood("cheer"); const pr = pick(PHRASES.praise); if (q.say) speak(q.say, null, () => speak(pr)); else speak(pr);
         app.querySelectorAll(".choice").forEach(x => x.disabled = true);
-        setTimeout(() => { k++; k < qs.length ? ask() : done(); }, 1200);
-      } else { tried = true; combo = 0; FX.bad(); b.classList.add("wrong"); mood("oops"); $("#cheer").className = "cheer no"; $("#cheer").textContent = isTest ? "Not this one…" : "Try again 🙂"; $("#combo").textContent = ""; }
+        setTimeout(() => { k++; k < qs.length ? ask() : done(); }, 2200);
+      } else { tried = true; combo = 0; FX.bad(); b.classList.add("wrong"); mood("oops"); $("#cheer").className = "cheer no"; $("#cheer").textContent = isTest ? "Not this one…" : "Try again 🙂"; $("#combo").textContent = ""; speak(pick(PHRASES.retry)); }
     });
   }
   async function done() {
@@ -273,6 +286,7 @@ function exam(wid, onlyLesson) {
     $("#back2").onclick = () => go("world/" + w.id);
     const my = tok;
     if (pass) { FX.win(); FX.rain(40); }
+    setTimeout(() => { if (my === tok) speak(isTest ? (pass ? PHRASES.test_pass : PHRASES.test_fail) : pick(PHRASES.praise)); }, 700);
     for (let i = 0; i < st; i++) { await wait(350); if (my !== tok) return; FX.star(i); }
   }
   qs.length ? ask() : home();
@@ -285,7 +299,7 @@ function trace(w, l) {
     app.innerHTML = `${guide(adult() ? "Trace the letter with your finger." : "Draw over the letter with your finger! ✍️", "think")}
       <div class="tracebox" id="tb"><div class="ghost te">${t}</div><canvas id="cv"></canvas></div>
       <div class="row"><button class="btn" id="clr">🧽 Clear</button>${audioBtn(t)}<button class="btn go" id="ok">${i < l.items.length - 1 ? "Next →" : "Done ⭐"}</button></div>`;
-    wireAudio(app); setTimeout(() => speak(t), 500);
+    wireAudio(app); setTimeout(() => speak(i === 0 ? PHRASES.trace : null, null, () => speak(t)), 500);
     const cv = $("#cv"), tb = $("#tb"); const r = tb.getBoundingClientRect(); const dpr = devicePixelRatio || 1;
     cv.width = r.width * dpr; cv.height = r.height * dpr; const g = cv.getContext("2d"); g.scale(dpr, dpr);
     g.lineCap = g.lineJoin = "round"; g.lineWidth = 18; g.strokeStyle = w.color;
@@ -305,15 +319,33 @@ function trace(w, l) {
   draw();
 }
 
+function roadmap() {
+  const worldById = id => C.worlds.find(w => w.id === id);
+  const stageStatus = st => {
+    if (!st.worlds.length) return { tag: "In development", pct: 0, cls: "soon" };
+    const passed = st.worlds.filter(id => S.exams[id]).length;
+    return { tag: passed === st.worlds.length ? "Completed ✓" : "Available now", pct: Math.round(100 * passed / st.worlds.length), cls: passed === st.worlds.length ? "done" : "now" };
+  };
+  app.innerHTML = `<h2>Your path to fluent Telugu</h2>
+    ${guide("Follow the path one stage at a time. 15 minutes a day is enough. Every stage ends with a test, and you earn a certificate at the end. 🎓", "happy")}
+    <div class="road">${ROADMAP.map(st => { const x = stageStatus(st); return `<div class="stage ${x.cls}">
+      <div class="sn">${st.icon}</div>
+      <div class="sb"><div class="st1"><span class="te">${st.n}. ${st.te}</span> · ${st.en}</div>
+        <div class="sg">${st.goal}</div>
+        <div class="sm"><span class="tag ${x.cls}">${x.tag}</span>${st.worlds.length ? `<span class="bar"><i style="width:${x.pct}%"></i></span>` : ""}</div></div></div>`; }).join("")}</div>
+    <aside class="tip"><b>How each stage works</b>1. <b>Learn</b> — a teacher speaks and shows each letter or word. 2. <b>Play</b> — a game to practise. 3. <b>Test</b> — pass with 80%. 4. <b>Earn</b> stars, badges and the final certificate.</aside>
+    <aside class="tip"><b>Honest note</b>Stages 6–8 are being built right now. Stages 1–5 are ready to learn today; we keep adding lessons to them too.</aside>`;
+}
+
 function plans() {
   app.innerHTML = `${guide("Unlock all 8 worlds: consonants, guninthalu, words, speaking, reading, songs & poems — plus all tests and the certificate! 🎓", "cheer")}
     <div class="plans">
-      <div class="plan best"><span class="ribbon">BEST VALUE</span><div class="price">$39 <small>/ year</small></div>
-        <ul><li>All 8 worlds + tests + certificate</li><li>All children in your home</li><li>Works offline</li><li>7-day full refund, no questions</li></ul></div>
-      <div class="plan"><div class="price">$4.99 <small>/ month</small></div><ul><li>Everything, month to month</li><li>Cancel any time</li></ul></div>
+      <div class="plan best"><span class="ribbon">BEST VALUE</span><div class="price">$99 <small>/ year · family</small></div>
+        <ul><li>All 8 worlds, tests and certificate</li><li>Every child and grown-up in your home</li><li>Teacher voice, songs, games, works offline</li><li>New lessons added all year</li><li>7-day full refund, no questions</li></ul></div>
+      <div class="plan"><div class="price">$12.99 <small>/ month</small></div><ul><li>Everything, month to month</li><li>Cancel any time</li></ul></div>
     </div>
     <div class="row"><button class="btn go big" disabled>Payments open very soon 🙏</button></div>
-    <p class="foot">First world is free forever. Compare: weekly classes often cost $300+ per year.</p>`;
+    <p class="foot">First world is free forever. Compare: weekly community classes often cost $300+ per year, and need a weekly drive.</p>`;
 }
 
 function cert() {

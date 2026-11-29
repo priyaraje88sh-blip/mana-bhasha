@@ -261,6 +261,36 @@ const TE = {
   ],
 };
 
+// Spoken phrases for the app itself (quiz questions, praise…). The key used to look up audio is the text itself.
+const PHRASES = {
+  welcome: "నమస్తే! నేను చిట్టిని. మనం కలిసి తెలుగు నేర్చుకుందాం!",
+  q_letter: "ఈ బొమ్మ ఏ అక్షరంతో మొదలవుతుంది?",
+  q_find: "ఈ అక్షరాన్ని కనుక్కో!",
+  q_sound: "విను! ఇది ఏ అక్షరం?",
+  q_word: "ఈ బొమ్మ పేరు ఏమిటి?",
+  q_mean: "దీన్ని తెలుగులో ఏమంటారు?",
+  q_next: "తర్వాతి లైన్ ఏది?",
+  praise: ["భలే!", "చాలా బాగుంది!", "అద్భుతం!", "శభాష్!", "సూపర్!"],
+  retry: ["మళ్ళీ ప్రయత్నించు.", "పర్వాలేదు, మళ్ళీ చూడు."],
+  lesson_done: "శభాష్! పాఠం పూర్తయింది!",
+  test_pass: "అభినందనలు! పరీక్ష పాసయ్యావు!",
+  test_fail: "దాదాపు వచ్చేసింది! ఇంకొంచెం సాధన చేసి మళ్ళీ ప్రయత్నించు.",
+  trace: "వేలితో అక్షరాన్ని దిద్దు!",
+  cert: "అభినందనలు! నీ తెలుగు సర్టిఫికేట్ సిద్ధం!",
+};
+
+// The full learning path. "worlds" = world ids that are already built; stages without worlds are in development.
+const ROADMAP = [
+  { n: 1, en: "Foundation", te: "పునాది", icon: "🔤", worlds: ["achulu", "hallulu", "gunintalu", "vattulu"], goal: "Read and write every Telugu letter, sound and joined letter." },
+  { n: 2, en: "Everyday words", te: "పదాలు", icon: "🏠", worlds: ["padalu"], goal: "Build a vocabulary for home: family, food, body, colours, numbers, animals, festivals." },
+  { n: 3, en: "First conversations", te: "మాటలు", icon: "💬", worlds: ["matalu"], goal: "Greet, ask and answer — and talk with grandparents and relatives." },
+  { n: 4, en: "Reading & writing", te: "చదువు-రాత", icon: "✍️", worlds: ["chaduvu"], goal: "Trace letters and read short stories." },
+  { n: 5, en: "Songs & poems", te: "పాటలు-పద్యాలు", icon: "🎵", worlds: ["patalu"], goal: "Sing lullabies and recite classic poems with their meaning." },
+  { n: 6, en: "Sentences & grammar", te: "వాక్యాలు", icon: "🧩", worlds: [], goal: "Build your own sentences: questions, tenses, polite forms." },
+  { n: 7, en: "Real-life Telugu", te: "నిజ జీవితం", icon: "📞", worlds: [], goal: "Phone calls, shopping, travel, festivals — Telugu you can use with family." },
+  { n: 8, en: "Fluent & professional", te: "ధారాళంగా", icon: "🎓", worlds: [], goal: "Formal and workplace Telugu, reading stories and news, writing letters and messages." },
+];
+
 // Build gunintham rows from Unicode vowel signs (always correct by construction).
 function gunintham(base) {
   const names = ["a", "aa", "i", "ee", "u", "oo", "ru", "roo", "e", "ē", "ai", "o", "ō", "au", "am", "aha"];
