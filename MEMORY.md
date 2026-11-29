@@ -57,6 +57,7 @@
 ## తర్వాతి పనులు
 0. ఫోన్ నోటిఫికేషన్ ఫిక్స్.
 1. యూజర్ ఆడియో + కంటెంట్ చెక్. సొంత SVG బొమ్మలు (ఎమోజీల బదులు).
-2. ▶️ ఇప్పుడు: Cloudflare Pages సెటప్ (యూజర్ స్క్రీన్‌షాట్‌లతో).
+2. ✅ Cloudflare Pages: ప్రాజెక్ట్ mana-bhasha (priyaraje88sh@gmail.com ఖాతా) → https://mana-bhasha.pages.dev ; GitHub main కి push చేస్తే ఆటోమేటిక్ డిప్లాయ్. Cloudflare కి GitHub యాక్సెస్: mana-bhasha రిపో మాత్రమే (mana-pathakalu లేదు). ⚠️ ఈ సెషన్ నుంచి pages.dev కి కనెక్ట్ అవ్వదు (నెట్‌వర్క్ బ్లాక్) — యూజర్ ఫోన్‌లో చూసి చెప్పాలి.
+2b. ▶️ ఇప్పుడు: యూజర్ ఫోన్‌లో సైట్ చూసి, అక్షరాలు/ఆడియో చెక్ చేయాలి.
 3. లీగల్ పేజీలు (Terms, Privacy, Refund, Shipping, Contact).
 4. Razorpay లింక్.
