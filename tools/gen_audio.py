@@ -68,4 +68,4 @@ def main():
                 print("QUOTA — stopping. Re-run later."); return
             time.sleep(20)
     print("ALL DONE", len(m), "clips")
-main()
+if __name__ == "__main__": main()
