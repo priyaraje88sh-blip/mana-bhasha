@@ -43,7 +43,8 @@ def do_batch(items, style, pause, min_sil, m):
     chunks, got = call([i["text"] for i in items], style, pause, min_sil)
     if chunks == "QUOTA": return "quota"
     if chunks is None or got != len(items):
-        print(f"  split not clear for {len(items)} items (got {got}) -> bisect", flush=True)
+        print(f"  split not clear for {len(items)} items (got {got}); raw audio kept in /tmp/mb_raw", flush=True)
+        if got != 0 and len(items) > 3 and chunks is not None: print("  -> bisecting (costs quota)", flush=True)
         if len(items) <= 3: print("  skipped (split mismatch):", [i["key"] for i in items]); return "ok"
         h = len(items) // 2; time.sleep(20)
         return _two(items[:h], items[h:], style, pause, min_sil, m)
