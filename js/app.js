@@ -263,7 +263,7 @@ function pagesFor(l) {
     b: it.t + (it.w ? " … " + it.w : ""), say: it.w ? it.t + ". " + it.w : it.t,
     h: `<div class="ltr"><div class="rays"></div><div class="big te">${it.t}</div></div>
       ${it.s ? `<div class="say">Say <b>"${esc(it.s)}"</b>${it.hint ? " — " + esc(it.hint) : ""}</div>` : ""}
-      ${it.w ? wpic(it.w, it.pic) : `<div class="pic wig">${it.pic}</div>`}${it.w ? `<div class="word te">${it.w}</div>${trLine(it.w)}` : ""}<div class="en">${esc(it.en)}</div>${it.w ? "" : `<div class="say" style="font-size:15px;margin:6px 0">${esc(it.hint || "")}</div>`}${audioBtn(it.w ? it.t + ". " + it.w : it.t)}` });
+      ${it.w ? wpic(it.w, it.pic) : `<div class="pic wig">${it.pic}</div>`}${it.w ? `<div class="word te">${it.w}</div>${trLine(it.w)}` : ""}<div class="en">${esc(it.en)}</div>${it.w ? "" : it.w2 ? `${wpic(it.w2, "")}<div class="word te">${it.w2}</div>${trLine(it.w2)}` : `<div class="say" style="font-size:15px;margin:6px 0">${esc(it.hint || "")}</div>`}${audioBtn(it.w ? it.t + ". " + it.w : it.w2 ? it.t + ". " + it.w2 : it.t)}` });
   if (l.type === "letters") return l.items.map(L);
   if (l.type === "gunintham") {
     const row = gunintham(l.base);
