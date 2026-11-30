@@ -292,7 +292,8 @@ function lesson(wid, lid) {
   const pages = pagesFor(l); let i = 0;
   app.innerHTML = `<div class="lstage"><div class="bdwrap"><img class="bdimg" src="art/bg/board.webp" alt="" decoding="async"><div class="book" id="book"></div><img class="perchowl owl ch" data-talk data-lip="mascot" src="art/mascot/wave.webp" alt=""></div>
       <img class="teach" id="teach" data-talk data-lip="teacher" src="art/teacher/idle.webp" alt=""><div class="spk" id="spk"></div></div><div class="bubble te" id="bub" hidden></div>
-    <div class="navrow"><button class="btn" id="prev" data-q>←</button><div class="dots" id="dots"></div><button class="btn go" id="next" data-q>→</button></div>`;
+    <div class="navrow"><button class="btn" id="prev" data-q>←</button><div class="dots" id="dots"></div><button class="btn go" id="next" data-q>→</button></div>
+    <div class="gtip">💡 ${adult() ? "Repeat each one aloud 3 times." : "Listen first, then say it back together."}</div>`;
   const book = $("#book");
   function show(dir) {
     const my = ++tok;
