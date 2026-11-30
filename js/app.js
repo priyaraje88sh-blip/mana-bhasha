@@ -346,11 +346,11 @@ function qPool(w, onlyLesson) {
         prompt: art ? "Which letter does this start with?" : "Find the letter you hear", pool: l.items.map(x => x.t),
         say: it.w ? it.t + ". " + it.w : it.t, pq: art ? PHRASES.q_letter : PHRASES.q_sound, stim: art ? null : it.t });
     });
-    if (l.type === "gunintham") gunintham(l.base).slice(0, 14).forEach(r => out.push({ ans: r.t, prompt: `Which one is ${l.base} + "${r.s}"?`, art: false, show: qlisten(), pool: gunintham(l.base).map(x => x.t), say: r.t, pq: PHRASES.q_sound, stim: r.t }));
+    if (l.type === "gunintham") gunintham(l.base).slice(0, 14).forEach(r => out.push({ ans: r.t, prompt: `Which one is ${l.base} + "${r.s}"?`, art: false, kind: "listen", show: qlisten(), pool: gunintham(l.base).map(x => x.t), say: r.t, pq: PHRASES.q_sound, stim: r.t }));
     if (l.type === "words") l.items.forEach(it => out.push({ ans: it.t, prompt: WMAP[it.t] ? "Which word is this?" : "Which word means this?", art: !!WMAP[it.t], show: WMAP[it.t] ? qpic(it.t) : qbig(`“${esc(it.en)}”`), pool: l.items.map(x => x.t), small: true, say: it.t, pq: PHRASES.q_word }));
     if (l.type === "sentences" || l.type === "story") l.items.forEach(it => out.push({ ans: it.t, prompt: "Which one means:", show: `<div class="word" style="font-size:24px">"${esc(it.en)}"</div>`, pool: l.items.map(x => x.t), small: true, two: true, say: it.t, pq: PHRASES.q_mean }));
     if (l.type === "poem") out.push({ ans: l.lines[1], prompt: "What comes next?", show: `<div class="te" style="font-size:20px;font-weight:700">${l.lines[0]}</div>`, pool: w.lessons.filter(x => x.type === "poem").flatMap(x => x.lines.slice(1)), small: true, two: true, pq: PHRASES.q_next });
-    if (l.type === "trace") l.items.forEach(t => out.push({ ans: t, prompt: "Find this letter", art: false, show: qlisten(), pool: l.items, say: t, pq: PHRASES.q_find, stim: t }));
+    if (l.type === "trace") l.items.forEach(t => out.push({ ans: t, prompt: "Find this letter", art: false, kind: "listen", show: qlisten(), pool: l.items, say: t, pq: PHRASES.q_find, stim: t }));
   });
   return out;
 }
@@ -362,8 +362,9 @@ function exam(wid, onlyLesson) {
   document.documentElement.style.setProperty("--c", w.color);
   const isTest = !onlyLesson;
   const pool = qPool(w, onlyLesson), N = isTest ? 10 : 6;
-  const withArt = shuffle(pool.filter(q => q.art !== false)), noArt = shuffle(pool.filter(q => q.art === false));
-  const qs = shuffle([...withArt, ...noArt].slice(0, N));   // picture questions first; sound/text ones only to fill up
+  // only questions with a real picture (or listening-type lessons); questions without a related picture are left out
+  const keep = pool.filter(q => q.art !== false || q.kind === "listen");
+  const qs = shuffle((keep.length ? keep : pool)).slice(0, N);   // a world with no pictures yet falls back to all questions
   let k = 0, right = 0, combo = 0;
   function ask() {
     const q = qs[k];

@@ -4,12 +4,12 @@ import sys, os, numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 KEYS = {"green": (0, 255, 0), "magenta": (255, 0, 255), "blue": (0, 0, 255)}
-def cut(path, keyname, outdir, maxside, names, thr_hard=70, thr_soft=140):
+def cut(path, keyname, outdir, maxside, names, thr_hard=70, thr_soft=140, cols=2, rows=2):
     key = KEYS[keyname]; im = Image.open(path).convert("RGB"); W, H = im.size
     arr = np.asarray(im).astype(np.float32); os.makedirs(outdir, exist_ok=True)
     for q, name in enumerate(names):
-        x0 = (q % 2) * W // 2; y0 = (q // 2) * H // 2
-        c = arr[y0:y0 + H // 2, x0:x0 + W // 2]
+        x0 = (q % cols) * W // cols; y0 = (q // cols) * H // rows
+        c = arr[y0:y0 + H // rows, x0:x0 + W // cols]
         d = np.sqrt(((c - np.array(key, np.float32)) ** 2).sum(2))
         lab, _ = ndi.label(d < thr_soft)
         border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
