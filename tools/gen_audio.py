@@ -13,14 +13,17 @@ CHEER = "Speak in Telugu in a cheerful, encouraging, expressive voice, like a te
 LULLABY = "Sing this traditional Telugu lullaby in a soft, sweet, melodious sing-song voice, as one flowing verse, like a loving grandmother singing to a child."
 WARN = "Speak in Telugu sternly and firmly, like a strict teacher correcting a mistake in class: short, sharp and serious, but not shouting and not cruel."
 PADYAM = "Recite each classical Telugu padyam in the traditional melodic poetic chanting style, rhythmic and clear, as one continuous verse."
-PLAN = [  # group, style, batch size, pause seconds, min silence to cut on
-    ("letters", TEACH, 12, 3, 1.2), ("phrases", CHEER, 12, 3, 1.2), ("warn", WARN, 3, 3, 1.2), ("sentences", CONV, 10, 3, 1.2),
-    ("words", TEACH, 14, 3, 1.2), ("gunin", TEACH, 16, 3, 1.2), ("lullaby", LULLABY, 1, 3, 1.2), ("padyam", PADYAM, 3, 5, 2.5)]
+PLAN = [  # group, style, batch size, pause seconds, min silence to cut on  (order = most useful first)
+    ("phrases", CHEER, 8, 3, 1.2), ("warn", WARN, 8, 3, 1.2), ("letters", TEACH, 8, 3, 1.2), ("sentences", CONV, 8, 3, 1.2),
+    ("words", TEACH, 8, 3, 1.2), ("gunin", TEACH, 8, 3, 1.2), ("lullaby", LULLABY, 1, 3, 1.2), ("padyam", PADYAM, 3, 5, 2.5)]
 
-MODELS = ["gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts"]  # same Vindemiatrix voice (owner checked: they sound alike)
+MODELS = ["gemini-3.8-flash-tts"]   # ONLY the model the owner approved (Vindemiatrix S4); never mix models
+MAX_REQ = int(os.environ.get("MB_MAX_REQ", "9")); reqs = [0]   # free tier is ~10 requests/day; stay under it
 EXHAUSTED = set()
 
 def call(items, style, pause, min_sil):
+    if reqs[0] >= MAX_REQ: return "QUOTA", 0
+    reqs[0] += 1
     for m in MODELS:
         if m in EXHAUSTED: continue
         chunks, got = A.run(items, style, model=m, pause=pause, min_sil=min_sil)
@@ -60,9 +63,10 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     items = json.loads(subprocess.check_output(["node", os.path.join(ROOT, "tools", "export_items.js")]))
     m = load_map()
-    for group, style, size, pause, min_sil in PLAN:
-        todo = [i for i in items[group] if not (i["key"] in m and os.path.exists(os.path.join(OUT, m[i["key"]])))]
-        print(f"{group}: {len(todo)} to do")
+    for free_pass in (True, False):   # free-lesson clips first, then the rest
+      for group, style, size, pause, min_sil in PLAN:
+        todo = [i for i in items[group] if bool(i.get("free")) == free_pass and not (i["key"] in m and os.path.exists(os.path.join(OUT, m[i["key"]])))]
+        print(f"{group} free={free_pass}: {len(todo)} to do")
         for k in range(0, len(todo), size):
             if do_batch(todo[k:k + size], style, pause, min_sil, m) == "quota":
                 print("QUOTA — stopping. Re-run later."); return
