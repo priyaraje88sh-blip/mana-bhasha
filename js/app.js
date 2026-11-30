@@ -334,21 +334,23 @@ function lesson(wid, lid) {
 }
 
 // Questions from a lesson (or the whole world for the test)
+const qlisten = () => `<div class="qlisten">${SPK}</div><div class="say">Listen, then tap the answer</div>`;
+const qbig = t => `<div class="qbig">${t}</div>`;
 const qpic = word => `<div class="qpic"><img src="art/words/${WMAP[word]}" alt="" decoding="async"></div>`;
 function qPool(w, onlyLesson) {
   const out = [];
   w.lessons.filter(l => !onlyLesson || l.id === onlyLesson).forEach(l => {
     if (l.type === "letters") l.items.forEach(it => {
       const art = it.w && WMAP[it.w];
-      out.push({ ans: it.t, show: art ? qpic(it.w) : `<div class="say">Listen, then tap the letter</div>`,
+      out.push({ ans: it.t, art: !!art, show: art ? qpic(it.w) : qlisten(),
         prompt: art ? "Which letter does this start with?" : "Find the letter you hear", pool: l.items.map(x => x.t),
         say: it.w ? it.t + ". " + it.w : it.t, pq: art ? PHRASES.q_letter : PHRASES.q_sound, stim: art ? null : it.t });
     });
-    if (l.type === "gunintham") gunintham(l.base).slice(0, 14).forEach(r => out.push({ ans: r.t, prompt: `Which one is ${l.base} + "${r.s}"?`, show: "", pool: gunintham(l.base).map(x => x.t), say: r.t, pq: PHRASES.q_sound, stim: r.t }));
-    if (l.type === "words") l.items.forEach(it => out.push({ ans: it.t, prompt: WMAP[it.t] ? "Which word is this?" : `Which word means “${esc(it.en)}”?`, show: WMAP[it.t] ? qpic(it.t) : "", pool: l.items.map(x => x.t), small: true, say: it.t, pq: PHRASES.q_word }));
+    if (l.type === "gunintham") gunintham(l.base).slice(0, 14).forEach(r => out.push({ ans: r.t, prompt: `Which one is ${l.base} + "${r.s}"?`, art: false, show: qlisten(), pool: gunintham(l.base).map(x => x.t), say: r.t, pq: PHRASES.q_sound, stim: r.t }));
+    if (l.type === "words") l.items.forEach(it => out.push({ ans: it.t, prompt: WMAP[it.t] ? "Which word is this?" : "Which word means this?", art: !!WMAP[it.t], show: WMAP[it.t] ? qpic(it.t) : qbig(`“${esc(it.en)}”`), pool: l.items.map(x => x.t), small: true, say: it.t, pq: PHRASES.q_word }));
     if (l.type === "sentences" || l.type === "story") l.items.forEach(it => out.push({ ans: it.t, prompt: "Which one means:", show: `<div class="word" style="font-size:24px">"${esc(it.en)}"</div>`, pool: l.items.map(x => x.t), small: true, two: true, say: it.t, pq: PHRASES.q_mean }));
     if (l.type === "poem") out.push({ ans: l.lines[1], prompt: "What comes next?", show: `<div class="te" style="font-size:20px;font-weight:700">${l.lines[0]}</div>`, pool: w.lessons.filter(x => x.type === "poem").flatMap(x => x.lines.slice(1)), small: true, two: true, pq: PHRASES.q_next });
-    if (l.type === "trace") l.items.forEach(t => out.push({ ans: t, prompt: "Find this letter", show: `<div class="say">Listen, then tap the letter</div>`, pool: l.items, say: t, pq: PHRASES.q_find, stim: t }));
+    if (l.type === "trace") l.items.forEach(t => out.push({ ans: t, prompt: "Find this letter", art: false, show: qlisten(), pool: l.items, say: t, pq: PHRASES.q_find, stim: t }));
   });
   return out;
 }
@@ -359,7 +361,9 @@ function exam(wid, onlyLesson) {
   if (onlyLesson && !canLesson(w, w.lessons.find(x => x.id === onlyLesson))) return plans();
   document.documentElement.style.setProperty("--c", w.color);
   const isTest = !onlyLesson;
-  const qs = shuffle(qPool(w, onlyLesson)).slice(0, isTest ? 10 : 6);
+  const pool = qPool(w, onlyLesson), N = isTest ? 10 : 6;
+  const withArt = shuffle(pool.filter(q => q.art !== false)), noArt = shuffle(pool.filter(q => q.art === false));
+  const qs = shuffle([...withArt, ...noArt].slice(0, N));   // picture questions first; sound/text ones only to fill up
   let k = 0, right = 0, combo = 0;
   function ask() {
     const q = qs[k];

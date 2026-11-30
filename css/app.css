@@ -601,3 +601,11 @@ body::before{background-position:30% top!important}
 .lstage .book .qseg img{width:20px;height:20px}
 .lstage .book .combo{position:absolute;right:8px;top:4px;z-index:5;min-width:0;font-size:14px;color:#d6336c;text-shadow:none}
 .qs .qpage{padding-bottom:30px!important}
+
+/* every question shows something: picture, big text, or an animated listening speaker */
+.qlisten{width:clamp(84px,26vw,112px);height:clamp(84px,26vw,112px);margin:2px auto;border-radius:50%;padding:6px;
+  background:radial-gradient(circle at 34% 26%,#fff8 0 9%,#fff0 10%),linear-gradient(#a06af0,#5a2aae);border:5px solid var(--gold);box-shadow:0 6px 0 #b88a1d,0 10px 16px #1b0a4a55;animation:pop .5s both}
+.qlisten svg{width:100%;height:100%;transform:scale(1.15)}
+.qlisten .sp{fill:#fff}.qlisten .w{fill:none;stroke:#ffe27a;stroke-width:6;stroke-linecap:round;animation:wv 1.1s ease-in-out infinite}
+.qlisten .w2{animation-delay:.18s}.qlisten .w3{animation-delay:.36s}
+.qbig{font-size:clamp(24px,7.6vw,32px);font-weight:700;color:#5a1fb0;margin:6px 0;line-height:1.25;animation:pop .5s both}
