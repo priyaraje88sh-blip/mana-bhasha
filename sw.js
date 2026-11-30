@@ -1,6 +1,6 @@
 // Offline cache for Mana Bhasha. Bump VERSION on every release.
-const VERSION = "mb-v18";
-const CORE = ["./", "index.html", "css/app.css", "js/content-te.js", "js/content-te-more.js", "js/content-te-more2.js", "js/fx.js", "js/art.js", "js/app.js", "art/chitti.svg", "art/mascot/mascot_idle.webp", "art/mascot/speak_a.webp", "art/mascot/speak_b.webp", "art/mascot/wave.webp", "art/mascot/happy.webp", "art/mascot/celebrate.webp", "art/mascot/think.webp", "art/mascot/encourage.webp", "art/mascot/sad.webp", "art/islands/island_achulu.webp", "art/islands/island_hallulu.webp", "art/islands/island_gunintalu.webp", "art/islands/island_vattulu.webp",
+const VERSION = "mb-v20";
+const CORE = ["./", "index.html", "css/app.css", "js/content-te.js", "js/content-te-more.js", "js/content-te-more2.js", "js/fx.js", "js/art.js", "js/app.js", "art/chitti.svg", "art/mascot/mascot_idle.webp", "art/mascot/speak_a.webp", "art/mascot/speak_b.webp", "art/mascot/wave.webp", "art/mascot/happy.webp", "art/mascot/celebrate.webp", "art/mascot/think.webp", "art/mascot/encourage.webp", "art/mascot/sad.webp", "art/islands/island_achulu.webp", "art/islands/island_hallulu.webp", "art/islands/island_gunintalu.webp", "art/islands/island_vattulu.webp", "art/islands/island_padalu.webp", "art/islands/island_matalu.webp", "art/islands/island_vakyalu.webp", "art/islands/island_jeevitam.webp",
   "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "audio/te/map.json",
   "fonts/noto-sans-telugu-telugu-400-normal.woff2", "fonts/noto-sans-telugu-telugu-700-normal.woff2",
   "fonts/noto-sans-telugu-latin-400-normal.woff2", "fonts/noto-sans-telugu-latin-700-normal.woff2"];

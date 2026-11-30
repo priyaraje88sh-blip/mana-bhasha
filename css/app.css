@@ -322,7 +322,7 @@ img.ch.owl[data-e=think]{transform:rotate(-6deg)}
 .node.now .isl{animation:islfloat 2.6s ease-in-out infinite}
 .node:not(.now) .isl{animation:islfloat 4.5s ease-in-out infinite}
 @keyframes islfloat{50%{transform:translateY(-8px)}}
-.node.locked .isl img{filter:grayscale(.75) brightness(.85) drop-shadow(0 12px 10px #1b0a4a66)}
+.node.locked .isl img{filter:grayscale(.55) brightness(.95) drop-shadow(0 12px 10px #1b0a4a66)}
 .node .isl .lock{position:absolute;right:12%;top:6%;font-size:30px}
 .node .t1{margin-top:6px}
 @media (prefers-reduced-motion:reduce){.node .isl{animation:none!important}}
