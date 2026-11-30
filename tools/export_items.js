@@ -1,6 +1,6 @@
 // Prints every clip the app can speak, grouped by how it should sound. Used by gen_audio.py
 const fs = require("fs");
-eval(fs.readFileSync(__dirname + "/../js/content-te.js", "utf8") + ";" + fs.readFileSync(__dirname + "/../js/content-te-more.js", "utf8") + ";globalThis.TE=TE;globalThis.G=gunintham;globalThis.PH=PHRASES");
+eval(fs.readFileSync(__dirname + "/../js/content-te.js", "utf8") + ";" + fs.readFileSync(__dirname + "/../js/content-te-more.js", "utf8") + ";" + fs.readFileSync(__dirname + "/../js/content-te-more2.js", "utf8") + ";globalThis.TE=TE;globalThis.G=gunintham;globalThis.PH=PHRASES");
 const out = { letters: [], gunin: [], words: [], sentences: [], phrases: [], warn: [], lullaby: [], padyam: [] };
 const add = (g, key, text) => { if (!out[g].some(x => x.key === key)) out[g].push({ key, text }); };
 for (const w of TE.worlds) for (const l of w.lessons) {

@@ -23,6 +23,8 @@ function touchStreak() {
   S.streak = S.last === y ? S.streak + 1 : 1; S.last = t; save();
 }
 function paintChips() { $("#stars").textContent = "⭐ " + S.stars; $("#streak").textContent = "🔥 " + S.streak; $("#snd").textContent = FX.muted ? "🔇" : "🔊"; }
+// Practice minutes per day — kept only on this device, shown in the Parent corner.
+setInterval(() => { if (document.visibilityState === "visible" && S.who) { S.min = S.min || {}; const t = today(); S.min[t] = Math.round(((S.min[t] || 0) + 0.5) * 10) / 10; localStorage.setItem(KEY, JSON.stringify(S)); } }, 30000);
 function earn(n) { S.stars += n; save(); const c = $("#stars"); c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); }
 
 // Telugu → simple English letters (approximate; helps beginners read along). Capitals = tongue-curled sounds.
@@ -48,6 +50,8 @@ const ROM = (() => {
 })();
 const trLine = t => /[ఀ-౿]/.test(t) ? `<div class="tr">${esc(ROM(t))}</div>` : "";
 const unlocked = w => PREVIEW || w.free || S.plan === "full";
+// The first lesson of every world is free so families can taste the whole course before paying.
+const canLesson = (w, l) => unlocked(w) || w.lessons[0] === l;
 const adult = () => S.who === "adult";
 const starsFor = pct => pct >= 95 ? 3 : pct >= 80 ? 2 : pct >= 50 ? 1 : 0;
 
@@ -118,7 +122,7 @@ function route() {
   window.scrollTo(0, 0);
   if (!S.who) return onboarding();
   touchStreak();
-  ({ world, lesson, exam, plans, cert, about, roadmap }[v] || home)(a, b);
+  ({ world, lesson, exam, plans, cert, about, roadmap, parent }[v] || home)(a, b);
 }
 
 // ---------- views ----------
@@ -144,34 +148,34 @@ function home() {
       const lock = !unlocked(w); const st = S.exams[w.id] ? starsFor(S.exams[w.id]) : 0;
       return `${i ? '<div class="path"></div>' : ""}<button class="node ${lock ? "locked" : ""} ${nowW === w ? "now" : ""}" style="--c:${w.color};animation-delay:${i * .06}s" data-w="${w.id}">
         <span class="orb te">${w.icon}${lock ? '<span class="lock">🔒</span>' : ""}</span>
-        <span class="t1 te">${w.te}</span><span class="t2">${i + 1}. ${w.en}${w.free ? " · FREE" : ""}</span>
+        <span class="t1 te">${w.te}</span><span class="t2">${i + 1}. ${w.en}${w.free ? " · FREE" : " · 1st lesson free"}</span>
         <span class="sts">${S.exams[w.id] ? "⭐".repeat(st) + "☆".repeat(3 - st) : ""}</span></button>`;
     }).join("")}<div class="path"></div>
     <button class="node cert-node" data-cert><span class="orb">🎓</span><span class="t1">Certificate</span><span class="t2">Pass all ${C.worlds.length} tests</span></button></div>
     <aside class="tip"><b>💡 Tip for Amma &amp; Nanna</b>10 minutes a day is enough. Sit together, listen, repeat aloud, and praise every try. 🔥 counts days in a row.</aside>
-    <div class="row"><button class="btn go" data-plans>⭐ Unlock all worlds</button><button class="btn" data-road>🗺️ Roadmap</button><button class="btn" data-about>ℹ️ About</button></div>
+    <div class="row"><button class="btn go" data-plans>⭐ Unlock all worlds</button><button class="btn" data-road>🗺️ Course path</button><button class="btn" data-parent>👨‍👩‍👧 Parent corner</button><button class="btn" data-about>ℹ️ About</button></div>
     <p class="foot">We never collect any data about your child. Progress stays only on this device.</p>`;
   wireInstall();
-  app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { const w = C.worlds.find(x => x.id === b.dataset.w); go(unlocked(w) ? "world/" + w.id : "plans"); });
+  app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { const w = C.worlds.find(x => x.id === b.dataset.w); go("world/" + w.id); });
   $("[data-cert]").onclick = () => go("cert");
   $("[data-plans]").onclick = () => go("plans");
   $("[data-road]").onclick = () => go("roadmap");
+  $("[data-parent]").onclick = () => go("parent");
   $("[data-about]").onclick = () => go("about");
 }
 
 function world(id) {
   const w = C.worlds.find(x => x.id === id); if (!w) return home();
-  if (!unlocked(w)) return plans();
   document.documentElement.style.setProperty("--c", w.color);
   const allDone = w.lessons.every(l => S.done[l.id]);
   app.innerHTML = `<div class="whead"><span class="orb te">${w.icon}</span><div><h2 class="te" style="margin:0">${w.te}</h2><div class="muted">${w.en}</div></div></div>
     ${guide(w.intro, "think")}
-    <div class="lessons">${w.lessons.map((l, i) => `<button class="lesson ${S.done[l.id] ? "done" : ""}" data-l="${l.id}" style="animation-delay:${i * .05}s">
-      <span class="n">${S.done[l.id] ? "✓" : i + 1}</span><span class="lt te">${l.title}</span><span>›</span></button>`).join("")}
+    <div class="lessons">${w.lessons.map((l, i) => `<button class="lesson ${S.done[l.id] ? "done" : ""} ${canLesson(w, l) ? "" : "lockd"}" data-l="${l.id}" style="animation-delay:${i * .05}s">
+      <span class="n">${S.done[l.id] ? "✓" : i + 1}</span><span class="lt te">${l.title}</span><span>${canLesson(w, l) ? "›" : "🔒"}</span></button>`).join("")}
       <button class="lesson exam" data-exam><span class="n" style="background:#f2a900">${S.exams[w.id] ? "🏅" : "📝"}</span><span class="lt">పరీక్ష · Test${S.exams[w.id] ? " — " + S.exams[w.id] + "% " + "⭐".repeat(starsFor(S.exams[w.id])) : allDone ? "" : "<br><small class='muted'>Finish the lessons first, or try anyway!</small>"}</span><span>›</span></button>
     </div>`;
-  app.querySelectorAll("[data-l]").forEach(b => b.onclick = () => go(`lesson/${w.id}/${b.dataset.l}`));
-  $("[data-exam]").onclick = () => go("exam/" + w.id);
+  app.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { const l = w.lessons.find(x => x.id === b.dataset.l); go(canLesson(w, l) ? `lesson/${w.id}/${l.id}` : "plans"); });
+  $("[data-exam]").onclick = () => go(unlocked(w) ? "exam/" + w.id : "plans");
 }
 
 // Build "pages" for a lesson: h = html, say = audio text, b = what the teacher's speech bubble shows
@@ -202,7 +206,8 @@ function pagesFor(l) {
 
 function lesson(wid, lid) {
   const w = C.worlds.find(x => x.id === wid); const l = w && w.lessons.find(x => x.id === lid);
-  if (!l || !unlocked(w)) return home();
+  if (!l) return home();
+  if (!canLesson(w, l)) return plans();
   document.documentElement.style.setProperty("--c", w.color);
   if (l.type === "trace") return trace(w, l);
   const pages = pagesFor(l); let i = 0;
@@ -263,7 +268,9 @@ function qPool(w, onlyLesson) {
 }
 
 function exam(wid, onlyLesson) {
-  const w = C.worlds.find(x => x.id === wid); if (!w || !unlocked(w)) return home();
+  const w = C.worlds.find(x => x.id === wid); if (!w) return home();
+  if (!onlyLesson && !unlocked(w)) return plans();
+  if (onlyLesson && !canLesson(w, w.lessons.find(x => x.id === onlyLesson))) return plans();
   document.documentElement.style.setProperty("--c", w.color);
   const isTest = !onlyLesson;
   const qs = shuffle(qPool(w, onlyLesson)).slice(0, isTest ? 10 : 6);
@@ -358,6 +365,22 @@ function roadmap() {
         <div class="sm"><span class="tag ${x.cls}">${x.tag}</span>${st.worlds.length ? `<span class="bar"><i style="width:${x.pct}%"></i></span>` : ""}</div></div></div>`; }).join("")}</div>
     <aside class="tip"><b>How each stage works</b>1. <b>Learn</b> — a teacher speaks and shows each letter or word. 2. <b>Play</b> — a game to practise. 3. <b>Test</b> — pass with 80%. 4. <b>Earn</b> stars, badges and the final certificate.</aside>
     <aside class="tip"><b>Honest note</b>Stages 6–8 are being built right now. Stages 1–5 are ready to learn today; we keep adding lessons to them too.</aside>`;
+}
+
+function parent() {
+  const days = [...Array(7)].map((_, i) => { const d = new Date(Date.now() - (6 - i) * 864e5); return { k: d.toISOString().slice(0, 10), l: d.toLocaleDateString(undefined, { weekday: "short" }) }; });
+  const mins = days.map(d => Math.round((S.min || {})[d.k] || 0)), mx = Math.max(10, ...mins);
+  const lessonsDone = Object.keys(S.done).length, totalLessons = C.worlds.reduce((n, w) => n + w.lessons.length, 0);
+  const wordsLearned = C.worlds.reduce((n, w) => n + w.lessons.filter(l => S.done[l.id]).reduce((m, l) => m + (l.items ? l.items.length : 0), 0), 0);
+  const next = C.worlds.find(w => !S.exams[w.id]) || C.worlds[0];
+  const nl = next.lessons.find(l => !S.done[l.id]);
+  app.innerHTML = `<h2>👨‍👩‍👧 Parent corner</h2>
+    <div class="pstats"><div><b>${lessonsDone}/${totalLessons}</b><span>lessons done</span></div><div><b>${wordsLearned}</b><span>words &amp; phrases met</span></div><div><b>${Object.keys(S.exams).length}/${C.worlds.length}</b><span>world tests passed</span></div><div><b>🔥 ${S.streak}</b><span>day streak</span></div></div>
+    <div class="qcard" style="text-align:left"><b>Minutes practised this week</b>
+      <div class="wk">${days.map((d, i) => `<div><i style="height:${Math.max(4, 90 * mins[i] / mx)}px"></i><small>${mins[i]}</small><small>${d.l}</small></div>`).join("")}</div></div>
+    <aside class="tip"><b>Next step for your child</b>${esc(next.en)} → ${nl ? esc(nl.title) : "take the world test"}. <br>A short daily session beats a long weekly one: aim for <b>10–15 minutes every day</b>.</aside>
+    <aside class="tip"><b>How you can help</b>1. Sit beside your child for the first minutes. 2. Say each word aloud together. 3. Use one new word at home today. 4. Praise effort, not just right answers.</aside>
+    <p class="foot">All of this stays on this device. We never see it.</p>`;
 }
 
 function plans() {

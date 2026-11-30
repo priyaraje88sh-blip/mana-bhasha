@@ -1,6 +1,6 @@
 // Offline cache for Mana Bhasha. Bump VERSION on every release.
-const VERSION = "mb-v7";
-const CORE = ["./", "index.html", "css/app.css", "js/content-te.js", "js/content-te-more.js", "js/fx.js", "js/art.js", "js/app.js", "art/chitti.svg",
+const VERSION = "mb-v8";
+const CORE = ["./", "index.html", "css/app.css", "js/content-te.js", "js/content-te-more.js", "js/content-te-more2.js", "js/fx.js", "js/art.js", "js/app.js", "art/chitti.svg",
   "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "audio/te/map.json",
   "fonts/noto-sans-telugu-telugu-400-normal.woff2", "fonts/noto-sans-telugu-telugu-700-normal.woff2",
   "fonts/noto-sans-telugu-latin-400-normal.woff2", "fonts/noto-sans-telugu-latin-700-normal.woff2"];
