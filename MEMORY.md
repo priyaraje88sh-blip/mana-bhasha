@@ -103,6 +103,10 @@
 - యూజర్ ఇచ్చినవి: PAN పేరు: దరువూరి రాజేష్ (DARUVURI RAJESH); ఫోన్: 8309924018; అడ్రస్: House No 905, H Street, JJ Nagar, Kurkipet (near AEM Matric School), Chennai 600021; ఈమెయిల్: priyaraje88sh@gmail.com (యూజర్ అనుమతి). → tools/make_legal.py లో నింపాను, legal/*.html (pricing, terms, privacy, refund, shipping, contact) జనరేట్ చేసి యాప్ ఫుటర్‌లో లింక్‌లు పెట్టాను. Razorpay కోసం ఇవే URL లు: https://mana-bhasha.pages.dev/legal/terms.html etc. (static HTML, JS అవసరం లేదు).
 - ⏰ సమయం గుర్తు: కోటా రీసెట్ 08:00 UTC = 13:30 IST **ఈరోజే** (నేను తప్పుగా "రేపు" అన్నాను). send_later 13:40 IST కి సెట్ ఉంది.
 
+## 2026-11-30 — అడ్రస్ సరి + Razorpay ఖాతా ఎవరి పేరు
+- అడ్రస్ స్పెల్లింగ్ సరి: "Korukkupet" (వికీపీడియా/PIN 600021; AEM Matriculation HSS: 1, H Street, JJ Nagar, Meenambal Nagar, Korukkupet, Old Washermanpet). లీగల్ పేజీల్లో మార్చాను.
+- Razorpay: PAN పేరు = బ్యాంక్ ఖాతా పేరు = వెబ్‌సైట్‌లో "operated by" పేరు — ముగ్గురూ ఒకే వ్యక్తి అయి ఉండాలి. యూజర్ ఖాతా చాలా రోజులుగా వాడట్లేదు; భార్య (ప్రియ) ఖాతా/PAN యాక్టివ్ → భార్య పేరు మీద చేయాలని యూజర్ ఆలోచన. భార్య PAN పేరు యూజర్ ఇవ్వాలి → అప్పుడు tools/make_legal.py లో legal_name మార్చి లీగల్ పేజీలు మళ్ళీ జనరేట్ చేయాలి. ఫోన్ 8309924018 అదే.
+
 ## తర్వాతి పనులు
 0. ఫోన్ నోటిఫికేషన్ ఫిక్స్.
 1. యూజర్ ఆడియో + కంటెంట్ చెక్. సొంత SVG బొమ్మలు (ఎమోజీల బదులు).
