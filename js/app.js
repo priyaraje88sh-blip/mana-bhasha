@@ -96,7 +96,7 @@ function speak(text, btn, then) {
 }
 const audioBtn = text => text ? `<button class="audio" data-say="${esc(text)}" data-q aria-label="Listen">🔊</button>` : "";
 function wireAudio(root) { root.querySelectorAll("[data-say]").forEach(b => b.onclick = e => { e.stopPropagation(); FX.pop(); speak(b.dataset.say, b); }); }
-const guide = (msg, e) => `<div class="guide">${ART.chitti(e || "happy")}<div class="bubble">${msg}</div></div>`;
+const guide = (msg, e) => `<div class="guide"><span class="perch">${ART.chitti(e || "happy")}<img class="branch" src="art/bg/branch.webp" alt="" decoding="async"></span><div class="bubble">${msg}</div></div>`;
 
 // ---------- install (so it feels like an app) ----------
 let deferred = null;

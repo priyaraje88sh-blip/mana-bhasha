@@ -37,3 +37,15 @@ def cut(path, keyname, outdir, maxside, names, thr_hard=70, thr_soft=140):
         p = f"{outdir}/{name}.webp"; o.save(p, "WEBP", quality=88, method=6); print(p, o.size, os.path.getsize(p) // 1024, "KB")
 if __name__ == "__main__":
     cut(sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), sys.argv[5:9])
+
+def cut_one(path, keyname, outdir, maxside, name):
+    """Cut a single object image (not a 2x2 sheet) on a chroma-key background."""
+    import tempfile
+    im = Image.open(path).convert("RGB"); W, H = im.size
+    # place the single image in cell 0 of a 2x2 canvas so the sheet cutter can be reused
+    canvas = Image.new("RGB", (W * 2, H * 2), tuple(KEYS[keyname])); canvas.paste(im, (0, 0))
+    t = tempfile.NamedTemporaryFile(suffix=".png", delete=False).name; canvas.save(t)
+    cut(t, keyname, outdir, maxside, [name, "_x1", "_x2", "_x3"])
+    for n in ("_x1", "_x2", "_x3"):
+        f = f"{outdir}/{n}.webp"
+        if os.path.exists(f): os.remove(f)
