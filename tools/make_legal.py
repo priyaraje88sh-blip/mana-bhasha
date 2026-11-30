@@ -6,10 +6,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "legal")
 
 DETAILS = {
-    "legal_name": "",      # name exactly as on PAN / Razorpay KYC
-    "email": "",           # public support email
-    "phone": "",           # public phone (Razorpay asks for one)
-    "address": "",         # postal address in India
+    "legal_name": "Daruvuri Rajesh (దరువూరి రాజేష్)",   # name exactly as on PAN (owner confirmed 2026-11-30)
+    "email": "priyaraje88sh@gmail.com",                  # public support email (owner allowed)
+    "phone": "+91 83099 24018",                          # public phone
+    "address": "House No. 905, H Street, JJ Nagar, Kurkipet (near AEM Matric School), Chennai – 600021, Tamil Nadu, India",
 }
 missing = [k for k, v in DETAILS.items() if not v.strip()]
 if missing:
@@ -24,10 +24,17 @@ PAGE = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name=
 header a{{color:#ff7a59;font-weight:700;text-decoration:none}}h1{{margin:.6em 0 .2em}}h2{{margin-top:1.4em}}nav a{{margin-right:12px;font-size:14px}}.d{{opacity:.6;font-size:14px}}</style></head>
 <body><header><a href="../">← మన భాష · Mana Bhasha</a></header>
 <h1>{title}</h1><p class="d">Last updated: {today}</p>{body}
-<hr><nav><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refund &amp; Cancellation</a><a href="shipping.html">Delivery</a><a href="contact.html">Contact</a></nav>
+<hr><nav><a href="pricing.html">Pricing</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refund &amp; Cancellation</a><a href="shipping.html">Delivery</a><a href="contact.html">Contact</a></nav>
 <p class="d">Mana Bhasha is operated by {legal_name}, India.</p></body></html>"""
 
 PAGES = {
+"pricing": ("Pricing and Plans", """
+<p>Mana Bhasha is an online Telugu learning course for children and adults. Learners can try the <b>first world and the first lesson of every world for free</b>, with no sign-up.</p>
+<h2>Family plan — yearly</h2><p><b>US $99 per year</b>. One subscription for every child and grown-up in your home. Includes every world, every lesson, games, tests, spoken teacher voice, songs and poems, parent corner and the completion certificate. New lessons are added through the year.</p>
+<h2>Monthly plan</h2><p><b>US $12.99 per month</b>. The same full course, month to month. Cancel any time.</p>
+<h2>What you get</h2><p>Letters, vowel and consonant signs, joined letters, 400+ everyday words, conversations, grammar and sentence building, real-life and professional Telugu, short stories, songs, poems and proverbs, with a teacher’s voice on every lesson, practice games and tests.</p>
+<h2>Payment, refunds and delivery</h2><p>Payments are processed securely by Razorpay. Access is digital and starts immediately after payment. If you are not happy, email {email} within 7 days of your first payment for a full refund — see our <a href="refund.html">Refund and Cancellation Policy</a>.</p>
+<p>Prices are in US dollars and may change; the price you see at checkout is the price you pay.</p>"""),
 "terms": ("Terms and Conditions", """
 <p>Welcome to Mana Bhasha (“we”, “us”), a website and app operated by <b>{legal_name}</b>, India, that helps children and adults learn Indian languages at home. By using mana-bhasha.pages.dev (the “Service”) you agree to these terms.</p>
 <h2>1. The Service</h2><p>The first learning world is free. The full course (all worlds, tests and certificate) needs a paid subscription (monthly or yearly), priced in US dollars as shown on the Plans page at the time of purchase.</p>

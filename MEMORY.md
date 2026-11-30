@@ -99,6 +99,10 @@
 - ✅ ప్రతి లోకంలో మొదటి పాఠం ఉచితం (టేస్ట్) → మిగతావి 🔒 → ధరల పేజీ. ✅ పేరెంట్ కార్నర్ (పురోగతి, వారం నిమిషాలు, చిట్కాలు). ✅ iOS/Android install meta.
 - యాప్ "వెబ్‌సైట్‌లా" కనిపించడం: లింక్ యాప్‌ల (Claude/WhatsApp) లోపలి బ్రౌజర్‌లో తెరుచుకుంటే ఇన్‌స్టాల్ కాదు → మామూలు Chrome లో తెరిచి ⋮ → Install app.
 
+## 2026-11-30 (ఉదయం) — లీగల్ వివరాలు
+- యూజర్ ఇచ్చినవి: PAN పేరు: దరువూరి రాజేష్ (DARUVURI RAJESH); ఫోన్: 8309924018; అడ్రస్: House No 905, H Street, JJ Nagar, Kurkipet (near AEM Matric School), Chennai 600021; ఈమెయిల్: priyaraje88sh@gmail.com (యూజర్ అనుమతి). → tools/make_legal.py లో నింపాను, legal/*.html (pricing, terms, privacy, refund, shipping, contact) జనరేట్ చేసి యాప్ ఫుటర్‌లో లింక్‌లు పెట్టాను. Razorpay కోసం ఇవే URL లు: https://mana-bhasha.pages.dev/legal/terms.html etc. (static HTML, JS అవసరం లేదు).
+- ⏰ సమయం గుర్తు: కోటా రీసెట్ 08:00 UTC = 13:30 IST **ఈరోజే** (నేను తప్పుగా "రేపు" అన్నాను). send_later 13:40 IST కి సెట్ ఉంది.
+
 ## తర్వాతి పనులు
 0. ఫోన్ నోటిఫికేషన్ ఫిక్స్.
 1. యూజర్ ఆడియో + కంటెంట్ చెక్. సొంత SVG బొమ్మలు (ఎమోజీల బదులు).

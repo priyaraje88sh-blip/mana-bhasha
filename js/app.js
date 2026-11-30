@@ -154,7 +154,7 @@ function home() {
     <button class="node cert-node" data-cert><span class="orb">🎓</span><span class="t1">Certificate</span><span class="t2">Pass all ${C.worlds.length} tests</span></button></div>
     <aside class="tip"><b>💡 Tip for Amma &amp; Nanna</b>10 minutes a day is enough. Sit together, listen, repeat aloud, and praise every try. 🔥 counts days in a row.</aside>
     <div class="row"><button class="btn go" data-plans>⭐ Unlock all worlds</button><button class="btn" data-road>🗺️ Course path</button><button class="btn" data-parent>👨‍👩‍👧 Parent corner</button><button class="btn" data-about>ℹ️ About</button></div>
-    <p class="foot">We never collect any data about your child. Progress stays only on this device.</p>`;
+    <p class="foot">We never collect any data about your child. Progress stays only on this device.</p><p class="foot legal"><a href="legal/pricing.html">Pricing</a> · <a href="legal/terms.html">Terms</a> · <a href="legal/privacy.html">Privacy</a> · <a href="legal/refund.html">Refunds</a> · <a href="legal/shipping.html">Delivery</a> · <a href="legal/contact.html">Contact</a></p>`;
   wireInstall();
   app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { const w = C.worlds.find(x => x.id === b.dataset.w); go("world/" + w.id); });
   $("[data-cert]").onclick = () => go("cert");
@@ -391,6 +391,7 @@ function plans() {
       <div class="plan"><div class="price">$12.99 <small>/ month</small></div><ul><li>Everything, month to month</li><li>Cancel any time</li></ul></div>
     </div>
     <div class="row"><button class="btn go big" disabled>Payments open very soon 🙏</button></div>
+    <p class="foot legal"><a href="legal/pricing.html">Pricing</a> · <a href="legal/terms.html">Terms</a> · <a href="legal/privacy.html">Privacy</a> · <a href="legal/refund.html">Refunds</a> · <a href="legal/shipping.html">Delivery</a> · <a href="legal/contact.html">Contact</a></p>
     <p class="foot">First world is free forever. Compare: weekly community classes often cost $300+ per year, and need a weekly drive.</p>`;
 }
 
