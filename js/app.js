@@ -206,7 +206,7 @@ function home() {
         <span class="t1 te">${w.te}</span><span class="t2">${i + 1}. ${w.en}${w.free ? " · FREE" : " · 1st lesson free"}</span>
         <span class="sts">${S.exams[w.id] ? "⭐".repeat(st) + "☆".repeat(3 - st) : ""}</span></button>`;
     }).join("")}<div class="path"></div>
-    <button class="node cert-node" data-cert><span class="orb">🎓</span><span class="t1">Certificate</span><span class="t2">Pass all ${C.worlds.length} tests</span></button></div>
+    <button class="node cert-node" data-cert>${`<span class="isl" style="--gx:${ART.ISLE.cert[0]}%;--gy:${ART.ISLE.cert[1]}%"><img src="art/islands/island_cert.webp" alt="" decoding="async"><b>🎓</b></span>`}<span class="t1">Certificate</span><span class="t2">Pass all ${C.worlds.length} tests</span></button></div>
     <aside class="tip"><b>💡 Tip for Amma &amp; Nanna</b>10 minutes a day is enough. Sit together, listen, repeat aloud, and praise every try. 🔥 counts days in a row.</aside>
     <div class="row"><button class="btn go" data-plans>⭐ Unlock all worlds</button><button class="btn" data-road>🗺️ Course path</button><button class="btn" data-parent>👨‍👩‍👧 Parent corner</button><button class="btn" data-about>ℹ️ About</button></div>
     <p class="foot">We never collect any data about your child. Progress stays only on this device.</p><p class="foot legal"><a href="legal/pricing.html">Pricing</a> · <a href="legal/terms.html">Terms</a> · <a href="legal/privacy.html">Privacy</a> · <a href="legal/refund.html">Refunds</a> · <a href="legal/shipping.html">Delivery</a> · <a href="legal/contact.html">Contact</a></p>`;
