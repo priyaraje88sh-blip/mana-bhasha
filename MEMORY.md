@@ -138,3 +138,8 @@
 2b. ▶️ ఇప్పుడు: యూజర్ ఫోన్‌లో సైట్ చూసి, అక్షరాలు/ఆడియో చెక్ చేయాలి.
 3. లీగల్ పేజీలు (Terms, Privacy, Refund, Shipping, Contact).
 4. Razorpay లింక్.
+
+## 2026-11-30
+- Owner (native Telugu speaker) reviewed the review PDF and approved all 93 lessons as correct. Content gate cleared. Remaining launch gate: Razorpay international approval (email by Dec 2).
+- Google billing via UPI abandoned (kept charging Rs2). Audio = free quota, batch mode on gemini-3.8 only, owner must approve sample before daily job switches.
+- SEO basics + marketing/PLAN.md added (organic only, no spam).
