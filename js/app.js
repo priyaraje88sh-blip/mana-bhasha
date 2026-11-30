@@ -179,7 +179,7 @@ function route() {
   const [v, a, b] = location.hash.slice(1).split("/");
   $("#back").hidden = !v;
   window.scrollTo(0, 0);
-  document.body.classList.toggle("inlesson", v === "lesson");
+  document.body.classList.toggle("inlesson", v === "lesson" || v === "exam");
   if (!S.who) return onboarding();
   touchStreak();
   ({ world, lesson, exam, plans, cert, about, roadmap, parent, thanks, admin }[v] || home)(a, b);
@@ -334,16 +334,21 @@ function lesson(wid, lid) {
 }
 
 // Questions from a lesson (or the whole world for the test)
+const qpic = word => `<div class="qpic"><img src="art/words/${WMAP[word]}" alt="" decoding="async"></div>`;
 function qPool(w, onlyLesson) {
   const out = [];
   w.lessons.filter(l => !onlyLesson || l.id === onlyLesson).forEach(l => {
-    if (l.type === "letters") l.items.forEach(it => out.push({ ans: it.t, show: it.w ? `<div class="pic wig">${it.pic}</div><div class="word te">${it.w}</div><div class="en">${esc(it.en)}</div>` : `<div class="say" style="font-size:20px">Which letter says <b>"${esc(it.s)}"</b>?</div>`,
-      prompt: it.w ? "Which letter does this word start with?" : "Find the letter", pool: l.items.map(x => x.t), say: it.w ? it.t + ". " + it.w : it.t, pq: it.w ? PHRASES.q_letter : PHRASES.q_sound, stim: it.w ? null : it.t }));
+    if (l.type === "letters") l.items.forEach(it => {
+      const art = it.w && WMAP[it.w];
+      out.push({ ans: it.t, show: art ? qpic(it.w) : `<div class="say">Listen, then tap the letter</div>`,
+        prompt: art ? "Which letter does this start with?" : "Find the letter you hear", pool: l.items.map(x => x.t),
+        say: it.w ? it.t + ". " + it.w : it.t, pq: art ? PHRASES.q_letter : PHRASES.q_sound, stim: art ? null : it.t });
+    });
     if (l.type === "gunintham") gunintham(l.base).slice(0, 14).forEach(r => out.push({ ans: r.t, prompt: `Which one is ${l.base} + "${r.s}"?`, show: "", pool: gunintham(l.base).map(x => x.t), say: r.t, pq: PHRASES.q_sound, stim: r.t }));
-    if (l.type === "words") l.items.forEach(it => out.push({ ans: it.t, prompt: "Which word is this?", show: `<div class="pic wig">${it.pic}</div><div class="en">${esc(it.en)}</div>`, pool: l.items.map(x => x.t), small: true, say: it.t, pq: PHRASES.q_word }));
+    if (l.type === "words") l.items.forEach(it => out.push({ ans: it.t, prompt: WMAP[it.t] ? "Which word is this?" : `Which word means “${esc(it.en)}”?`, show: WMAP[it.t] ? qpic(it.t) : "", pool: l.items.map(x => x.t), small: true, say: it.t, pq: PHRASES.q_word }));
     if (l.type === "sentences" || l.type === "story") l.items.forEach(it => out.push({ ans: it.t, prompt: "Which one means:", show: `<div class="word" style="font-size:24px">"${esc(it.en)}"</div>`, pool: l.items.map(x => x.t), small: true, two: true, say: it.t, pq: PHRASES.q_mean }));
     if (l.type === "poem") out.push({ ans: l.lines[1], prompt: "What comes next?", show: `<div class="te" style="font-size:20px;font-weight:700">${l.lines[0]}</div>`, pool: w.lessons.filter(x => x.type === "poem").flatMap(x => x.lines.slice(1)), small: true, two: true, pq: PHRASES.q_next });
-    if (l.type === "trace") l.items.forEach(t => out.push({ ans: t, prompt: "Find this letter", show: `<div class="say">Listen, then tap the letter!</div>${audioBtn(t)}`, pool: l.items, say: t, pq: PHRASES.q_find, stim: t }));
+    if (l.type === "trace") l.items.forEach(t => out.push({ ans: t, prompt: "Find this letter", show: `<div class="say">Listen, then tap the letter</div>`, pool: l.items, say: t, pq: PHRASES.q_find, stim: t }));
   });
   return out;
 }
@@ -360,16 +365,19 @@ function exam(wid, onlyLesson) {
     const q = qs[k];
     const wrongs = shuffle([...new Set(q.pool)].filter(x => x !== q.ans)).slice(0, q.two ? 1 : 2);
     const opts = shuffle([q.ans, ...wrongs]);
-    app.innerHTML = `<div class="qtop">${ART.chitti("happy")}<div class="qbar"><i style="width:${100 * k / qs.length}%"></i></div><div class="combo" id="combo"></div></div>
-      <div class="qcard"><div class="qprompt">${isTest ? "📝 " : "🎯 "}${k + 1}/${qs.length} · ${q.prompt}</div>${q.show}<button class="audio" id="qplay" data-q aria-label="Listen again">🔊</button>
+    app.innerHTML = `<div class="qtop"><div class="qbar"><i style="width:${100 * k / qs.length}%"></i></div><div class="combo" id="combo"></div></div>
+      <div class="lstage qs"><div class="bdwrap"><img class="bdimg" src="art/bg/board.webp" alt="" decoding="async"><div class="book"><div class="page qpage"><div class="qprompt">${k + 1}/${qs.length} · ${q.prompt}</div>${q.show}</div></div>
+        <img class="perchowl owl ch" id="qowl" data-talk data-lip="mascot" src="art/mascot/happy.webp" alt=""></div>
+        <img class="teach" id="qteach" data-talk data-lip="teacher" src="art/teacher/idle.webp" alt=""><div class="spk"><button class="audio" id="qplay" data-q aria-label="Listen / stop">${SPK}</button></div></div>
       <div class="choices ${q.two ? "two" : ""}">${opts.map(o => `<button class="choice te ${q.small ? "small" : ""}" data-o="${esc(o)}" data-q>${o}</button>`).join("")}</div>
-      <div class="cheer" id="cheer"></div></div>`;
+      <div class="cheer" id="cheer"></div>`;
     wireAudio(app);
     const myq = tok;
     const playQ = () => speak(q.pq, null, q.stim ? () => speak(q.stim) : null);
-    $("#qplay").onclick = () => { FX.pop(); playQ(); };
+    $("#qplay").onclick = () => { FX.pop(); if (document.body.classList.contains("speaking")) stopSpeech(); else playQ(); };
     setTimeout(() => { if (myq === tok) playQ(); }, 500);
-    const ch = $(".qtop .ch"); const mood = e => { ch.dataset.e = e; setTimeout(() => { if (ch.dataset.e === e) ch.dataset.e = "happy"; }, 1000); };
+    const pose = (el, f) => { if (el) { el.src = f; el.dataset.src0 = f; } };
+    const mood = e => { const o = { cheer: "celebrate", oops: "encourage" }[e] || "happy"; pose($("#qowl"), `art/mascot/${o}.webp`); pose($("#qteach"), `art/teacher/${e === "cheer" ? "happy" : "idle"}.webp`); setTimeout(() => { pose($("#qowl"), "art/mascot/happy.webp"); pose($("#qteach"), "art/teacher/idle.webp"); }, 1400); };
     let tried = false;
     app.querySelectorAll(".choice").forEach(b => b.onclick = () => {
       FX.unlock();

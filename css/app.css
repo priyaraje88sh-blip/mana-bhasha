@@ -562,3 +562,16 @@ body::before{background-position:30% top!important}
 @keyframes pgInR{from{transform:translateX(-46px) scale(.96);opacity:0}to{transform:none;opacity:1}}
 .lstage .book{left:8.2%!important;width:83.4%!important;top:12.6%!important;height:51.4%!important}
 .lstage .big{margin-top:6px}
+
+/* ===== quiz on the garden stage ===== */
+.qs .perchowl{animation:owlbob2 3.2s ease-in-out infinite!important}
+.qs .page{justify-content:center;gap:4px}
+.lstage .qprompt{font-size:12.5px;font-weight:700;color:#4a3a80;line-height:1.25;margin-bottom:2px;padding:0 4px}
+.qpic img{height:clamp(96px,30vw,136px);width:auto;max-width:78%;object-fit:contain;filter:drop-shadow(0 4px 5px #4b1f8f44);animation:pop .5s both}
+.qtop{padding:0 6px;margin-bottom:-4px}
+.choices{margin-top:8px}
+.cheer{text-shadow:0 2px 3px #0008;color:#fff}.cheer.no{color:#ffd0a0}
+.qs ~ .choices .choice.small{font-size:19px}
+.qs .spk button.audio{width:64px!important;height:64px!important}
+.combo{color:#ffd25a;text-shadow:0 2px 3px #0008}
+.qtop{margin-bottom:34px!important}.qbar{height:14px}
