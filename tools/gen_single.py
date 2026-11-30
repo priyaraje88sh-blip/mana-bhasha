@@ -35,9 +35,10 @@ def one(group, it, m):
 def main():
     items = json.loads(subprocess.check_output(["node", os.path.join(ROOT, "tools", "export_items.js")]))
     m = G.load_map(); jobs = []
-    for group in ["letters", "phrases", "warn", "sentences", "words", "gunin", "lullaby", "padyam"]:
+    for group in ["phrases", "warn", "letters", "sentences", "words", "gunin", "lullaby", "padyam"]:
         for it in items[group]:
             if not (it["key"] in m and os.path.exists(os.path.join(OUT, m[it["key"]]))): jobs.append((group, it))
+    jobs.sort(key=lambda j: 0 if j[1].get("free") else 1)   # clips in the FREE lessons first: they decide whether visitors become buyers
     print(len(jobs), "clips to make", flush=True)
     with ThreadPoolExecutor(int(os.environ.get("MB_THREADS", "3"))) as ex:
         for g, it in jobs: ex.submit(one, g, it, m)
