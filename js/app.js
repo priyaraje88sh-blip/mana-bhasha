@@ -14,7 +14,7 @@ const PREVIEW = new URLSearchParams(location.search).has("preview");
 
 // ---------- state ----------
 const KEY = "mb_" + C.lang;
-let S = Object.assign({ who: null, stars: 0, done: {}, exams: {}, streak: 0, last: null, plan: "free", name: "", noInstall: false },
+let S = Object.assign({ who: null, stars: 0, done: {}, exams: {}, streak: 0, last: null, plan: "free", name: "", noInstall: false, lic: null },
   JSON.parse(localStorage.getItem(KEY) || "{}"));
 const save = () => { localStorage.setItem(KEY, JSON.stringify(S)); paintChips(); };
 function touchStreak() {
@@ -108,6 +108,53 @@ function wireInstall() {
   const x = $("#noinst"); if (x) x.onclick = () => { S.noInstall = true; save(); $("#inst").remove(); };
 }
 
+// ---------- payments (Razorpay Checkout; the secret key never touches the browser) ----------
+let PAY = { enabled: false };
+const api = (path, body) => fetch("/api/" + path, { method: body ? "POST" : "GET", headers: { "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined }).then(async r => ({ ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) }));
+function applyLicense() {
+  if (S.lic && S.lic.exp * 1000 > Date.now()) S.plan = "full";
+  else if (S.lic || S.plan === "full") { S.plan = "free"; }
+}
+applyLicense();
+api("config").then(r => { if (r.ok) { PAY = r.data; if (location.hash === "#plans") route(); } }).catch(() => {});
+if (S.lic) api("check", { token: S.lic.token }).then(r => { if (r.ok && r.data.valid === false && !r.data.unknown) { S.lic = null; S.plan = "free"; save(); } }).catch(() => {});
+let curr = "USD";
+const money = { USD: { year: "$99", month: "$12.99" }, INR: { year: "₹3,999", month: "₹499" } };
+function loadCheckout() {
+  if (window.Razorpay) return Promise.resolve();
+  return new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "https://checkout.razorpay.com/v1/checkout.js"; sc.onload = res; sc.onerror = () => rej(new Error("Could not load the secure payment window. Please check your internet.")); document.head.appendChild(sc); });
+}
+async function buy(plan) {
+  const msg = $("#paymsg"); const say = t => { if (msg) msg.textContent = t; };
+  try {
+    say("Opening secure payment…");
+    await loadCheckout();
+    const o = await api("order", { plan, currency: curr });
+    if (!o.ok) throw new Error(o.data.error === "razorpay" && curr === "USD" ? "Card payments from outside India are being switched on — please try again in a day or two, or tap “Pay in ₹” if you are in India." : (o.data.message || "Could not start the payment."));
+    const rz = new Razorpay({
+      key: PAY.key_id, amount: o.data.amount, currency: o.data.currency, order_id: o.data.order_id, name: "Mana Bhasha", description: o.data.name,
+      theme: { color: "#6a3fb0" }, notes: { plan },
+      modal: { ondismiss: () => say("") },
+      handler: async resp => {
+        say("Confirming your payment…");
+        const v = await api("verify", resp);
+        if (!v.ok || !v.data.token) { say("We received your payment but could not confirm it yet. Please use “Restore purchase” below with your receipt email, or write to us — we will fix it."); return; }
+        S.lic = { token: v.data.token, plan: v.data.plan, exp: v.data.exp, pid: resp.razorpay_payment_id }; S.plan = "full"; save();
+        FX.win(); FX.applause(2.5); FX.rain(60); go("thanks");
+      },
+    });
+    rz.on("payment.failed", e => say("Payment did not go through: " + (e.error && e.error.description ? e.error.description : "please try again.")));
+    rz.open(); say("");
+  } catch (e) { say(e.message || "Something went wrong. Please try again."); }
+}
+async function restorePurchase() {
+  const msg = $("#restmsg"), email = $("#remail").value.trim(), pid = $("#rpid").value.trim();
+  msg.textContent = "Checking…";
+  const r = await api("restore", { email, payment_id: pid });
+  if (r.ok && r.data.token) { S.lic = { token: r.data.token, plan: r.data.plan, exp: r.data.exp, pid }; S.plan = "full"; save(); FX.win(); go("thanks"); }
+  else msg.textContent = r.data.error === "expired" ? "That subscription has ended. You can renew above." : "We could not find that payment. Check the email and the payment id (starts with pay_) from your Razorpay receipt.";
+}
+
 // ---------- router ----------
 function go(path) { location.hash = path; }
 window.addEventListener("hashchange", route);
@@ -122,7 +169,7 @@ function route() {
   window.scrollTo(0, 0);
   if (!S.who) return onboarding();
   touchStreak();
-  ({ world, lesson, exam, plans, cert, about, roadmap, parent }[v] || home)(a, b);
+  ({ world, lesson, exam, plans, cert, about, roadmap, parent, thanks }[v] || home)(a, b);
 }
 
 // ---------- views ----------
@@ -384,15 +431,44 @@ function parent() {
 }
 
 function plans() {
+  const own = S.plan === "full" && S.lic;
+  const legal = `<p class="foot legal"><a href="legal/pricing.html">Pricing</a> · <a href="legal/terms.html">Terms</a> · <a href="legal/privacy.html">Privacy</a> · <a href="legal/refund.html">Refunds</a> · <a href="legal/shipping.html">Delivery</a> · <a href="legal/contact.html">Contact</a></p>`;
+  if (own) {
+    app.innerHTML = `${guide("You are a Mana Bhasha member! 🎉 Every world is open.", "cheer")}
+      <div class="plan best"><div class="price">✅ Member</div><ul><li>Plan: ${S.lic.plan === "year" ? "Family yearly" : "Family monthly"}</li><li>Active until ${new Date(S.lic.exp * 1000).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" })}</li><li>Keep your Razorpay receipt email — it helps you restore on a new phone.</li></ul></div>
+      <div class="row"><button class="btn go big" id="home2">Continue learning</button></div>${legal}`;
+    $("#home2").onclick = () => go(""); return;
+  }
+  const m = money[curr];
   app.innerHTML = `${guide("Unlock every world — from your first letter to professional Telugu — with all tests and the certificate! 🎓", "cheer")}
     <div class="plans">
-      <div class="plan best"><span class="ribbon">BEST VALUE</span><div class="price">$99 <small>/ year · family</small></div>
-        <ul><li>Every world, test and the certificate</li><li>Every child and grown-up in your home</li><li>Teacher voice, songs, games, works offline</li><li>New lessons added all year</li><li>7-day full refund, no questions</li></ul></div>
-      <div class="plan"><div class="price">$12.99 <small>/ month</small></div><ul><li>Everything, month to month</li><li>Cancel any time</li></ul></div>
+      <div class="plan best"><span class="ribbon">BEST VALUE</span><div class="price">${m.year} <small>/ year · family</small></div>
+        <ul><li>Every world, test and the certificate</li><li>Every child and grown-up in your home</li><li>Teacher voice, songs, games, works offline</li><li>New lessons added all year</li><li>7-day full refund, no questions</li></ul>
+        <div class="row"><button class="btn go big" data-buy="year" ${PAY.enabled ? "" : "disabled"}>Choose yearly</button></div></div>
+      <div class="plan"><div class="price">${m.month} <small>/ month</small></div><ul><li>Everything, month to month</li><li>Cancel any time</li></ul>
+        <div class="row"><button class="btn" data-buy="month" ${PAY.enabled ? "" : "disabled"}>Choose monthly</button></div></div>
     </div>
-    <div class="row"><button class="btn go big" disabled>Payments open very soon 🙏</button></div>
-    <p class="foot legal"><a href="legal/pricing.html">Pricing</a> · <a href="legal/terms.html">Terms</a> · <a href="legal/privacy.html">Privacy</a> · <a href="legal/refund.html">Refunds</a> · <a href="legal/shipping.html">Delivery</a> · <a href="legal/contact.html">Contact</a></p>
-    <p class="foot">First world is free forever. Compare: weekly community classes often cost $300+ per year, and need a weekly drive.</p>`;
+    <p class="foot" id="paymsg" style="font-size:14px;opacity:1;color:#c0392b"></p>
+    ${PAY.enabled ? "" : `<p class="foot">Payments open very soon 🙏</p>`}
+    <p class="foot"><button class="btn" id="cur" style="padding:8px 14px;font-size:13px">${curr === "USD" ? "🇮🇳 Paying from India? Pay in ₹" : "💲 Pay in US dollars"}</button></p>
+    <details class="plan" style="margin-top:12px"><summary style="font-weight:700;cursor:pointer">Already paid? Restore on this phone</summary>
+      <p class="muted" style="font-size:14px">Enter the email you paid with and the payment id (starts with <b>pay_</b>) from your Razorpay receipt email.</p>
+      <input class="name" id="remail" type="email" placeholder="Email used for payment" autocomplete="email"><input class="name" id="rpid" placeholder="pay_XXXXXXXXXXXXXX">
+      <div class="row"><button class="btn" id="restore">Restore purchase</button></div><p class="foot" id="restmsg" style="font-size:14px;opacity:1"></p></details>
+    ${legal}
+    <p class="foot">First world is free forever, plus the first lesson of every world. Compare: weekly community classes often cost $300+ per year, and need a weekly drive.</p>`;
+  app.querySelectorAll("[data-buy]").forEach(b => b.onclick = () => buy(b.dataset.buy));
+  $("#cur").onclick = () => { curr = curr === "USD" ? "INR" : "USD"; plans(); };
+  $("#restore").onclick = restorePurchase;
+}
+
+function thanks() {
+  app.innerHTML = `<div class="result"><div class="big-ch">${ART.chitti("cheer")}</div>
+    <h2>ధన్యవాదాలు! Thank you! 🎉</h2>
+    <div class="bubble" style="display:inline-block;margin:6px 0">Every world is now open for your whole family. Happy learning!</div>
+    ${S.lic && S.lic.pid ? `<p class="foot">Payment id: <b>${esc(S.lic.pid)}</b><br>Keep Razorpay's receipt email — you can restore on another phone from the Plans page.</p>` : ""}
+    <div class="row"><button class="btn go big" id="go1">Start learning</button></div></div>`;
+  $("#go1").onclick = () => go("");
 }
 
 function cert() {

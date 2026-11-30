@@ -114,6 +114,13 @@
 - ✅ Razorpay: PRIYA DARUVURI (Individual) CKYC వెరిఫై అయింది (50%). KYC ఫోన్ = ప్రియ PAN-లింక్డ్ నంబర్ (సైట్‌లో సపోర్ట్ ఫోన్ 8309924018). Razorpay లో Operational Address = Guntur (CKYC). యూజర్ నిర్ణయం: Razorpay లో మార్చకుండా, **మన సైట్ అడ్రస్‌ని Razorpay అడ్రస్‌కి మార్చడం**: "C/O Rajesh, 2109/A, 2nd Street, Muppalla, Muppallairukupalem, Guntur, Andhra Pradesh – 522408, India". (చెన్నై అడ్రస్ సైట్ నుంచి తీసేశాను.)
 - తదుపరి: Razorpay లో "Website" ఎంచుకుని https://mana-bhasha.pages.dev; బ్యాంక్ ఖాతా (ప్రియ గారిది), ఇంటర్నేషనల్ పేమెంట్స్ రిక్వెస్ట్.
 
+## 2026-11-30 (మధ్యాహ్నం 2:30) — Razorpay యాక్టివ్ + పేమెంట్ కోడ్
+- ✅ Razorpay ఖాతా (PRIYA DARUVURI, Individual) యాక్టివేట్ అయింది. Brand/statement name "Mana Bhasha". Website: https://mana-bhasha.pages.dev. Domestic cards/netbanking/UPI ఆన్. 
+- ⏳ International cards రిక్వెస్ట్ సబ్మిట్ చేశాం (Goods type: Digital services, Purpose code **P1107** Educational services, Gateway + Payment Pages/Links). Razorpay నుంచి నిర్ణయం **Dec 02, 2026** కల్లా (ఈమెయిల్).
+- ✅ పేమెంట్ కోడ్ రాశాను: functions/api/{config,order,verify,restore,check}.js + functions/_lib.js (Cloudflare Pages Functions). సర్వర్ ధర నిర్ణయిస్తుంది (USD $99/yr=9900c, $12.99/mo=1299c; INR ₹3,999 / ₹499). సైన్డ్ లైసెన్స్ (HMAC, సీక్రెట్ నుంచి derive). restore = ఈమెయిల్ + payment id. టెస్ట్: `node tests/payments.test.mjs` (ఆఫ్‌లైన్), `node tests/buy-flow.e2e.js` (బ్రౌజర్, fake Razorpay) — రెండూ పాస్.
+- ⏳ యూజర్ చేయాల్సింది: Razorpay **Test keys** (Key Id + Secret) జనరేట్ → Cloudflare Pages (mana-bhasha) → Settings → Variables and Secrets: RAZORPAY_KEY_ID (plain), RAZORPAY_KEY_SECRET (Secret) → redeploy. అప్పుడు /api/config enabled:true అవుతుంది. తర్వాత లైవ్ కీలు (Live mode) అదే విధంగా.
+- Google బిల్లింగ్/ఆడియో: ఇంకా ఉచిత టైర్ (7/594 క్లిప్‌లు). ప్రియ గారి డెబిట్ కార్డ్ ఉందా అని అడిగాను (జవాబు రాలేదు).
+
 ## తర్వాతి పనులు
 0. ఫోన్ నోటిఫికేషన్ ఫిక్స్.
 1. యూజర్ ఆడియో + కంటెంట్ చెక్. సొంత SVG బొమ్మలు (ఎమోజీల బదులు).
