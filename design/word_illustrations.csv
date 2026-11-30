@@ -1,0 +1,260 @@
+id,telugu,english,world,filename
+w001,"అమ్మ","Mother",achulu,w001.webp
+w002,"ఆవు","Cow",achulu,w002.webp
+w003,"ఇల్లు","House",achulu,w003.webp
+w004,"ఈగ","Housefly",achulu,w004.webp
+w005,"ఉడుత","Squirrel",achulu,w005.webp
+w006,"ఊరు","Village",achulu,w006.webp
+w007,"ఋషి","Sage",achulu,w007.webp
+w008,"ౠ","Rarely used in words",achulu,w008.webp
+w009,"ఎలుక","Mouse",achulu,w009.webp
+w010,"ఏనుగు","Elephant",achulu,w010.webp
+w011,"ఐదు","Five",achulu,w011.webp
+w012,"ఒంటె","Camel",achulu,w012.webp
+w013,"ఓడ","Ship",achulu,w013.webp
+w014,"ఔషధం","Medicine",achulu,w014.webp
+w015,"అంగడి","Shop",achulu,w015.webp
+w016,"అః","Rarely starts a word",achulu,w016.webp
+w017,"కప్ప","Frog",hallulu,w017.webp
+w018,"ఖర్జూరం","Dates (fruit)",hallulu,w018.webp
+w019,"గంట","Bell",hallulu,w019.webp
+w020,"ఘటం","Pot",hallulu,w020.webp
+w021,"ఙ","Rarely used",hallulu,w021.webp
+w022,"చేప","Fish",hallulu,w022.webp
+w023,"ఛత్రం","Umbrella",hallulu,w023.webp
+w024,"జెండా","Flag",hallulu,w024.webp
+w025,"ఝ","Rarely used",hallulu,w025.webp
+w026,"ఞ","Rarely used",hallulu,w026.webp
+w027,"టమాట","Tomato",hallulu,w027.webp
+w028,"ఠ","Rarely starts a word",hallulu,w028.webp
+w029,"డప్పు","Drum",hallulu,w029.webp
+w030,"ఢ","Rarely used",hallulu,w030.webp
+w031,"ణ","Never starts a word",hallulu,w031.webp
+w032,"తాబేలు","Tortoise",hallulu,w032.webp
+w033,"థ","Rarely starts a word",hallulu,w033.webp
+w034,"దీపం","Lamp",hallulu,w034.webp
+w035,"ధనం","Money",hallulu,w035.webp
+w036,"నెమలి","Peacock",hallulu,w036.webp
+w037,"పువ్వు","Flower",hallulu,w037.webp
+w038,"ఫలం","Fruit",hallulu,w038.webp
+w039,"బంతి","Ball",hallulu,w039.webp
+w040,"భవనం","Building",hallulu,w040.webp
+w041,"మామిడి","Mango",hallulu,w041.webp
+w042,"యంత్రం","Machine",hallulu,w042.webp
+w043,"రైలు","Train",hallulu,w043.webp
+w044,"లేడి","Deer",hallulu,w044.webp
+w045,"వంకాయ","Brinjal",hallulu,w045.webp
+w046,"శంఖం","Conch shell",hallulu,w046.webp
+w047,"ష","Rarely starts a word",hallulu,w047.webp
+w048,"సూర్యుడు","Sun",hallulu,w048.webp
+w049,"హంస","Swan",hallulu,w049.webp
+w050,"ళ","Never starts a word",hallulu,w050.webp
+w051,"క్ష","Rarely starts a word",hallulu,w051.webp
+w052,"ఱ","Old letter",hallulu,w052.webp
+w053,"కాకి","Crow",gunintalu,w053.webp
+w054,"కిటికీ","Window",gunintalu,w054.webp
+w055,"కోతి","Monkey",gunintalu,w055.webp
+w056,"గూడు","Nest",gunintalu,w056.webp
+w057,"పాలు","Milk",gunintalu,w057.webp
+w058,"మేక","Goat",gunintalu,w058.webp
+w059,"చీమ","Ant",gunintalu,w059.webp
+w060,"పులి","Tiger",gunintalu,w060.webp
+w061,"అక్క","Elder sister",vattulu,w061.webp
+w062,"అన్న","Elder brother",vattulu,w062.webp
+w063,"పిల్లి","Cat",vattulu,w063.webp
+w064,"చెట్టు","Tree",vattulu,w064.webp
+w065,"అత్త","Aunt",vattulu,w065.webp
+w066,"పెద్ద","Big",vattulu,w066.webp
+w067,"పుస్తకం","Book",vattulu,w067.webp
+w068,"రాత్రి","Night",vattulu,w068.webp
+w069,"చక్రం","Wheel",vattulu,w069.webp
+w070,"పక్షి","Bird",vattulu,w070.webp
+w071,"కష్టం","Difficult",vattulu,w071.webp
+w072,"వర్షం","Rain",vattulu,w072.webp
+w073,"నాన్న","Father",padalu,w073.webp
+w074,"చెల్లి","Younger sister",padalu,w074.webp
+w075,"తమ్ముడు","Younger brother",padalu,w075.webp
+w076,"అమ్మమ్మ","Grandma (mother's mother)",padalu,w076.webp
+w077,"తాతయ్య","Grandpa",padalu,w077.webp
+w078,"మామయ్య","Uncle",padalu,w078.webp
+w079,"తల","Head",padalu,w079.webp
+w080,"కళ్ళు","Eyes",padalu,w080.webp
+w081,"ముక్కు","Nose",padalu,w081.webp
+w082,"చెవులు","Ears",padalu,w082.webp
+w083,"నోరు","Mouth",padalu,w083.webp
+w084,"పళ్ళు","Teeth",padalu,w084.webp
+w085,"చేతులు","Hands",padalu,w085.webp
+w086,"కాళ్ళు","Legs",padalu,w086.webp
+w087,"అన్నం","Rice",padalu,w087.webp
+w088,"పప్పు","Dal",padalu,w088.webp
+w089,"పెరుగు","Curd / yogurt",padalu,w089.webp
+w090,"నీళ్ళు","Water",padalu,w090.webp
+w091,"దోశ","Dosa",padalu,w091.webp
+w092,"అరటిపండు","Banana",padalu,w092.webp
+w093,"మామిడిపండు","Mango",padalu,w093.webp
+w094,"ఎరుపు","Red",padalu,w094.webp
+w095,"పసుపు","Yellow",padalu,w095.webp
+w096,"ఆకుపచ్చ","Green",padalu,w096.webp
+w097,"నీలం","Blue",padalu,w097.webp
+w098,"తెలుపు","White",padalu,w098.webp
+w099,"నలుపు","Black",padalu,w099.webp
+w100,"ఒకటి","One · 1",padalu,w100.webp
+w101,"రెండు","Two · 2",padalu,w101.webp
+w102,"మూడు","Three · 3",padalu,w102.webp
+w103,"నాలుగు","Four · 4",padalu,w103.webp
+w104,"ఆరు","Six · 6",padalu,w104.webp
+w105,"ఏడు","Seven · 7",padalu,w105.webp
+w106,"ఎనిమిది","Eight · 8",padalu,w106.webp
+w107,"తొమ్మిది","Nine · 9",padalu,w107.webp
+w108,"పది","Ten · 10",padalu,w108.webp
+w109,"కుక్క","Dog",padalu,w109.webp
+w110,"సింహం","Lion",padalu,w110.webp
+w111,"గుర్రం","Horse",padalu,w111.webp
+w112,"కోడి","Hen",padalu,w112.webp
+w113,"సంక్రాంతి","Sankranti",padalu,w113.webp
+w114,"ఉగాది","Ugadi (Telugu New Year)",padalu,w114.webp
+w115,"దీపావళి","Deepavali",padalu,w115.webp
+w116,"దసరా","Dasara",padalu,w116.webp
+w117,"వినాయక చవితి","Vinayaka Chavithi",padalu,w117.webp
+w118,"చొక్కా","Shirt",padalu,w118.webp
+w119,"ప్యాంటు","Pants",padalu,w119.webp
+w120,"చీర","Saree",padalu,w120.webp
+w121,"గౌను","Frock",padalu,w121.webp
+w122,"టోపీ","Cap",padalu,w122.webp
+w123,"చెప్పులు","Slippers",padalu,w123.webp
+w124,"బూట్లు","Shoes",padalu,w124.webp
+w125,"కళ్ళద్దాలు","Spectacles",padalu,w125.webp
+w126,"ఆపిల్","Apple",padalu,w126.webp
+w127,"ద్రాక్ష","Grapes",padalu,w127.webp
+w128,"నారింజ","Orange",padalu,w128.webp
+w129,"జామపండు","Guava",padalu,w129.webp
+w130,"బంగాళదుంప","Potato",padalu,w130.webp
+w131,"ఉల్లిపాయ","Onion",padalu,w131.webp
+w132,"క్యారెట్","Carrot",padalu,w132.webp
+w133,"తలుపు","Door",padalu,w133.webp
+w134,"మంచం","Bed",padalu,w134.webp
+w135,"కుర్చీ","Chair",padalu,w135.webp
+w136,"బల్ల","Table",padalu,w136.webp
+w137,"వంటగది","Kitchen",padalu,w137.webp
+w138,"స్నానాల గది","Bathroom",padalu,w138.webp
+w139,"ఆదివారం","Sunday",padalu,w139.webp
+w140,"సోమవారం","Monday",padalu,w140.webp
+w141,"మంగళవారం","Tuesday",padalu,w141.webp
+w142,"బుధవారం","Wednesday",padalu,w142.webp
+w143,"గురువారం","Thursday",padalu,w143.webp
+w144,"శుక్రవారం","Friday",padalu,w144.webp
+w145,"శనివారం","Saturday",padalu,w145.webp
+w146,"తిను","Eat",padalu,w146.webp
+w147,"తాగు","Drink",padalu,w147.webp
+w148,"రా","Come",padalu,w148.webp
+w149,"వెళ్ళు","Go",padalu,w149.webp
+w150,"చూడు","Look",padalu,w150.webp
+w151,"విను","Listen",padalu,w151.webp
+w152,"చదువు","Read",padalu,w152.webp
+w153,"రాయి","Write",padalu,w153.webp
+w154,"ఆడు","Play",padalu,w154.webp
+w155,"కూర్చో","Sit",padalu,w155.webp
+w156,"నిలబడు","Stand",padalu,w156.webp
+w157,"పెద్ద – చిన్న","Big – Small",padalu,w157.webp
+w158,"పొడవు – పొట్టి","Long – Short",padalu,w158.webp
+w159,"వేడి – చల్లని","Hot – Cold",padalu,w159.webp
+w160,"కొత్త – పాత","New – Old",padalu,w160.webp
+w161,"మంచి – చెడు","Good – Bad",padalu,w161.webp
+w162,"ఎక్కువ – తక్కువ","More – Less",padalu,w162.webp
+w163,"ఆకాశం","Sky",padalu,w163.webp
+w164,"చంద్రుడు","Moon",padalu,w164.webp
+w165,"నక్షత్రం","Star",padalu,w165.webp
+w166,"మేఘం","Cloud",padalu,w166.webp
+w167,"గాలి","Wind",padalu,w167.webp
+w168,"నది","River",padalu,w168.webp
+w169,"కొండ","Hill",padalu,w169.webp
+w170,"సముద్రం","Sea",padalu,w170.webp
+w171,"కుందేలు","Rabbit",padalu,w171.webp
+w172,"ఎలుగుబంటి","Bear",padalu,w172.webp
+w173,"నక్క","Fox",padalu,w173.webp
+w174,"పాము","Snake",padalu,w174.webp
+w175,"గాడిద","Donkey",padalu,w175.webp
+w176,"గొర్రె","Sheep",padalu,w176.webp
+w177,"పంది","Pig",padalu,w177.webp
+w178,"ఎద్దు","Ox",padalu,w178.webp
+w179,"గేదె","Buffalo",padalu,w179.webp
+w180,"చిలుక","Parrot",padalu,w180.webp
+w181,"గద్ద","Eagle",padalu,w181.webp
+w182,"పావురం","Pigeon",padalu,w182.webp
+w183,"గుడ్లగూబ","Owl",padalu,w183.webp
+w184,"బాతు","Duck",padalu,w184.webp
+w185,"బస్సు","Bus",padalu,w185.webp
+w186,"కారు","Car",padalu,w186.webp
+w187,"విమానం","Aeroplane",padalu,w187.webp
+w188,"సైకిలు","Bicycle",padalu,w188.webp
+w189,"పడవ","Boat",padalu,w189.webp
+w190,"ఆటో","Auto-rickshaw",padalu,w190.webp
+w191,"లారీ","Lorry",padalu,w191.webp
+w192,"డాక్టర్","Doctor",padalu,w192.webp
+w193,"టీచర్","Teacher",padalu,w193.webp
+w194,"రైతు","Farmer",padalu,w194.webp
+w195,"పోలీసు","Police",padalu,w195.webp
+w196,"ఇంజనీర్","Engineer",padalu,w196.webp
+w197,"డ్రైవర్","Driver",padalu,w197.webp
+w198,"పైలట్","Pilot",padalu,w198.webp
+w199,"శాస్త్రవేత్త","Scientist",padalu,w199.webp
+w200,"పెన్ను","Pen",padalu,w200.webp
+w201,"పెన్సిల్","Pencil",padalu,w201.webp
+w202,"బ్యాగు","Bag",padalu,w202.webp
+w203,"నోట్‌బుక్","Notebook",padalu,w203.webp
+w204,"స్కేలు","Ruler",padalu,w204.webp
+w205,"నల్లబల్ల","Blackboard",padalu,w205.webp
+w206,"వృత్తం","Circle",padalu,w206.webp
+w207,"చతురస్రం","Square",padalu,w207.webp
+w208,"త్రిభుజం","Triangle",padalu,w208.webp
+w209,"గుండె","Heart",padalu,w209.webp
+w210,"పదకొండు","Eleven · 11",padalu,w210.webp
+w211,"పన్నెండు","Twelve · 12",padalu,w211.webp
+w212,"పదమూడు","Thirteen · 13",padalu,w212.webp
+w213,"పద్నాలుగు","Fourteen · 14",padalu,w213.webp
+w214,"పదిహేను","Fifteen · 15",padalu,w214.webp
+w215,"పదహారు","Sixteen · 16",padalu,w215.webp
+w216,"పదిహేడు","Seventeen · 17",padalu,w216.webp
+w217,"పద్దెనిమిది","Eighteen · 18",padalu,w217.webp
+w218,"పంతొమ్మిది","Nineteen · 19",padalu,w218.webp
+w219,"ఇరవై","Twenty · 20",padalu,w219.webp
+w220,"ముప్పై","Thirty · 30",padalu,w220.webp
+w221,"నలభై","Forty · 40",padalu,w221.webp
+w222,"యాభై","Fifty · 50",padalu,w222.webp
+w223,"అరవై","Sixty · 60",padalu,w223.webp
+w224,"డెబ్బై","Seventy · 70",padalu,w224.webp
+w225,"ఎనభై","Eighty · 80",padalu,w225.webp
+w226,"తొంభై","Ninety · 90",padalu,w226.webp
+w227,"వంద","Hundred · 100",padalu,w227.webp
+w228,"వేసవి","Summer",padalu,w228.webp
+w229,"వర్షాకాలం","Rainy season",padalu,w229.webp
+w230,"చలికాలం","Winter",padalu,w230.webp
+w231,"వసంతం","Spring",padalu,w231.webp
+w232,"చైత్రం","Chaitram (Mar–Apr)",padalu,w232.webp
+w233,"వైశాఖం","Vaishakham (Apr–May)",padalu,w233.webp
+w234,"జ్యేష్ఠం","Jyeshtham (May–Jun)",padalu,w234.webp
+w235,"ఆషాఢం","Ashadham (Jun–Jul)",padalu,w235.webp
+w236,"శ్రావణం","Shravanam (Jul–Aug)",padalu,w236.webp
+w237,"భాద్రపదం","Bhadrapadam (Aug–Sep)",padalu,w237.webp
+w238,"ఆశ్వయుజం","Ashwayujam (Sep–Oct)",padalu,w238.webp
+w239,"కార్తీకం","Karthikam (Oct–Nov)",padalu,w239.webp
+w240,"మార్గశిరం","Margashiram (Nov–Dec)",padalu,w240.webp
+w241,"పుష్యం","Pushyam (Dec–Jan)",padalu,w241.webp
+w242,"మాఘం","Magham (Jan–Feb)",padalu,w242.webp
+w243,"ఫాల్గుణం","Phalgunam (Feb–Mar)",padalu,w243.webp
+w244,"బాబాయి","Father's younger brother",padalu,w244.webp
+w245,"పిన్ని","Mother's younger sister",padalu,w245.webp
+w246,"పెద్దనాన్న","Father's elder brother",padalu,w246.webp
+w247,"పెద్దమ్మ","Mother's elder sister",padalu,w247.webp
+w248,"నాయనమ్మ","Father's mother",padalu,w248.webp
+w249,"మనవడు","Grandson",padalu,w249.webp
+w250,"మనవరాలు","Granddaughter",padalu,w250.webp
+w251,"వదిన","Elder brother's wife",padalu,w251.webp
+w252,"నేను","I",vakyalu,w252.webp
+w253,"నువ్వు","You (friend / child)",vakyalu,w253.webp
+w254,"మీరు","You (respectful / many)",vakyalu,w254.webp
+w255,"అతను","He",vakyalu,w255.webp
+w256,"ఆమె","She",vakyalu,w256.webp
+w257,"మేము","We (not including you)",vakyalu,w257.webp
+w258,"మనం","We (including you)",vakyalu,w258.webp
+w259,"వారు","They",vakyalu,w259.webp
