@@ -63,6 +63,7 @@ fetch("audio/" + C.lang + "/map.json").then(r => r.ok ? r.json() : {}).then(m =>
 if ("speechSynthesis" in window) { const f = () => { TEV = speechSynthesis.getVoices().find(v => /^te/i.test(v.lang)) || null; }; f(); speechSynthesis.onvoiceschanged = f; }
 let lipT = null;
 function setTalk(on) {
+  document.body.classList.toggle("speaking", !!on);
   document.querySelectorAll("[data-talk]").forEach(el => el.classList.toggle("talk", on));
   clearInterval(lipT);   // lip-sync: alternate the two talking owl frames while speaking
   const owls = [...document.querySelectorAll("img[data-talk]")].filter(o => o.tagName === "IMG");
@@ -96,8 +97,9 @@ function speak(text, btn, then) {
   if (then) then();
   return false;
 }
-const audioBtn = text => text ? `<button class="audio" data-say="${esc(text)}" data-q aria-label="Listen"><img class="i1" src="art/ui/speaker_idle.webp" alt=""><img class="i2" src="art/ui/speaker_press.webp" alt=""></button>` : "";
-function wireAudio(root) { root.querySelectorAll("[data-say]").forEach(b => b.onclick = e => { e.stopPropagation(); FX.pop(); speak(b.dataset.say, b); }); }
+const SPK = `<svg viewBox="0 0 100 100" aria-hidden="true"><path class="sp" d="M22 40h14l17-14v48L36 60H22z"/><path class="w w1" d="M63 40q8 10 0 20"/><path class="w w2" d="M72 31q15 19 0 38"/><path class="w w3" d="M81 23q22 27 0 54"/></svg>`;
+const audioBtn = text => text ? `<button class="audio" data-say="${esc(text)}" data-q aria-label="Listen / stop">${SPK}</button>` : "";
+function wireAudio(root) { root.querySelectorAll("[data-say]").forEach(b => b.onclick = e => { e.stopPropagation(); FX.pop(); if (document.body.classList.contains("speaking")) stopSpeech(); else speak(b.dataset.say, b); }); }
 const guide = (msg, e) => `<div class="guide"><span class="perch">${ART.chitti(e || "happy")}<img class="branch" src="art/bg/branch.webp" alt="" decoding="async"></span><div class="bubble">${msg}</div></div>`;
 
 // ---------- install (so it feels like an app) ----------
@@ -177,6 +179,7 @@ function route() {
   const [v, a, b] = location.hash.slice(1).split("/");
   $("#back").hidden = !v;
   window.scrollTo(0, 0);
+  document.body.classList.toggle("inlesson", v === "lesson");
   if (!S.who) return onboarding();
   touchStreak();
   ({ world, lesson, exam, plans, cert, about, roadmap, parent, thanks, admin }[v] || home)(a, b);

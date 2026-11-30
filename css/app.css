@@ -459,3 +459,37 @@ main{padding-bottom:90px!important}
 .lstage .pic.art img{height:clamp(90px,28vw,124px)!important}
 .lstage .big{font-size:clamp(34px,10vw,46px)!important}
 .lstage .pg-no{display:none}
+
+/* ===== v6: single speaker toggle — GREEN while speaking, soft ORANGE when silent (never red) ===== */
+.chips{display:none!important}
+main{padding-bottom:24px!important}
+button.audio{--f1:#ffd08a;--f2:#ff9a3c;--rim:#ffb35c;--ink:#fff;position:relative;width:74px!important;height:74px!important;border-radius:50%!important;padding:0!important;margin-top:8px;font-size:0!important;
+  background:radial-gradient(circle at 34% 26%,#fff9 0 14%,#fff0 15%),linear-gradient(var(--f1),var(--f2))!important;border:6px solid var(--rim)!important;
+  box-shadow:0 6px 0 #00000033,0 10px 14px #1b0a4a55,inset 0 -5px 0 #0002!important;transition:transform .08s,background .2s,border-color .2s}
+button.audio::before,button.audio::after{display:none!important}
+button.audio svg{width:100%;height:100%;display:block}
+button.audio .sp{fill:#fff;filter:drop-shadow(0 2px 0 #0003)}
+button.audio .w{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;opacity:0;filter:drop-shadow(0 2px 0 #0003)}
+button.audio:active{transform:translateY(5px);box-shadow:0 1px 0 #00000033,inset 0 -5px 0 #0002!important}
+body.speaking button.audio{--f1:#8df5a6;--f2:#22b25f;--rim:#2bb673}
+body.speaking button.audio .w{opacity:1;animation:wv 1s ease-in-out infinite}
+body.speaking button.audio .w2{animation-delay:.15s}body.speaking button.audio .w3{animation-delay:.3s}
+@keyframes wv{50%{opacity:.35}}
+body.speaking button.audio{animation:spkglow 1.2s ease-in-out infinite}
+@keyframes spkglow{50%{box-shadow:0 6px 0 #00000033,0 0 0 8px #2bb67344,0 10px 14px #1b0a4a55,inset 0 -5px 0 #0002}}
+@media (prefers-reduced-motion:reduce){body.speaking button.audio,body.speaking button.audio .w{animation:none}}
+
+/* lesson board: smaller, owl on the right, one owl only */
+.inlesson .logo img{display:none}
+.lstage .bdwrap{width:min(78%,330px)!important}
+.spk{left:calc(min(78%,330px) * .5 - 37px)!important}
+.bdwrap img.perchowl.ch.owl{left:auto!important;right:4%!important;top:-8%!important}
+@keyframes owlland{0%{transform:translate(-420%,-380%) rotate(-25deg) scale(.5);opacity:0}25%{opacity:1}60%{transform:translate(-60%,-60%) rotate(10deg) scale(1.1)}80%{transform:translate(0,10%) rotate(-4deg) scale(1)}100%{transform:none}}
+.lstage .en{order:2}.lstage .tr{order:3;font-size:11px!important;opacity:.75}.lstage .word,.lstage .mid{order:1}
+.lstage .pic.art img{height:clamp(70px,21vw,96px)!important}
+.lstage .big{font-size:clamp(28px,8.4vw,38px)!important}
+.lstage .word{font-size:clamp(18px,5.6vw,23px)!important}
+.lstage .en{font-size:12px!important}.lstage .tr{font-size:10.5px!important}
+.lstage .page{justify-content:center!important;gap:1px!important}
+button.audio{background:radial-gradient(circle at 32% 24%,#fff8 0 9%,#fff0 10%),linear-gradient(var(--f1),var(--f2))!important}
+button.audio svg{transform:scale(1.18)}
