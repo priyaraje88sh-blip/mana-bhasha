@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mana Bhasha Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1d0f45">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--gold:#ffd25a;--cream:#fff6e0;--plum:#4b1f8f}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Telugu",sans-serif;color:#fff;min-height:100vh;
+  background:linear-gradient(180deg,#1d0f45,#3a1a7e 45%,#5a2aae);padding-bottom:40px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top));
+  background:#1d0f45ee;border-bottom:3px solid var(--gold)}
+header img{width:40px;height:40px;border-radius:10px}
+header b{color:var(--gold);font-size:18px}header small{display:block;opacity:.8;font-size:12px}
+main{max-width:760px;margin:0 auto;padding:14px}
+h2{margin:22px 0 10px;font-size:20px;color:var(--gold)}
+.card{background:linear-gradient(#fffdf6,var(--cream));color:var(--plum);border:3px solid var(--gold);border-radius:18px;padding:12px 14px;margin:10px 0;box-shadow:0 5px 0 #b88a1d66}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.big div{background:#fff;border-radius:14px;padding:10px 4px;border:2px solid #f0dca0}.big b{display:block;font-size:26px}
+.big span{font-size:12px;opacity:.8}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;text-align:left;border-bottom:1px solid #ead9a8;vertical-align:top}
+.bar{height:12px;border-radius:8px;background:#e4d8f5;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:linear-gradient(#9cf58a,#2bb673)}
+.row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #ead9a8}.row:last-child{border:0}
+.row em{font-style:normal;font-size:20px;line-height:1.2}.row small{display:block;opacity:.75}
+.log{font-size:13px}.log td:first-child{white-space:nowrap;opacity:.7;padding-right:8px}
+.btn{display:block;width:100%;margin:10px 0;padding:14px;border-radius:16px;border:2px solid var(--gold);background:linear-gradient(#fffdf6,var(--cream));color:var(--plum);font:700 16px system-ui;text-align:center;text-decoration:none;box-shadow:0 4px 0 #b88a1d}
+.btn.go{background:linear-gradient(#9cf58a,#2bb673);color:#fff;border-color:#fff5;text-shadow:0 2px 0 #0003}
+.te{font-family:"Noto Sans Telugu",system-ui,sans-serif}
+.foot{font-size:12px;opacity:.7;text-align:center;margin-top:20px}
+</style>
+</head>
+<body>
+<header><img src="icon-192.png" alt=""><div><b>Mana Bhasha · Admin</b><small id="built">loading…</small></div></header>
+<main id="m"><p>Loading…</p></main>
+<script>
+const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+let dip = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); dip = e; const b = $("#inst"); if (b) b.hidden = false; });
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+fetch("data.json?" + Date.now()).then(r => r.json()).then(d => {
+  $("#built").textContent = "Updated " + d.built;
+  const icon = { done: "✅", wait: "⏳", todo: "🔲" };
+  const pct = (a, b) => Math.min(100, Math.round(100 * a / b));
+  $("#m").innerHTML = `
+  <button class="btn go" id="inst" hidden>⬇ Install this Admin app</button>
+  <div class="card"><div class="big"><div><b>${d.totals.worlds}</b><span>worlds</span></div><div><b>${d.totals.lessons}</b><span>lessons</span></div><div><b>${d.totals.items}</b><span>learning items</span></div></div>
+  <p style="margin:10px 0 0"><b>Launch:</b> ${esc(d.status.launch)}</p></div>
+
+  <h2>Launch checklist</h2><div class="card">${d.status.checklist.map(c => `<div class="row"><em>${icon[c.s] || "🔲"}</em><div>${esc(c.t)}${c.n ? `<small>${esc(c.n)}</small>` : ""}</div></div>`).join("")}</div>
+
+  <h2>Artwork &amp; audio progress</h2><div class="card">${d.assets.map(a => `<div style="margin:8px 0"><b>${esc(a.name)}</b> <span style="float:right">${a.have} / ${a.need}</span><div class="bar"><i style="width:${pct(a.have, a.need)}%"></i></div></div>`).join("")}</div>
+
+  <h2>Course: all ${d.totals.worlds} worlds</h2><div class="card"><table><tr><th>#</th><th>World</th><th>Lessons</th><th>Items</th></tr>
+  ${d.worlds.map((w, i) => `<tr><td>${i + 1}</td><td><b class="te">${esc(w.te)}</b><br><small>${esc(w.en)} · ${w.free ? "free" : "1st lesson free"}</small></td><td>${w.lessons}</td><td>${w.items}</td></tr>`).join("")}</table></div>
+
+  <h2>Lessons in each world</h2>${d.worlds.map(w => `<details class="card"><summary><b class="te">${esc(w.te)}</b> — ${w.lessons} lessons</summary><ol class="te">${w.titles.map(t => `<li>${esc(t)}</li>`).join("")}</ol></details>`).join("")}
+
+  <h2>What was done (latest first)</h2><div class="card"><table class="log">${d.log.map(l => `<tr><td>${esc(l.d)}</td><td>${esc(l.s)}</td></tr>`).join("")}</table></div>
+
+  <h2>Open the app</h2>
+  <a class="btn" href="../">Open Mana Bhasha (customer app)</a>
+  <a class="btn" href="../#admin">Main-app owner page: unlock everything on this phone</a>
+  <p class="foot">${d.status.notes.map(esc).join("<br>")}</p>`;
+  $("#inst").onclick = async () => { if (dip) { dip.prompt(); dip = null; } else alert("Chrome menu ⋮ → Install app"); };
+  if (dip) $("#inst").hidden = false;
+}).catch(() => { $("#m").innerHTML = "<p>Could not load data. Check internet and reload.</p>"; });
+</script>
+</body>
+</html>
