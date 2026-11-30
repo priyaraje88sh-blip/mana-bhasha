@@ -2,7 +2,14 @@
 "use strict";
 const ART = {
   // e: happy | cheer | oops | think
+  // Premium owl mascot (art/mascot/mascot_<pose>.webp). Poses listed in OWL are used when the file exists; others fall back to idle.
+  OWL: { idle: 1 },
   chitti(e, cls) {
+    const pose = { happy: "happy", cheer: "celebrate", oops: "encourage", think: "think" }[e || "happy"];
+    const file = ART.OWL[pose] ? pose : "idle";
+    return `<img class="ch owl ${cls || ""}" data-e="${e || "happy"}" data-talk src="art/mascot/mascot_${file}.webp" alt="" aria-hidden="true" decoding="async">`;
+  },
+  chittiOld(e, cls) {
     return `<svg class="ch ${cls || ""}" data-e="${e || "happy"}" data-talk viewBox="0 0 200 224" aria-hidden="true">
   <g class="chbob">
     <path d="M84 170 Q68 206 58 218 Q88 210 100 180Z" fill="#17a05a"/><path d="M110 170 Q124 206 138 218 Q108 210 96 180Z" fill="#0f8a4a"/>

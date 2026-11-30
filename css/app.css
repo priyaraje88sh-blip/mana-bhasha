@@ -298,3 +298,18 @@ h2,.foot,.foot a{color:#fff;text-shadow:0 2px 0 #2a0f5c88}
 .path{border-left:6px dotted #ffe58a}
 .btn{border:2px solid var(--gold);background:linear-gradient(#fffdf6,var(--cream));box-shadow:0 5px 0 #b88a1d,0 9px 14px #1b0a4a44,inset 0 3px 0 #fff}
 .btn.go{border-color:#fff3}
+
+/* premium owl mascot */
+img.ch.owl{object-fit:contain;display:block;width:auto;height:auto;filter:drop-shadow(0 6px 6px #1b0a4a66);animation:owlbob 3s ease-in-out infinite;transform-origin:50% 100%}
+.guide img.ch.owl{width:104px;height:auto;flex:none}
+.big-ch img.ch.owl{width:170px}
+.qtop img.ch.owl{width:64px}
+@keyframes owlbob{50%{transform:translateY(-6px) rotate(1deg)}}
+img.ch.owl.talk{animation:owltalk .28s ease-in-out infinite alternate}
+@keyframes owltalk{to{transform:translateY(-4px) scale(1.04,.97)}}
+img.ch.owl[data-e=cheer]{animation:owljump .5s ease-in-out infinite}
+@keyframes owljump{50%{transform:translateY(-18px) rotate(-3deg)}}
+img.ch.owl[data-e=oops]{animation:owlsad 1.4s ease-in-out infinite;filter:drop-shadow(0 6px 6px #1b0a4a66) saturate(.85)}
+@keyframes owlsad{50%{transform:rotate(-5deg) translateY(2px)}}
+img.ch.owl[data-e=think]{transform:rotate(-6deg)}
+@media (prefers-reduced-motion:reduce){img.ch.owl,img.ch.owl.talk{animation:none}}
