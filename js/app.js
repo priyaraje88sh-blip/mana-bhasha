@@ -22,7 +22,7 @@ function touchStreak() {
   const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
   S.streak = S.last === y ? S.streak + 1 : 1; S.last = t; save();
 }
-function paintChips() { $("#stars").textContent = "⭐ " + S.stars; $("#streak").textContent = "🔥 " + S.streak; $("#snd").textContent = FX.muted ? "🔇" : "🔊"; }
+function paintChips() { $("#stars").innerHTML = '<img class="ci" src="art/ui/star_gold.webp" alt="">' + " " + S.stars; $("#streak").textContent = "🔥 " + S.streak; $("#snd").textContent = FX.muted ? "🔇" : "🔊"; }
 // Practice minutes per day — kept only on this device, shown in the Parent corner.
 setInterval(() => { if (document.visibilityState === "visible" && S.who) { S.min = S.min || {}; const t = today(); S.min[t] = Math.round(((S.min[t] || 0) + 0.5) * 10) / 10; localStorage.setItem(KEY, JSON.stringify(S)); } }, 30000);
 function earn(n) { S.stars += n; save(); const c = $("#stars"); c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); }
@@ -204,7 +204,7 @@ function home() {
       return `${i ? '<div class="path"></div>' : ""}<button class="node ${lock ? "locked" : ""} ${nowW === w ? "now" : ""}" style="--c:${w.color};animation-delay:${i * .06}s" data-w="${w.id}">
         ${ART.ISLE[w.id] ? `<span class="isl" style="--gx:${ART.ISLE[w.id][0]}%;--gy:${ART.ISLE[w.id][1]}%"><img src="art/islands/island_${w.id}.webp" alt="" decoding="async"><b class="te">${w.icon}</b>${lock ? '<span class="lock">🔒</span>' : ""}</span>` : `<span class="orb te">${w.icon}${lock ? '<span class="lock">🔒</span>' : ""}</span>`}
         <span class="t1 te">${w.te}</span><span class="t2">${i + 1}. ${w.en}${w.free ? " · FREE" : " · 1st lesson free"}</span>
-        <span class="sts">${S.exams[w.id] ? "⭐".repeat(st) + "☆".repeat(3 - st) : ""}</span></button>`;
+        <span class="sts">${S.exams[w.id] ? [0, 1, 2].map(i => `<img class="si" src="art/ui/star_${i < st ? "gold" : "empty"}.webp" alt="">`).join("") : ""}</span></button>`;
     }).join("")}<div class="path"></div>
     <button class="node cert-node" data-cert>${`<span class="isl" style="--gx:${ART.ISLE.cert[0]}%;--gy:${ART.ISLE.cert[1]}%"><img src="art/islands/island_cert.webp" alt="" decoding="async"><b>🎓</b></span>`}<span class="t1">Certificate</span><span class="t2">Pass all ${C.worlds.length} tests</span></button></div>
     <aside class="tip"><b>💡 Tip for Amma &amp; Nanna</b>10 minutes a day is enough. Sit together, listen, repeat aloud, and praise every try. 🔥 counts days in a row.</aside>
@@ -227,7 +227,7 @@ function world(id) {
     ${guide(w.intro, "think")}
     <div class="lessons">${w.lessons.map((l, i) => `<button class="lesson ${S.done[l.id] ? "done" : ""} ${canLesson(w, l) ? "" : "lockd"}" data-l="${l.id}" style="animation-delay:${i * .05}s">
       <span class="n">${S.done[l.id] ? "✓" : i + 1}</span><span class="lt te">${l.title}</span><span>${canLesson(w, l) ? "›" : "🔒"}</span></button>`).join("")}
-      <button class="lesson exam" data-exam><span class="n" style="background:#f2a900">${S.exams[w.id] ? "🏅" : "📝"}</span><span class="lt">పరీక్ష · Test${S.exams[w.id] ? " — " + S.exams[w.id] + "% " + "⭐".repeat(starsFor(S.exams[w.id])) : allDone ? "" : "<br><small class='muted'>Finish the lessons first, or try anyway!</small>"}</span><span>›</span></button>
+      <button class="lesson exam" data-exam><span class="n" style="background:#f2a900">${S.exams[w.id] ? '<img class="mi" src="art/ui/medal_gold.webp" alt="">' : "📝"}</span><span class="lt">పరీక్ష · Test${S.exams[w.id] ? " — " + S.exams[w.id] + "% " + "⭐".repeat(starsFor(S.exams[w.id])) : allDone ? "" : "<br><small class='muted'>Finish the lessons first, or try anyway!</small>"}</span><span>›</span></button>
     </div>`;
   app.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { const l = w.lessons.find(x => x.id === b.dataset.l); go(canLesson(w, l) ? `lesson/${w.id}/${l.id}` : "plans"); });
   $("[data-exam]").onclick = () => go(unlocked(w) ? "exam/" + w.id : "plans");
@@ -363,7 +363,7 @@ function exam(wid, onlyLesson) {
     const pct = Math.round(100 * right / qs.length), pass = pct >= PASS * 100, st = starsFor(pct);
     if (isTest && pass && (!S.exams[w.id] || S.exams[w.id] < pct)) { S.exams[w.id] = pct; earn(10); } else if (!isTest) earn(right);
     app.innerHTML = `<div class="result"><div class="big-ch">${ART.chitti(pass ? "cheer" : "think")}</div>
-      <div class="stars">${[0, 1, 2].map(i => `<span class="${i < st ? "" : "off"}" style="animation-delay:${i * .35}s">⭐</span>`).join("")}</div>
+      <div class="stars">${[0, 1, 2].map(i => `<span class="${i < st ? "" : "off"}" style="animation-delay:${i * .35}s"><img src="art/ui/star_${i < st ? "gold" : "empty"}.webp" alt=""></span>`).join("")}</div>
       <div class="score">${pct}%</div>
       <div class="bubble" style="display:inline-block;margin:6px 0">${isTest ? (pass ? `🏅 You passed the <b class="te">${w.te}</b> test! +10 ⭐` : "Almost! You need 80% to pass. Practice a little and try again — you can do it! 💪") : `You got ${right} of ${qs.length}! +${right} ⭐`}</div>
       <div class="row"><button class="btn go big" id="again">${pass ? "Play again" : "Try again"}</button><button class="btn" id="back2">Back</button></div></div>`;

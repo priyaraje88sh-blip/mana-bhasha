@@ -326,3 +326,13 @@ img.ch.owl[data-e=think]{transform:rotate(-6deg)}
 .node .isl .lock{position:absolute;right:12%;top:6%;font-size:30px}
 .node .t1{margin-top:6px}
 @media (prefers-reduced-motion:reduce){.node .isl{animation:none!important}}
+
+/* premium reward icons */
+.chip .ci{width:20px;height:20px;vertical-align:-4px;object-fit:contain}
+.node .sts{display:flex;gap:2px;justify-content:center}
+.node .sts .si{width:26px;height:26px;object-fit:contain;filter:drop-shadow(0 2px 0 #0003)}
+.lesson .n .mi{width:30px;height:38px;object-fit:contain}
+.result .stars span{display:inline-block}
+.result .stars span img{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 4px 0 #0003)}
+.result .stars span.off img{opacity:.55}
+.result .stars .off{filter:none}
