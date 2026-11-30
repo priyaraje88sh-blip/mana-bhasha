@@ -439,3 +439,23 @@ body::before{position:fixed!important;inset:0!important;top:0!important;bottom:0
 .chips .chip{box-shadow:none;border:0;background:#fff}
 main{padding-bottom:90px!important}
 .lstage .pic.wig{display:none}
+
+/* word illustrations stand free on the board; owl flies in and lands on top of the board */
+.lstage .pic.art{display:block;animation:pop .6s .15s both}
+.lstage .pic.art img{height:clamp(86px,26vw,118px);width:auto;max-width:70%;object-fit:contain;filter:drop-shadow(0 4px 6px #0008)}
+.bdwrap .perchowl{position:absolute;left:3%;top:-9%;width:20%;z-index:5;pointer-events:none;transform-origin:50% 100%;animation:owlland 1.6s cubic-bezier(.2,.8,.3,1) both,owlbob2 3.2s ease-in-out 1.6s infinite;filter:drop-shadow(0 5px 4px #1b0a4a77)}
+.bdwrap .perchowl.talk{animation:owltalk .28s ease-in-out infinite alternate}
+@keyframes owlland{0%{transform:translate(-260%,-520%) rotate(-25deg) scale(.5);opacity:0}25%{opacity:1}60%{transform:translate(70%,-60%) rotate(10deg) scale(1.1)}80%{transform:translate(0,10%) rotate(-4deg) scale(1)}100%{transform:none}}
+@keyframes owlbob2{50%{transform:translateY(-3px) rotate(1deg)}}
+@media (prefers-reduced-motion:reduce){.bdwrap .perchowl{animation:none}}
+.bdwrap img.perchowl.ch.owl{position:absolute;left:3%;top:-9%;width:20%!important;height:auto!important;animation:owlland 1.6s cubic-bezier(.2,.8,.3,1) both,owlbob2 3.2s ease-in-out 1.6s infinite}
+.bdwrap img.perchowl.ch.owl.talk{animation:owltalk .28s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.bdwrap img.perchowl.ch.owl{animation:none}}
+.lstage .big{font-size:clamp(40px,12vw,54px)!important;line-height:1}
+.lstage .pic.art img{height:clamp(62px,18vw,84px)!important}
+.lstage .word{font-size:clamp(20px,6.4vw,26px)!important}
+.lstage .en{font-size:13px!important;line-height:1.1}.lstage .tr{font-size:12px!important;line-height:1.1}
+.lstage .page{justify-content:space-evenly!important;padding:2px 6px!important}
+.lstage .pic.art img{height:clamp(90px,28vw,124px)!important}
+.lstage .big{font-size:clamp(34px,10vw,46px)!important}
+.lstage .pg-no{display:none}
