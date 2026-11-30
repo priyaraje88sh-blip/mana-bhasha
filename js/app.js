@@ -48,6 +48,7 @@ const ROM = (() => {
     return o;
   };
 })();
+const wpic = (word, emoji, style) => WMAP[word] ? `<div class="pic art"><img src="art/words/${WMAP[word]}" alt="" decoding="async"></div>` : `<div class="pic wig"${style ? ` style="${style}"` : ""}>${emoji}</div>`;
 const trLine = t => /[ఀ-౿]/.test(t) ? `<div class="tr">${esc(ROM(t))}</div>` : "";
 const unlocked = w => PREVIEW || w.free || S.plan === "full";
 // The first lesson of every world is free so families can taste the whole course before paying.
@@ -56,7 +57,8 @@ const adult = () => S.who === "adult";
 const starsFor = pct => pct >= 95 ? 3 : pct >= 80 ? 2 : pct >= 50 ? 1 : 0;
 
 // ---------- voice ----------
-let AMAP = {}, player = null, TEV = null;
+let AMAP = {}, WMAP = {}, player = null, TEV = null;
+fetch("art/words/map.json").then(r => r.ok ? r.json() : {}).then(m => WMAP = m).catch(() => {});
 fetch("audio/" + C.lang + "/map.json").then(r => r.ok ? r.json() : {}).then(m => AMAP = m).catch(() => {});
 if ("speechSynthesis" in window) { const f = () => { TEV = speechSynthesis.getVoices().find(v => /^te/i.test(v.lang)) || null; }; f(); speechSynthesis.onvoiceschanged = f; }
 let lipT = null;
@@ -259,7 +261,7 @@ function pagesFor(l) {
     b: it.t + (it.w ? " … " + it.w : ""), say: it.w ? it.t + ". " + it.w : it.t,
     h: `<div class="ltr"><div class="rays"></div><div class="big te">${it.t}</div></div>
       ${it.s ? `<div class="say">Say <b>"${esc(it.s)}"</b>${it.hint ? " — " + esc(it.hint) : ""}</div>` : ""}
-      <div class="pic wig">${it.pic}</div>${it.w ? `<div class="word te">${it.w}</div>${trLine(it.w)}` : ""}<div class="en">${esc(it.en)}</div>${it.w ? "" : `<div class="say" style="font-size:15px;margin:6px 0">${esc(it.hint || "")}</div>`}${audioBtn(it.w ? it.t + ". " + it.w : it.t)}` });
+      ${it.w ? wpic(it.w, it.pic) : `<div class="pic wig">${it.pic}</div>`}${it.w ? `<div class="word te">${it.w}</div>${trLine(it.w)}` : ""}<div class="en">${esc(it.en)}</div>${it.w ? "" : `<div class="say" style="font-size:15px;margin:6px 0">${esc(it.hint || "")}</div>`}${audioBtn(it.w ? it.t + ". " + it.w : it.t)}` });
   if (l.type === "letters") return l.items.map(L);
   if (l.type === "gunintham") {
     const row = gunintham(l.base);
@@ -269,7 +271,7 @@ function pagesFor(l) {
       ...row.map(r => ({ b: r.t, say: r.t, h: `<div class="ltr"><div class="rays"></div><div class="big te">${r.t}</div></div><div class="say">${l.base} + "${r.s}"</div>${audioBtn(r.t)}` }))];
   }
   if (l.type === "words") return l.items.map(it => ({ b: it.t, say: it.t,
-    h: `<div class="pic wig" style="font-size:84px">${it.pic}</div><div class="mid te">${it.t}</div>${trLine(it.t)}<div class="en">${esc(it.en)}</div>${it.note ? `<div class="note te">${it.note}</div>` : ""}${audioBtn(it.t)}` }));
+    h: `${wpic(it.t, it.pic, "font-size:84px")}<div class="mid te">${it.t}</div>${trLine(it.t)}<div class="en">${esc(it.en)}</div>${it.note ? `<div class="note te">${it.note}</div>` : ""}${audioBtn(it.t)}` }));
   if (l.type === "sentences" || l.type === "story") return l.items.map(it => ({ b: it.t, say: it.t,
     h: `<div class="pic wig">${l.type === "story" ? "🦜" : "💬"}</div><div class="sent te">${it.t}</div>${trLine(it.t)}<div class="en">${esc(it.en)}</div>${it.note ? `<div class="note te">${it.note}</div>` : ""}${audioBtn(it.t)}` }));
   if (l.type === "poem") return [

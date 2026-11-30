@@ -47,14 +47,31 @@
    "s": "done"
   },
   {
-   "t": "Teacher Amma (Disney-style) poses",
-   "s": "wait",
-   "n": "4 poses received; more poses + blackboard next"
+   "t": "Lesson screen: garden blackboard + Teacher Amma + lip-sync",
+   "s": "done"
   },
   {
-   "t": "Lesson screen redesign (blackboard scene, no white card)",
+   "t": "Clear-sky header + bottom stats bar",
+   "s": "done"
+  },
+  {
+   "t": "Logo: owl on crescent moon (ChatGPT art)",
    "s": "todo",
-   "n": "After blackboard art arrives"
+   "n": "Interim version live"
+  },
+  {
+   "t": "Kid-friendly speaker button redesign",
+   "s": "todo",
+   "n": "ChatGPT options sheet"
+  },
+  {
+   "t": "Teacher Amma extra poses (think, encourage, sad)",
+   "s": "todo"
+  },
+  {
+   "t": "11 different scene backgrounds (tree, gurukulam, classroom ...)",
+   "s": "todo",
+   "n": "One per world, ChatGPT"
   },
   {
    "t": "Word illustrations (259 pictures)",

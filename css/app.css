@@ -422,3 +422,20 @@ body::before{position:fixed!important;inset:0!important;top:0!important;bottom:0
 .lstage{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}
 .lstage .page{gap:0}.lstage .say{display:none}
 .navrow .btn:disabled{opacity:.45;filter:grayscale(.4)}
+
+/* ===== v5: clear sky — transparent header with moon-owl logo; stats float at the bottom ===== */
+.top{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;pointer-events:none;padding-top:max(10px,env(safe-area-inset-top))}
+.top>*{pointer-events:auto}
+.brand{flex-direction:row;align-items:center;gap:8px}
+.brand .bt{display:flex;flex-direction:column;line-height:1.05}
+.brand .te{color:var(--gold);text-shadow:0 2px 0 #2a0f5c,0 0 12px #2a0f5c}
+.brand small{color:#fff;text-shadow:0 1px 3px #2a0f5c}
+.logo{position:relative;width:62px;height:58px;flex:none;filter:drop-shadow(0 3px 4px #1b0a4a88)}
+.logo .moon{position:absolute;left:2px;top:6px;width:52px;height:52px;border-radius:50%;box-shadow:inset -15px -6px 0 0 #ffe27a,0 0 16px #ffe27a77;transform:rotate(-20deg)}
+.logo img{position:absolute;left:14px;top:-6px;width:36px;height:auto}
+.back{background:linear-gradient(#8d5bea,#5a2aae);border:2px solid var(--gold)}
+.chips{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;display:flex;gap:6px;padding:6px 8px;border-radius:30px;
+  background:linear-gradient(#fffdf6cc,#fff0c8cc);border:2px solid var(--gold);box-shadow:0 4px 0 #b88a1d,0 8px 16px #1b0a4a66;backdrop-filter:blur(4px)}
+.chips .chip{box-shadow:none;border:0;background:#fff}
+main{padding-bottom:90px!important}
+.lstage .pic.wig{display:none}
