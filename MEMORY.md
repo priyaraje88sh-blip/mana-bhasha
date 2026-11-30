@@ -121,6 +121,10 @@
 - ⏳ యూజర్ చేయాల్సింది: Razorpay **Test keys** (Key Id + Secret) జనరేట్ → Cloudflare Pages (mana-bhasha) → Settings → Variables and Secrets: RAZORPAY_KEY_ID (plain), RAZORPAY_KEY_SECRET (Secret) → redeploy. అప్పుడు /api/config enabled:true అవుతుంది. తర్వాత లైవ్ కీలు (Live mode) అదే విధంగా.
 - Google బిల్లింగ్/ఆడియో: ఇంకా ఉచిత టైర్ (7/594 క్లిప్‌లు). ప్రియ గారి డెబిట్ కార్డ్ ఉందా అని అడిగాను (జవాబు రాలేదు).
 
+## 2026-11-30 (3 PM) — కీలు
+- యూజర్ Razorpay **LIVE** కీలు (Key Id + Secret) జనరేట్ చేసి Cloudflare Pages (mana-bhasha) → Settings → Variables and secrets లో సేవ్ చేశారు (RAZORPAY_KEY_ID = Text, RAZORPAY_KEY_SECRET = Secret). కొత్త డిప్లాయ్‌మెంట్ తర్వాత అమలులోకి వస్తాయి → ఖాళీ కమిట్ ద్వారా డిప్లాయ్ ట్రిగ్గర్ చేశాను. చెక్: https://mana-bhasha.pages.dev/api/config (enabled:true, mode:live ఉండాలి; ఈ సెషన్ నుంచి pages.dev కనెక్ట్ అవ్వదు → యూజర్ ఫోన్‌లో తెరిచి చూపాలి). తర్వాత ₹1 పరీక్ష: https://mana-bhasha.pages.dev/?paytest=1#plans → "Owner test: pay ₹1". పూర్తయ్యాక Razorpay డాష్‌బోర్డ్ నుంచి ₹1 రిఫండ్.
+- ⚠️ Secret ఎక్కడా చాట్/రిపోలో పెట్టకూడదు.
+
 ## తర్వాతి పనులు
 0. ఫోన్ నోటిఫికేషన్ ఫిక్స్.
 1. యూజర్ ఆడియో + కంటెంట్ చెక్. సొంత SVG బొమ్మలు (ఎమోజీల బదులు).
