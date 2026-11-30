@@ -1,0 +1,39 @@
+"""Cut a 2x2 chroma-key sheet (made by ChatGPT) into transparent WebP assets.
+Usage: python3 tools/cut_sheet.py SHEET.png green|magenta OUTDIR MAXSIDE name1 name2 name3 name4   (TL, TR, BL, BR)"""
+import sys, os, numpy as np
+from PIL import Image
+from scipy import ndimage as ndi
+KEYS = {"green": (0, 255, 0), "magenta": (255, 0, 255), "blue": (0, 0, 255)}
+def cut(path, keyname, outdir, maxside, names, thr_hard=70, thr_soft=140):
+    key = KEYS[keyname]; im = Image.open(path).convert("RGB"); W, H = im.size
+    arr = np.asarray(im).astype(np.float32); os.makedirs(outdir, exist_ok=True)
+    for q, name in enumerate(names):
+        x0 = (q % 2) * W // 2; y0 = (q // 2) * H // 2
+        c = arr[y0:y0 + H // 2, x0:x0 + W // 2]
+        d = np.sqrt(((c - np.array(key, np.float32)) ** 2).sum(2))
+        lab, _ = ndi.label(d < thr_soft)
+        border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+        bg = np.isin(lab, list(border))
+        a = np.where(bg, np.clip((d - thr_hard) / (thr_soft - thr_hard), 0, 1), 1.0)
+        if keyname == "green":   # owls contain no green: also remove enclosed green pockets (e.g. inside the tassel loop)
+            dom = c[..., 1] - np.maximum(c[..., 0], c[..., 2])
+            a = np.minimum(a, np.clip(1 - (dom - 30) / 60, 0, 1))
+        l2, n2 = ndi.label(a > 0.5)
+        if n2 > 1:
+            keep = 1 + int(np.argmax(ndi.sum(a > 0.5, l2, range(1, n2 + 1))))
+            a = np.where(ndi.binary_dilation(l2 == keep, iterations=6), a, 0)
+        rgb = c.copy(); soft = a < 1
+        if keyname == "green":
+            rgb[..., 1] = np.where(soft, np.minimum(rgb[..., 1], np.maximum(rgb[..., 0], rgb[..., 2])), rgb[..., 1])
+        elif keyname == "blue":
+            rgb[..., 2] = np.where(soft, np.minimum(rgb[..., 2], np.maximum(rgb[..., 0], rgb[..., 1]) + 20), rgb[..., 2])
+        else:
+            lim = rgb[..., 1] + 20
+            rgb[..., 0] = np.where(soft, np.minimum(rgb[..., 0], lim), rgb[..., 0])
+            rgb[..., 2] = np.where(soft, np.minimum(rgb[..., 2], lim), rgb[..., 2])
+        o = Image.fromarray(np.dstack([rgb, a * 255]).clip(0, 255).astype(np.uint8), "RGBA")
+        o = o.crop(o.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
+        w, h = o.size; s = maxside / max(w, h); o = o.resize((max(1, round(w * s)), max(1, round(h * s))), Image.LANCZOS)
+        p = f"{outdir}/{name}.webp"; o.save(p, "WEBP", quality=88, method=6); print(p, o.size, os.path.getsize(p) // 1024, "KB")
+if __name__ == "__main__":
+    cut(sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), sys.argv[5:9])

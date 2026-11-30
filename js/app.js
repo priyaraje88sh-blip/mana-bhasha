@@ -59,7 +59,15 @@ const starsFor = pct => pct >= 95 ? 3 : pct >= 80 ? 2 : pct >= 50 ? 1 : 0;
 let AMAP = {}, player = null, TEV = null;
 fetch("audio/" + C.lang + "/map.json").then(r => r.ok ? r.json() : {}).then(m => AMAP = m).catch(() => {});
 if ("speechSynthesis" in window) { const f = () => { TEV = speechSynthesis.getVoices().find(v => /^te/i.test(v.lang)) || null; }; f(); speechSynthesis.onvoiceschanged = f; }
-function setTalk(on) { document.querySelectorAll("[data-talk]").forEach(el => el.classList.toggle("talk", on)); }
+let lipT = null;
+function setTalk(on) {
+  document.querySelectorAll("[data-talk]").forEach(el => el.classList.toggle("talk", on));
+  clearInterval(lipT);   // lip-sync: alternate the two talking owl frames while speaking
+  const owls = [...document.querySelectorAll("img.owl[data-talk]")];
+  owls.forEach(o => { if (!o.dataset.src0) o.dataset.src0 = o.getAttribute("src"); });
+  if (!on) { owls.forEach(o => o.src = o.dataset.src0); return; }
+  let k = 0; lipT = setInterval(() => { k ^= 1; owls.forEach(o => o.src = `art/mascot/${k ? "speak_b" : "speak_a"}.webp`); }, 170);
+}
 function stopSpeech() {
   if (player) { player.onended = player.onerror = player.onpause = player.onplay = null; player.pause(); player = null; }
   if ("speechSynthesis" in window) speechSynthesis.cancel();
@@ -191,10 +199,10 @@ function home() {
   const nowW = C.worlds.find(w => !S.exams[w.id] && unlocked(w));
   const next = nowW || C.worlds[0];
   const hello = adult() ? `Welcome back! Next up: <b>${next.en}</b>.` : `Hi! Let's play in the <b class="te">${next.te}</b> today! 🎈`;
-  app.innerHTML = guide(hello) + installBanner() + `<div class="map">${C.worlds.map((w, i) => {
+  app.innerHTML = guide(hello, "wave") + installBanner() + `<div class="map">${C.worlds.map((w, i) => {
       const lock = !unlocked(w); const st = S.exams[w.id] ? starsFor(S.exams[w.id]) : 0;
       return `${i ? '<div class="path"></div>' : ""}<button class="node ${lock ? "locked" : ""} ${nowW === w ? "now" : ""}" style="--c:${w.color};animation-delay:${i * .06}s" data-w="${w.id}">
-        <span class="orb te">${w.icon}${lock ? '<span class="lock">🔒</span>' : ""}</span>
+        ${ART.ISLE[w.id] ? `<span class="isl" style="--gx:${ART.ISLE[w.id][0]}%;--gy:${ART.ISLE[w.id][1]}%"><img src="art/islands/island_${w.id}.webp" alt="" decoding="async"><b class="te">${w.icon}</b>${lock ? '<span class="lock">🔒</span>' : ""}</span>` : `<span class="orb te">${w.icon}${lock ? '<span class="lock">🔒</span>' : ""}</span>`}
         <span class="t1 te">${w.te}</span><span class="t2">${i + 1}. ${w.en}${w.free ? " · FREE" : " · 1st lesson free"}</span>
         <span class="sts">${S.exams[w.id] ? "⭐".repeat(st) + "☆".repeat(3 - st) : ""}</span></button>`;
     }).join("")}<div class="path"></div>

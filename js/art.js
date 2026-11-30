@@ -3,11 +3,13 @@
 const ART = {
   // e: happy | cheer | oops | think
   // Premium owl mascot (art/mascot/mascot_<pose>.webp). Poses listed in OWL are used when the file exists; others fall back to idle.
-  OWL: { idle: 1 },
+  OWL: { idle: 1, wave: 1, happy: 1, celebrate: 1, think: 1, encourage: 1, sad: 1, speak_a: 1, speak_b: 1 },
+  // islands that have premium artwork: gem centre as % of the image (x,y) so the Telugu letter sits on the gem
+  ISLE: { achulu: [50, 44], hallulu: [52, 36], gunintalu: [51, 28], vattulu: [50, 38] },
   chitti(e, cls) {
-    const pose = { happy: "happy", cheer: "celebrate", oops: "encourage", think: "think" }[e || "happy"];
+    const pose = { happy: "happy", wave: "wave", cheer: "celebrate", oops: "encourage", think: "think", sad: "sad" }[e || "happy"];
     const file = ART.OWL[pose] ? pose : "idle";
-    return `<img class="ch owl ${cls || ""}" data-e="${e || "happy"}" data-talk src="art/mascot/mascot_${file}.webp" alt="" aria-hidden="true" decoding="async">`;
+    return `<img class="ch owl ${cls || ""}" data-e="${e || "happy"}" data-talk src="art/mascot/${file === "idle" ? "mascot_idle" : file}.webp" alt="" aria-hidden="true" decoding="async">`;
   },
   chittiOld(e, cls) {
     return `<svg class="ch ${cls || ""}" data-e="${e || "happy"}" data-talk viewBox="0 0 200 224" aria-hidden="true">
