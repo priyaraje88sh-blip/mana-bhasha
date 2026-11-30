@@ -94,7 +94,7 @@ function speak(text, btn, then) {
   if (then) then();
   return false;
 }
-const audioBtn = text => text ? `<button class="audio" data-say="${esc(text)}" data-q aria-label="Listen">🔊</button>` : "";
+const audioBtn = text => text ? `<button class="audio" data-say="${esc(text)}" data-q aria-label="Listen"><img class="i1" src="art/ui/speaker_idle.webp" alt=""><img class="i2" src="art/ui/speaker_press.webp" alt=""></button>` : "";
 function wireAudio(root) { root.querySelectorAll("[data-say]").forEach(b => b.onclick = e => { e.stopPropagation(); FX.pop(); speak(b.dataset.say, b); }); }
 const guide = (msg, e) => `<div class="guide"><span class="perch">${ART.chitti(e || "happy")}<img class="branch" src="art/bg/branch.webp" alt="" decoding="async"></span><div class="bubble">${msg}</div></div>`;
 
@@ -222,7 +222,7 @@ function home() {
   app.innerHTML = guide(hello, "wave") + installBanner() + `<div class="map">${C.worlds.map((w, i) => {
       const lock = !unlocked(w); const st = S.exams[w.id] ? starsFor(S.exams[w.id]) : 0;
       return `${i ? '<div class="path"></div>' : ""}<button class="node ${lock ? "locked" : ""} ${nowW === w ? "now" : ""}" style="--c:${w.color};animation-delay:${i * .06}s" data-w="${w.id}">
-        ${ART.ISLE[w.id] ? `<span class="isl" style="--gx:${ART.ISLE[w.id][0]}%;--gy:${ART.ISLE[w.id][1]}%"><img src="art/islands/island_${w.id}.webp" alt="" decoding="async"><b class="te">${w.icon}</b>${lock ? '<span class="lock">🔒</span>' : ""}</span>` : `<span class="orb te">${w.icon}${lock ? '<span class="lock">🔒</span>' : ""}</span>`}
+        ${ART.ISLE[w.id] ? `<span class="isl" style="--gx:${ART.ISLE[w.id][0]}%;--gy:${ART.ISLE[w.id][1]}%"><img src="art/islands/island_${w.id}.webp" alt="" decoding="async"><b class="te">${w.icon}</b>${lock ? '<span class="lock"><img src="art/ui/lock_gold.webp" alt=""></span>' : ""}</span>` : `<span class="orb te">${w.icon}${lock ? '<span class="lock"><img src="art/ui/lock_gold.webp" alt=""></span>' : ""}</span>`}
         <span class="t1 te">${w.te}</span><span class="t2">${i + 1}. ${w.en}${w.free ? " · FREE" : " · 1st lesson free"}</span>
         <span class="sts">${S.exams[w.id] ? [0, 1, 2].map(i => `<img class="si" src="art/ui/star_${i < st ? "gold" : "empty"}.webp" alt="">`).join("") : ""}</span></button>`;
     }).join("")}<div class="path"></div>
@@ -246,7 +246,7 @@ function world(id) {
   app.innerHTML = `<div class="whead"><span class="orb te">${w.icon}</span><div><h2 class="te" style="margin:0">${w.te}</h2><div class="muted">${w.en}</div></div></div>
     ${guide(w.intro, "think")}
     <div class="lessons">${w.lessons.map((l, i) => `<button class="lesson ${S.done[l.id] ? "done" : ""} ${canLesson(w, l) ? "" : "lockd"}" data-l="${l.id}" style="animation-delay:${i * .05}s">
-      <span class="n">${S.done[l.id] ? "✓" : i + 1}</span><span class="lt te">${l.title}</span><span>${canLesson(w, l) ? "›" : "🔒"}</span></button>`).join("")}
+      <span class="n">${S.done[l.id] ? '<img class="ck" src="art/ui/check_green.webp" alt="">' : i + 1}</span><span class="lt te">${l.title}</span><span>${canLesson(w, l) ? "›" : '<img class="lk" src="art/ui/lock_gold.webp" alt="">'}</span></button>`).join("")}
       <button class="lesson exam" data-exam><span class="n" style="background:#f2a900">${S.exams[w.id] ? '<img class="mi" src="art/ui/medal_gold.webp" alt="">' : "📝"}</span><span class="lt">పరీక్ష · Test${S.exams[w.id] ? " — " + S.exams[w.id] + "% " + "⭐".repeat(starsFor(S.exams[w.id])) : allDone ? "" : "<br><small class='muted'>Finish the lessons first, or try anyway!</small>"}</span><span>›</span></button>
     </div>`;
   app.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { const l = w.lessons.find(x => x.id === b.dataset.l); go(canLesson(w, l) ? `lesson/${w.id}/${l.id}` : "plans"); });

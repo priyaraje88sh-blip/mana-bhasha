@@ -355,3 +355,36 @@ body::before{inset:0!important;animation:none!important;background:linear-gradie
 .guide .perch img.ch.owl{position:absolute;left:50%;bottom:28px;width:84px;transform-origin:50% 100%;margin-left:-42px;z-index:2;animation:none}
 .guide .perch img.ch.owl.talk{animation:owltalk .28s ease-in-out infinite alternate}
 h2,.foot,.foot a{text-shadow:0 2px 3px #1b0a4acc}
+
+/* v3: crisp background (fit to width, no stretching), sky fills above; branch grows out of the screen edge */
+body{background:linear-gradient(180deg,#3a1884 0%,#5a2ac0 40%,#7a45d6 100%) fixed!important}
+body::before{background:url(../art/bg/bg_main.webp) center bottom/100% auto no-repeat!important;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%);mask-image:linear-gradient(180deg,transparent 0,#000 14%)}
+.perch{width:132px;height:120px;margin-left:-14px}
+.perch img.branch{left:-96px;bottom:-6px;width:230px}
+.guide .perch img.ch.owl{left:62%;bottom:34px}
+body{background:linear-gradient(180deg,#3a1884 0%,#5b2cb0 18%,#6f43b8 30%,#7a45d6 100%) fixed!important}
+body::before{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 32%)!important;mask-image:linear-gradient(180deg,transparent 0,#000 32%)!important}
+.guide .perch img.ch.owl{left:58%;bottom:40px}
+body::before{top:auto!important;height:150vw!important;min-height:100%!important;bottom:0!important;background-size:100% 100%!important;background-position:center bottom!important;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%)!important;mask-image:linear-gradient(180deg,transparent 0,#000 30%)!important}
+body::before{opacity:1!important}
+
+/* premium speaker / check / lock */
+.audio{width:76px!important;height:76px!important;background:none!important;box-shadow:none!important;font-size:0!important;padding:0!important;margin-top:8px;position:relative;transition:transform .08s}
+.audio img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 4px #1b0a4a66);transition:opacity .05s}
+.audio .i2{opacity:0}
+.audio:active{transform:translateY(4px) scale(.97)}.audio:active .i1{opacity:0}.audio:active .i2{opacity:1}
+.audio::before{inset:-4px!important;border-color:#7fd3ff66!important}
+.audio.playing::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid #7fd3ff;animation:wave 1s ease-out infinite}
+@keyframes wave{from{transform:scale(1);opacity:.9}to{transform:scale(1.5);opacity:0}}
+.lesson .n img.ck{width:34px;height:34px;object-fit:contain}
+.lesson img.lk{width:26px;height:30px;object-fit:contain}
+.node .isl .lock img{width:34px;height:auto;filter:drop-shadow(0 3px 2px #0005)}
+.lesson.done .n{background:none!important;box-shadow:none!important;border:0!important}
+@media (prefers-reduced-motion:reduce){.audio.playing::after{animation:none}}
+
+/* v4: full-height pre-upscaled sharp background, no fade (sky, moon and stars stay clear) */
+body{background:#5b2cb0!important}
+body::before{position:fixed!important;inset:0!important;top:0!important;bottom:0!important;height:auto!important;min-height:0!important;
+  background:url(../art/bg/bg_main.webp) center top/cover no-repeat!important;-webkit-mask-image:none!important;mask-image:none!important;opacity:1!important}
