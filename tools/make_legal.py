@@ -9,7 +9,7 @@ DETAILS = {
     "legal_name": "PRIYA DARUVURI",   # name exactly as on PAN (owner confirmed 2026-11-30; Razorpay account in her name)
     "email": "priyaraje88sh@gmail.com",                  # public support email (owner allowed)
     "phone": "+91 83099 24018",                          # public phone
-    "address": "House No. 905, H Street, JJ Nagar, Korukkupet (near AEM Matriculation School), Chennai – 600021, Tamil Nadu, India",
+    "address": "C/O Rajesh, 2109/A, 2nd Street, Muppalla, Muppallairukupalem, Guntur, Andhra Pradesh – 522408, India",
 }
 missing = [k for k, v in DETAILS.items() if not v.strip()]
 if missing:
