@@ -336,3 +336,8 @@ img.ch.owl[data-e=think]{transform:rotate(-6deg)}
 .result .stars span img{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 4px 0 #0003)}
 .result .stars span.off img{opacity:.55}
 .result .stars .off{filter:none}
+
+/* owner overview */
+.adm{background:linear-gradient(#fffdf6,var(--cream));border:3px solid var(--gold);border-radius:20px;padding:8px;overflow:auto;color:var(--plum)}
+.adm table{width:100%;border-collapse:collapse;font-size:14px}
+.adm th,.adm td{padding:7px 6px;text-align:left;border-bottom:1px solid #e9d9a8}
