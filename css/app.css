@@ -540,3 +540,25 @@ body.inlesson main{min-height:100vh;display:flex;flex-direction:column;justify-c
 main{padding-top:84px!important}
 body::before{background-position:100% top!important}
 body::before{background-position:30% top!important}
+
+/* ===== v9: light "cream" board surface so every picture is clearly visible; sequential page transitions ===== */
+.lstage .book{background:radial-gradient(ellipse at 50% 35%,#fffdf2 0,#fff3cf 70%,#ffe9b0 100%);border-radius:8px;box-shadow:inset 0 0 18px #b88a1d55,inset 0 2px 0 #fff}
+.lstage .page,.lstage .word,.lstage .sent{color:#2b1a5c}
+.lstage .big,.lstage .mid{color:#5a1fb0!important;text-shadow:0 2px 0 #fff,0 0 12px #ffd25a88!important}
+.lstage .word{text-shadow:none!important}
+.lstage .say,.lstage .en,.lstage .tr,.lstage .note{color:#4a3a80!important}
+.lstage .tr{opacity:.8}
+.lstage .note{background:#4b1f8f14!important}
+.lstage .poem,.lstage .poem div{color:#2b1a5c}.lstage .poem div.hl{color:#d6336c!important}
+.lstage .grid4 .cell{background:#4b1f8f12!important;color:#5a1fb0!important}
+.lstage .pic.art img{filter:drop-shadow(0 3px 4px #4b1f8f44)!important}
+/* one picture leaves completely, then the next comes in */
+.lstage .page.out-next,.lstage .page.out-prev{animation:pgOut .26s ease-in forwards!important;z-index:3}
+.lstage .page.in-next,.lstage .page.in-prev{animation:pgIn .34s ease-out .26s both!important;z-index:2}
+@keyframes pgOut{to{transform:translateX(-46px) scale(.96);opacity:0}}
+@keyframes pgIn{from{transform:translateX(46px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.lstage .page.out-prev{animation-name:pgOutR!important}.lstage .page.in-prev{animation-name:pgInR!important}
+@keyframes pgOutR{to{transform:translateX(46px) scale(.96);opacity:0}}
+@keyframes pgInR{from{transform:translateX(-46px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.lstage .book{left:8.2%!important;width:83.4%!important;top:12.6%!important;height:51.4%!important}
+.lstage .big{margin-top:6px}
