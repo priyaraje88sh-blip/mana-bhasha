@@ -365,8 +365,7 @@ function exam(wid, onlyLesson) {
     const q = qs[k];
     const wrongs = shuffle([...new Set(q.pool)].filter(x => x !== q.ans)).slice(0, q.two ? 1 : 2);
     const opts = shuffle([q.ans, ...wrongs]);
-    app.innerHTML = `<div class="qtop"><div class="qseg" aria-label="Progress">${qs.map((_, i) => `<i class="${i < k ? "on" : i === k ? "cur" : ""}"></i>`).join("")}<img src="art/ui/star_gold.webp" alt=""></div><div class="combo" id="combo"></div></div>
-      <div class="lstage qs"><div class="bdwrap"><img class="bdimg" src="art/bg/board.webp" alt="" decoding="async"><div class="book"><div class="page qpage"><div class="qprompt">${k + 1}/${qs.length} · ${q.prompt}</div>${q.show}</div></div>
+    app.innerHTML = `<div class="lstage qs"><div class="bdwrap"><img class="bdimg" src="art/bg/board.webp" alt="" decoding="async"><div class="book"><div class="page qpage"><div class="qprompt">${k + 1}/${qs.length} · ${q.prompt}</div>${q.show}</div><div class="qseg" aria-label="Progress">${qs.map((_, i) => `<i class="${i < k ? "on" : i === k ? "cur" : ""}"></i>`).join("")}<img src="art/ui/star_gold.webp" alt=""></div><div class="combo" id="combo"></div></div>
         <img class="perchowl owl ch" id="qowl" data-talk data-lip="mascot" src="art/mascot/happy.webp" alt=""></div>
         <img class="teach" id="qteach" data-talk data-lip="teacher" src="art/teacher/idle.webp" alt=""><div class="spk"><button class="audio" id="qplay" data-q aria-label="Listen / stop">${SPK}</button></div></div>
       <div class="choices ${q.two ? "two" : ""}">${opts.map(o => `<button class="choice te ${q.small ? "small" : ""}" data-o="${esc(o)}" data-q>${o}</button>`).join("")}</div>

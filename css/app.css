@@ -592,3 +592,12 @@ body::before{background-position:30% top!important}
 .choice.right{background:linear-gradient(#e2ffe0,#9cf58a)!important;border-color:#2bb673!important;color:#0f6a37!important}
 .choice.wrong{background:linear-gradient(#fff3e0,#ffd9a8)!important;border-color:#ffb35c!important;filter:none!important;animation:shake .35s}
 .cheer{background:linear-gradient(#2a0f5ccc,#4b1f8fcc);border:2px solid var(--gold);border-radius:18px;padding:4px 14px;display:inline-block;margin:10px auto 0!important;min-height:0!important}.cheer:empty{display:none}.cheer.no{color:#ffd9a8}
+
+/* progress track lives INSIDE the board, under the picture */
+.lstage .book{overflow:visible!important}
+.lstage .book .page{overflow:hidden}
+.lstage .book .qseg{position:absolute;left:8%;right:8%;bottom:7px;z-index:5;padding:5px 8px;gap:4px;border-radius:16px}
+.lstage .book .qseg i{height:9px}
+.lstage .book .qseg img{width:20px;height:20px}
+.lstage .book .combo{position:absolute;right:8px;top:4px;z-index:5;min-width:0;font-size:14px;color:#d6336c;text-shadow:none}
+.qs .qpage{padding-bottom:30px!important}

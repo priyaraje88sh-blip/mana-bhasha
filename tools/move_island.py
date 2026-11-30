@@ -15,7 +15,7 @@ m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)); m = cv2.dil
 n, lab, st, _ = cv2.connectedComponentsWithStats(m); keep = 1 + np.argmax(st[1:, cv2.CC_STAT_AREA]); m = ((lab == keep) * 255).astype(np.uint8)
 m = cv2.GaussianBlur(m, (0, 0), 1.6).astype(np.float32) / 255
 out = clean.copy()
-tx, ty = 455 - (x1 - x0) // 2, 300           # new top-left of the patch (island centre ~ x=455)
+tx, ty = 455 - (x1 - x0) // 2, 205           # new top-left of the patch (island centre ~ x=455)
 patch = im[y0:y1, x0:x1].astype(np.float32); sky = out[ty:ty + (y1 - y0), tx:tx + (x1 - x0)].astype(np.float32)
 out[ty:ty + (y1 - y0), tx:tx + (x1 - x0)] = (patch * m[..., None] + sky * (1 - m[..., None])).astype(np.uint8)
 Image.fromarray(out).save('/tmp/bg_moved.png')
