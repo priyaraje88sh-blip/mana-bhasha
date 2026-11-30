@@ -125,6 +125,12 @@
 - యూజర్ Razorpay **LIVE** కీలు (Key Id + Secret) జనరేట్ చేసి Cloudflare Pages (mana-bhasha) → Settings → Variables and secrets లో సేవ్ చేశారు (RAZORPAY_KEY_ID = Text, RAZORPAY_KEY_SECRET = Secret). కొత్త డిప్లాయ్‌మెంట్ తర్వాత అమలులోకి వస్తాయి → ఖాళీ కమిట్ ద్వారా డిప్లాయ్ ట్రిగ్గర్ చేశాను. చెక్: https://mana-bhasha.pages.dev/api/config (enabled:true, mode:live ఉండాలి; ఈ సెషన్ నుంచి pages.dev కనెక్ట్ అవ్వదు → యూజర్ ఫోన్‌లో తెరిచి చూపాలి). తర్వాత ₹1 పరీక్ష: https://mana-bhasha.pages.dev/?paytest=1#plans → "Owner test: pay ₹1". పూర్తయ్యాక Razorpay డాష్‌బోర్డ్ నుంచి ₹1 రిఫండ్.
 - ⚠️ Secret ఎక్కడా చాట్/రిపోలో పెట్టకూడదు.
 
+## 2026-11-30 (2:59 PM) — 🎉 మొదటి నిజమైన పేమెంట్ విజయవంతం
+- ₹1 పరీక్ష (UPI, pay_U6KzQxLHctqFdt): Razorpay చెల్లింపు విండో → payment successful → /api/verify → సైన్డ్ లైసెన్స్ → "ధన్యవాదాలు" పేజీ → లోకాలు అన్‌లాక్ ✅. /api/config → enabled:true, mode:live. Cloudflare లో కీలు సరిగా ఉన్నాయి.
+- ఇండియన్ ₹ పేమెంట్లు ఇప్పుడే పనిచేస్తాయి; USD ఆమోదం Dec 02 కల్లా.
+- పరీక్ష ప్లాన్ (₹1) `?paytest=1` తో మాత్రమే కనిపిస్తుంది, 10 నిమిషాల అన్‌లాక్. ₹1 రిఫండ్: Razorpay → Transactions → ఆ పేమెంట్ → Refund (ఐచ్ఛికం).
+- యూజర్ PWA ఇన్‌స్టాల్ బ్యానర్ చూశారు (మామూలు Chrome లో): "Install" పనిచేస్తుంది.
+
 ## తర్వాతి పనులు
 0. ఫోన్ నోటిఫికేషన్ ఫిక్స్.
 1. యూజర్ ఆడియో + కంటెంట్ చెక్. సొంత SVG బొమ్మలు (ఎమోజీల బదులు).
