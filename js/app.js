@@ -232,7 +232,6 @@ function home() {
         <span class="sts">${S.exams[w.id] ? [0, 1, 2].map(i => `<img class="si" src="art/ui/star_${i < st ? "gold" : "empty"}.webp" alt="">`).join("") : ""}</span></button>`;
     }).join("")}<div class="path"></div>
     <button class="node cert-node" data-cert>${`<span class="isl" style="--gx:${ART.ISLE.cert[0]}%;--gy:${ART.ISLE.cert[1]}%"><img src="art/islands/island_cert.webp" alt="" decoding="async"><b>🎓</b></span>`}<span class="t1">Certificate</span><span class="t2">Pass all ${C.worlds.length} tests</span></button></div>
-    <aside class="tip"><b>💡 Tip for Amma &amp; Nanna</b>10 minutes a day is enough. Sit together, listen, repeat aloud, and praise every try. 🔥 counts days in a row.</aside>
     <div class="row"><button class="btn go" data-plans>⭐ Unlock all worlds</button><button class="btn" data-road>🗺️ Course path</button><button class="btn" data-parent>👨‍👩‍👧 Parent corner</button><button class="btn" data-about>ℹ️ About</button></div>
     <p class="foot">We never collect any data about your child. Progress stays only on this device.</p><p class="foot legal"><a href="legal/pricing.html">Pricing</a> · <a href="legal/terms.html">Terms</a> · <a href="legal/privacy.html">Privacy</a> · <a href="legal/refund.html">Refunds</a> · <a href="legal/shipping.html">Delivery</a> · <a href="legal/contact.html">Contact</a></p>`;
   wireInstall();
@@ -293,8 +292,7 @@ function lesson(wid, lid) {
   const pages = pagesFor(l); let i = 0;
   app.innerHTML = `<div class="lstage"><div class="bdwrap"><img class="bdimg" src="art/bg/board.webp" alt="" decoding="async"><div class="book" id="book"></div><img class="perchowl owl ch" data-talk data-lip="mascot" src="art/mascot/wave.webp" alt=""></div>
       <img class="teach" id="teach" data-talk data-lip="teacher" src="art/teacher/idle.webp" alt=""><div class="spk" id="spk"></div></div><div class="bubble te" id="bub" hidden></div>
-    <div class="navrow"><button class="btn" id="prev" data-q>←</button><div class="dots" id="dots"></div><button class="btn go" id="next" data-q>→</button></div>
-    <aside class="tip"><b>💡 Tip for Amma &amp; Nanna</b>${adult() ? "Repeat each one aloud 3 times. Swipe to turn the page." : "Listen together, then say it back. Swipe like a real book!"}</aside>`;
+    <div class="navrow"><button class="btn" id="prev" data-q>←</button><div class="dots" id="dots"></div><button class="btn go" id="next" data-q>→</button></div>`;
   const book = $("#book");
   function show(dir) {
     const my = ++tok;

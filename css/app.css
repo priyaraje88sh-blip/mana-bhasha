@@ -493,3 +493,18 @@ body.speaking button.audio{animation:spkglow 1.2s ease-in-out infinite}
 .lstage .page{justify-content:center!important;gap:1px!important}
 button.audio{background:radial-gradient(circle at 32% 24%,#fff8 0 9%,#fff0 10%),linear-gradient(var(--f1),var(--f2))!important}
 button.audio svg{transform:scale(1.18)}
+
+/* ===== v7: glass brand widget — letter tiles, one moon only ===== */
+.brand .logo,.brand .bt{display:none!important}
+.brand{position:relative;flex:1;display:flex;align-items:center;min-width:0}
+.brand .glass{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 12px 4px;border-radius:20px;
+  background:linear-gradient(135deg,#ffffff40,#ffffff14);border:1.5px solid #ffffff66;box-shadow:0 6px 18px #1b0a4a66,inset 0 1px 0 #ffffffaa;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.brand .tiles{display:flex;gap:4px}
+.brand .tiles b{min-width:30px;height:34px;padding:0 5px;display:grid;place-items:center;border-radius:10px;font-size:22px;font-weight:700;color:#4b1f8f;
+  background:linear-gradient(#fff6c8,#ffd25a);box-shadow:0 3px 0 #b88a1d,inset 0 1px 0 #fff;text-shadow:0 1px 0 #fff8}
+.brand .tiles b.sp{min-width:6px;width:6px;padding:0;background:none;box-shadow:none}
+.brand .glass small{font-size:10px;letter-spacing:.3px;color:#fff;text-shadow:0 1px 3px #2a0f5c;white-space:nowrap}
+.brand .bowl{width:38px;height:auto;margin-left:-14px;align-self:flex-start;margin-top:-6px;filter:drop-shadow(0 3px 3px #1b0a4a88);transform:rotate(8deg)}
+.inlesson .brand .bowl{display:none}
+.navrow #prev:disabled{visibility:hidden}
+.brand .bowl{display:none!important}
