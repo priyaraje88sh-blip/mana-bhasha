@@ -538,3 +538,4 @@ body.inlesson main{min-height:100vh;display:flex;flex-direction:column;justify-c
   background:linear-gradient(135deg,#ffe97ccc,#ffd23fb0);border:1.5px solid #fff9;box-shadow:0 4px 10px #1b0a4a55,inset 0 1px 0 #fffc;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 .vine b{background:linear-gradient(135deg,#2a0f5c88,#2a0f5c55)!important;border-color:#ffffff88!important;color:#ffe27a!important;text-shadow:0 0 8px #ffd25acc,0 2px 0 #3a1a00!important}
 main{padding-top:84px!important}
+body::before{background-position:100% top!important}
