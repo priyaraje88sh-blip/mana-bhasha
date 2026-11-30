@@ -63,10 +63,10 @@ let lipT = null;
 function setTalk(on) {
   document.querySelectorAll("[data-talk]").forEach(el => el.classList.toggle("talk", on));
   clearInterval(lipT);   // lip-sync: alternate the two talking owl frames while speaking
-  const owls = [...document.querySelectorAll("img.owl[data-talk]")];
+  const owls = [...document.querySelectorAll("img[data-talk]")].filter(o => o.tagName === "IMG");
   owls.forEach(o => { if (!o.dataset.src0) o.dataset.src0 = o.getAttribute("src"); });
   if (!on) { owls.forEach(o => o.src = o.dataset.src0); return; }
-  let k = 0; lipT = setInterval(() => { k ^= 1; owls.forEach(o => o.src = `art/mascot/${k ? "speak_b" : "speak_a"}.webp`); }, 170);
+  let k = 0; lipT = setInterval(() => { k ^= 1; owls.forEach(o => o.src = `art/${o.dataset.lip === "teacher" ? "teacher" : "mascot"}/${k ? "speak_b" : "speak_a"}.webp`); }, 170);
 }
 function stopSpeech() {
   if (player) { player.onended = player.onerror = player.onpause = player.onplay = null; player.pause(); player = null; }
@@ -286,8 +286,8 @@ function lesson(wid, lid) {
   document.documentElement.style.setProperty("--c", w.color);
   if (l.type === "trace") return trace(w, l);
   const pages = pagesFor(l); let i = 0;
-  app.innerHTML = `<div class="classtop">${ART.teacher()}<div class="bubble te" id="bub"></div></div>
-    <div class="book" id="book"></div>
+  app.innerHTML = `<div class="lstage"><div class="bdwrap"><img class="bdimg" src="art/bg/board.webp" alt="" decoding="async"><div class="book" id="book"></div></div>
+      <img class="teach" id="teach" data-talk data-lip="teacher" src="art/teacher/idle.webp" alt=""><div class="spk" id="spk"></div></div><div class="bubble te" id="bub" hidden></div>
     <div class="navrow"><button class="btn" id="prev" data-q>←</button><div class="dots" id="dots"></div><button class="btn go" id="next" data-q>→</button></div>
     <aside class="tip"><b>💡 Tip for Amma &amp; Nanna</b>${adult() ? "Repeat each one aloud 3 times. Swipe to turn the page." : "Listen together, then say it back. Swipe like a real book!"}</aside>`;
   const book = $("#book");
@@ -297,7 +297,8 @@ function lesson(wid, lid) {
     const p = document.createElement("div"); p.className = "page" + (dir ? (dir > 0 ? " in-next" : " in-prev") : "");
     p.innerHTML = pages[i].h + `<span class="pg-no">${i + 1} / ${pages.length}</span>`;
     if (old) { old.classList.add(dir > 0 ? "out-next" : "out-prev"); setTimeout(() => old.remove(), 650); }
-    book.appendChild(p); wireAudio(p);
+    book.appendChild(p);
+    const ab = p.querySelector(".audio"); const spk = $("#spk"); spk.innerHTML = ab ? ab.outerHTML : ""; if (ab) ab.remove(); wireAudio(spk); wireAudio(p);
     const bub = $("#bub"); bub.textContent = pages[i].b || ""; bub.style.animation = "none"; void bub.offsetWidth; bub.style.animation = "";
     $("#dots").innerHTML = pages.map((_, k) => `<i class="${k <= i ? "on" : ""}"></i>`).join("");
     $("#prev").disabled = i === 0; $("#next").textContent = i === pages.length - 1 ? "Done ⭐" : "→";

@@ -388,3 +388,37 @@ body::before{opacity:1!important}
 body{background:#5b2cb0!important}
 body::before{position:fixed!important;inset:0!important;top:0!important;bottom:0!important;height:auto!important;min-height:0!important;
   background:url(../art/bg/bg_main.webp) center top/cover no-repeat!important;-webkit-mask-image:none!important;mask-image:none!important;opacity:1!important}
+
+/* ===== Lesson stage: blackboard in the garden + Teacher Amma (no white card) ===== */
+.lstage{position:relative;width:100%;max-width:520px;margin:0 auto;padding:0 0 4px}
+.bdwrap{position:relative;width:min(90%,400px);margin:0 auto 0 0}
+.bdimg{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 10px #1b0a4a66)}
+.lstage .book{position:absolute;left:8.6%;width:82.6%;top:13.2%;height:50.4%;min-height:0;margin:0;perspective:900px;overflow:hidden;border-radius:6px}
+.lstage .page{position:absolute;inset:0;padding:6px 8px;background:none!important;box-shadow:none!important;border-radius:0;color:#fff;justify-content:center;gap:2px}
+.lstage .page::after{display:none}
+.lstage .ltr{width:auto;height:auto}.lstage .ltr .rays{display:none}
+.lstage .big{font-size:clamp(50px,15vw,70px);color:#ffe27a;text-shadow:0 0 18px #ffd25a99,0 3px 0 #0006;line-height:1.05}
+.lstage .mid{font-size:clamp(30px,9.5vw,40px);color:#ffe27a;text-shadow:0 0 14px #ffd25a77,0 3px 0 #0006}
+.lstage .sent{font-size:clamp(20px,6.4vw,27px);color:#fff}
+.lstage .pic{font-size:clamp(34px,10vw,46px)}
+.lstage .word{font-size:clamp(22px,7vw,28px);color:#fff;text-shadow:0 2px 0 #0006}
+.lstage .say,.lstage .en,.lstage .tr,.lstage .note{color:#e3dcff;opacity:1}
+.lstage .say{font-size:12px;margin:0}.lstage .say b{color:#ffe27a}
+.lstage .en{font-size:14px}.lstage .tr{font-size:13px;margin:0}
+.lstage .note{background:#ffffff1f;font-size:11px;padding:2px 8px}
+.lstage .pg-no{color:#fff;opacity:.55;bottom:4px;right:10px}
+.lstage .poem{color:#fff;font-size:clamp(15px,5vw,19px);line-height:1.6}.lstage .poem div.hl{color:#ffe27a}
+.lstage .grid4{gap:4px}.lstage .grid4 .cell{font-size:clamp(18px,6vw,24px);padding:4px 0;background:#ffffff22;color:#ffe27a;box-shadow:none}
+.lstage .audio{display:none}
+.teach{position:absolute;right:-1%;bottom:0;height:clamp(170px,47vw,250px);width:auto;z-index:3;filter:drop-shadow(0 8px 8px #1b0a4a77);transform-origin:50% 100%;animation:teachsway 4s ease-in-out infinite}
+@keyframes teachsway{50%{transform:rotate(1.2deg)}}
+.teach.talk{animation:owltalk .3s ease-in-out infinite alternate}
+.spk{position:absolute;left:calc(min(90%,400px) * .5 - 38px);bottom:2px;z-index:4}
+.spk .audio{display:block;margin:0}
+.navrow .btn{background:linear-gradient(#fffdf6,var(--cream))!important;border:2px solid var(--gold)!important;min-width:64px}
+.navrow .btn.go{background:linear-gradient(#9cf58a,#2bb673)!important}
+@media (prefers-reduced-motion:reduce){.teach{animation:none}}
+
+.lstage{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+.lstage .page{gap:0}.lstage .say{display:none}
+.navrow .btn:disabled{opacity:.45;filter:grayscale(.4)}
