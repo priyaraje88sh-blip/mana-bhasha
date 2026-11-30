@@ -1,26 +1,90 @@
 {
-  "launch": "8 Dec 2026 (target)",
-  "checklist": [
-    {"t": "Website live (Cloudflare Pages)", "s": "done"},
-    {"t": "Installable app (PWA)", "s": "done"},
-    {"t": "Legal pages (terms, privacy, refund, shipping, contact, pricing)", "s": "done"},
-    {"t": "Razorpay live, INR payment tested with real Rs 1", "s": "done"},
-    {"t": "Razorpay international (USD) cards approval", "s": "wait", "n": "Email expected by 2 Dec"},
-    {"t": "Telugu content approved by owner (93 lessons)", "s": "done"},
-    {"t": "Premium purple theme + owl mascot + islands", "s": "done"},
-    {"t": "Reward icons (stars, medal, crown)", "s": "done"},
-    {"t": "Chest, trophy, flame, speaker, check, lock icons", "s": "todo", "n": "Waiting for ChatGPT sheets 7-8"},
-    {"t": "Background scenery (owl on branch)", "s": "todo", "n": "Next ChatGPT prompt"},
-    {"t": "Word illustrations (259 pictures)", "s": "todo", "n": "From ChatGPT, 4 per sheet"},
-    {"t": "Teacher voice clips (Vindemiatrix)", "s": "wait", "n": "Sample for owner approval, then daily batches"},
-    {"t": "Google Search Console: site verified + sitemap sent", "s": "done"},
-    {"t": "Marketing: Pinterest pins, Shorts scripts, SEO pages", "s": "todo", "n": "Prepared before launch day"},
-    {"t": "Adaptive daily lesson (remembers mistakes)", "s": "todo", "n": "Month 1 after launch"},
-    {"t": "Course Levels 3-6 + literature (lifelong plan)", "s": "todo", "n": "Needs owner OK, see LIFELONG_PLAN"},
-    {"t": "AI chat teacher (paid plans)", "s": "todo", "n": "Needs owner OK for running cost"}
-  ],
-  "notes": [
-    "Owner: tap 'Unlock everything on this phone' in the main app (#admin) to preview all lessons.",
-    "Rule: no other project is touched from here."
-  ]
+ "launch": "8 Dec 2026 (target)",
+ "checklist": [
+  {
+   "t": "Website live (Cloudflare Pages)",
+   "s": "done"
+  },
+  {
+   "t": "Installable app (PWA)",
+   "s": "done"
+  },
+  {
+   "t": "Legal pages (terms, privacy, refund, shipping, contact, pricing)",
+   "s": "done"
+  },
+  {
+   "t": "Razorpay live, INR payment tested with real Rs 1",
+   "s": "done"
+  },
+  {
+   "t": "Razorpay international (USD) cards approval",
+   "s": "wait",
+   "n": "Email expected by 2 Dec"
+  },
+  {
+   "t": "Telugu content approved by owner (93 lessons)",
+   "s": "done"
+  },
+  {
+   "t": "Premium purple theme + owl mascot + islands",
+   "s": "done"
+  },
+  {
+   "t": "Reward icons (stars, medal, crown)",
+   "s": "done"
+  },
+  {
+   "t": "Chest, trophy, flame icons",
+   "s": "done"
+  },
+  {
+   "t": "Speaker button, check, lock icons",
+   "s": "todo",
+   "n": "Next ChatGPT sheet"
+  },
+  {
+   "t": "Background scenery (owl on branch)",
+   "s": "todo",
+   "n": "Next ChatGPT prompt"
+  },
+  {
+   "t": "Word illustrations (259 pictures)",
+   "s": "todo",
+   "n": "From ChatGPT, 4 per sheet"
+  },
+  {
+   "t": "Teacher voice clips (Vindemiatrix)",
+   "s": "wait",
+   "n": "Sample for owner approval, then daily batches"
+  },
+  {
+   "t": "Google Search Console: site verified + sitemap sent",
+   "s": "done"
+  },
+  {
+   "t": "Marketing: Pinterest pins, Shorts scripts, SEO pages",
+   "s": "todo",
+   "n": "Prepared before launch day"
+  },
+  {
+   "t": "Adaptive daily lesson (remembers mistakes)",
+   "s": "todo",
+   "n": "Month 1 after launch"
+  },
+  {
+   "t": "Course Levels 3-6 + literature (lifelong plan)",
+   "s": "todo",
+   "n": "Needs owner OK, see LIFELONG_PLAN"
+  },
+  {
+   "t": "AI chat teacher (paid plans)",
+   "s": "todo",
+   "n": "Needs owner OK for running cost"
+  }
+ ],
+ "notes": [
+  "Owner: tap 'Unlock everything on this phone' in the main app (#admin) to preview all lessons.",
+  "Rule: no other project is touched from here."
+ ]
 }

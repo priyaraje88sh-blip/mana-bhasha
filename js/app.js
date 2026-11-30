@@ -22,7 +22,7 @@ function touchStreak() {
   const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
   S.streak = S.last === y ? S.streak + 1 : 1; S.last = t; save();
 }
-function paintChips() { $("#stars").innerHTML = '<img class="ci" src="art/ui/star_gold.webp" alt="">' + " " + S.stars; $("#streak").textContent = "🔥 " + S.streak; $("#snd").textContent = FX.muted ? "🔇" : "🔊"; }
+function paintChips() { $("#stars").innerHTML = '<img class="ci" src="art/ui/star_gold.webp" alt="">' + " " + S.stars; $("#streak").innerHTML = '<img class="ci" src="art/ui/flame.webp" alt="">' + " " + S.streak; $("#snd").textContent = FX.muted ? "🔇" : "🔊"; }
 // Practice minutes per day — kept only on this device, shown in the Parent corner.
 setInterval(() => { if (document.visibilityState === "visible" && S.who) { S.min = S.min || {}; const t = today(); S.min[t] = Math.round(((S.min[t] || 0) + 0.5) * 10) / 10; localStorage.setItem(KEY, JSON.stringify(S)); } }, 30000);
 function earn(n) { S.stars += n; save(); const c = $("#stars"); c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); }
@@ -319,6 +319,7 @@ function lesson(wid, lid) {
     const first = !S.done[l.id]; if (first) { S.done[l.id] = 1; earn(3); }
     FX.win(); FX.applause(2); FX.rain(34); setTimeout(() => speak(PHRASES.lesson_done), 600);
     app.innerHTML = `<div class="result"><div class="big-ch">${ART.chitti("cheer")}</div>
+      ${first ? '<img class="prize" src="art/ui/chest_open.webp" alt="">' : ""}
       <div class="bubble" style="display:inline-block;margin:6px 0">${adult() ? "Lesson complete! " + (first ? "+3 ⭐" : "") : "బాగుంది! Super! " + (first ? "You earned 3 stars! ⭐⭐⭐" : "")}</div>
       <div class="row"><button class="btn go big" id="play">🎯 Play the game</button><button class="btn" id="back2">Back</button></div></div>`;
     $("#play").onclick = () => go(`exam/${w.id}/${l.id}`);
@@ -384,7 +385,7 @@ function exam(wid, onlyLesson) {
     if (isTest && pass && (!S.exams[w.id] || S.exams[w.id] < pct)) { S.exams[w.id] = pct; earn(10); } else if (!isTest) earn(right);
     app.innerHTML = `<div class="result"><div class="big-ch">${ART.chitti(pass ? "cheer" : "think")}</div>
       <div class="stars">${[0, 1, 2].map(i => `<span class="${i < st ? "" : "off"}" style="animation-delay:${i * .35}s"><img src="art/ui/star_${i < st ? "gold" : "empty"}.webp" alt=""></span>`).join("")}</div>
-      <div class="score">${pct}%</div>
+      ${isTest && pass ? '<img class="prize" src="art/ui/trophy.webp" alt="">' : ""}<div class="score">${pct}%</div>
       <div class="bubble" style="display:inline-block;margin:6px 0">${isTest ? (pass ? `🏅 You passed the <b class="te">${w.te}</b> test! +10 ⭐` : "Almost! You need 80% to pass. Practice a little and try again — you can do it! 💪") : `You got ${right} of ${qs.length}! +${right} ⭐`}</div>
       <div class="row"><button class="btn go big" id="again">${pass ? "Play again" : "Try again"}</button><button class="btn" id="back2">Back</button></div></div>`;
     $("#again").onclick = () => exam(wid, onlyLesson);
@@ -493,7 +494,7 @@ function plans() {
 
 function thanks() {
   app.innerHTML = `<div class="result"><div class="big-ch">${ART.chitti("cheer")}</div>
-    <h2>ధన్యవాదాలు! Thank you! 🎉</h2>
+    <img class="prize" src="art/ui/trophy.webp" alt=""><h2>ధన్యవాదాలు! Thank you! 🎉</h2>
     <div class="bubble" style="display:inline-block;margin:6px 0">Every world is now open for your whole family. Happy learning!</div>
     ${S.lic && S.lic.pid ? `<p class="foot">Payment id: <b>${esc(S.lic.pid)}</b><br>Keep Razorpay's receipt email — you can restore on another phone from the Plans page.</p>` : ""}
     <div class="row"><button class="btn go big" id="go1">Start learning</button></div></div>`;

@@ -341,3 +341,8 @@ img.ch.owl[data-e=think]{transform:rotate(-6deg)}
 .adm{background:linear-gradient(#fffdf6,var(--cream));border:3px solid var(--gold);border-radius:20px;padding:8px;overflow:auto;color:var(--plum)}
 .adm table{width:100%;border-collapse:collapse;font-size:14px}
 .adm th,.adm td{padding:7px 6px;text-align:left;border-bottom:1px solid #e9d9a8}
+
+img.prize{display:block;margin:4px auto;width:130px;height:auto;animation:prizepop .7s cubic-bezier(.3,1.7,.5,1) both,prizefloat 3s ease-in-out .7s infinite;filter:drop-shadow(0 8px 8px #1b0a4a66)}
+@keyframes prizepop{from{transform:scale(.2) rotate(-12deg);opacity:0}}
+@keyframes prizefloat{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){img.prize{animation:none}}
