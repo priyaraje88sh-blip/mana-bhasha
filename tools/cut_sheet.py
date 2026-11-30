@@ -22,9 +22,10 @@ def cut(path, keyname, outdir, maxside, names, thr_hard=70, thr_soft=140):
         if n2 > 1:
             keep = 1 + int(np.argmax(ndi.sum(a > 0.5, l2, range(1, n2 + 1))))
             a = np.where(ndi.binary_dilation(l2 == keep, iterations=6), a, 0)
+        a = ndi.gaussian_filter(ndi.minimum_filter(a, size=3), 0.6)   # shave the 1-px chroma fringe
         rgb = c.copy(); soft = a < 1
         if keyname == "green":
-            rgb[..., 1] = np.where(soft, np.minimum(rgb[..., 1], np.maximum(rgb[..., 0], rgb[..., 2])), rgb[..., 1])
+            rgb[..., 1] = np.minimum(rgb[..., 1], np.maximum(rgb[..., 0], rgb[..., 2]) + 12)   # despill green everywhere
         elif keyname == "blue":
             rgb[..., 2] = np.where(soft, np.minimum(rgb[..., 2], np.maximum(rgb[..., 0], rgb[..., 1]) + 20), rgb[..., 2])
         else:

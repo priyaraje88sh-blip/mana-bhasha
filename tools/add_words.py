@@ -1,0 +1,13 @@
+"""Cut a 4-picture word sheet and register it. Usage: python3 tools/add_words.py SHEET.png "w005:ఉడుత" "w006:ఊరు" "w007:ఋషి" "w009:ఎలుక"  (TL TR BL BR)"""
+import sys, os, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from cut_sheet import cut
+sheet, pairs = sys.argv[1], [p.split(":") for p in sys.argv[2:6]]
+cut(sheet, "green", "art/words", 512, [p[0] for p in pairs])
+mp = "art/words/map.json"; m = json.load(open(mp, encoding="utf-8")) if os.path.exists(mp) else {}
+for fid, word in pairs: m[word] = fid + ".webp"
+json.dump(m, open(mp, "w", encoding="utf-8"), ensure_ascii=False)
+sw = open("sw.js").read()
+for fid, _ in pairs:
+    if fid + ".webp" not in sw: sw = sw.replace('"art/words/map.json",', f'"art/words/map.json", "art/words/{fid}.webp",')
+open("sw.js", "w").write(sw); print(len(m), "words registered")
