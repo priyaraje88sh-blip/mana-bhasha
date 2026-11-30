@@ -6,7 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "legal")
 
 DETAILS = {
-    "legal_name": "Daruvuri Rajesh (దరువూరి రాజేష్)",   # name exactly as on PAN (owner confirmed 2026-11-30)
+    "legal_name": "PRIYA DARUVURI",   # name exactly as on PAN (owner confirmed 2026-11-30; Razorpay account in her name)
     "email": "priyaraje88sh@gmail.com",                  # public support email (owner allowed)
     "phone": "+91 83099 24018",                          # public phone
     "address": "House No. 905, H Street, JJ Nagar, Korukkupet (near AEM Matriculation School), Chennai – 600021, Tamil Nadu, India",
