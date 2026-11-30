@@ -575,3 +575,20 @@ body::before{background-position:30% top!important}
 .qs .spk button.audio{width:64px!important;height:64px!important}
 .combo{color:#ffd25a;text-shadow:0 2px 3px #0008}
 .qtop{margin-bottom:34px!important}.qbar{height:14px}
+
+/* ===== premium answer tiles + visible progress track ===== */
+.qseg{flex:1;display:flex;align-items:center;gap:5px;padding:7px 10px;border-radius:22px;background:linear-gradient(#2a0f5ccc,#4b1f8fcc);border:2px solid var(--gold);box-shadow:0 4px 0 #b88a1d,0 8px 14px #1b0a4a66}
+.qseg i{flex:1;height:12px;border-radius:8px;background:#ffffff26;box-shadow:inset 0 2px 0 #0004;transition:background .3s}
+.qseg i.on{background:linear-gradient(#fff2a8,#ffb300);box-shadow:inset 0 2px 0 #fff9,0 0 8px #ffd25a99}
+.qseg i.cur{background:#fff;animation:segpulse 1s ease-in-out infinite}
+@keyframes segpulse{50%{background:#ffe27a}}
+.qseg img{width:26px;height:26px;object-fit:contain;margin-left:2px;filter:drop-shadow(0 2px 2px #0006)}
+.qtop{position:relative;z-index:6;margin-top:-6px}
+.choice{background:linear-gradient(#fffdf6,#fff1c9)!important;border:4px solid var(--gold)!important;color:#5a1fb0!important;text-shadow:0 2px 0 #fff,0 0 12px #ffd25a66!important;
+  box-shadow:0 7px 0 var(--t3),0 12px 16px #1b0a4a55,inset 0 -6px 0 #0000001a,inset 0 3px 0 #fff!important;border-radius:26px!important}
+.choice::before{content:"";position:absolute;left:50%;bottom:7px;width:38%;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--t1),var(--t2));transform:translateX(-50%);opacity:.9}
+.choice::after{background:none!important}
+.choice:active{box-shadow:0 2px 0 var(--t3),inset 0 -6px 0 #0000001a!important}
+.choice.right{background:linear-gradient(#e2ffe0,#9cf58a)!important;border-color:#2bb673!important;color:#0f6a37!important}
+.choice.wrong{background:linear-gradient(#fff3e0,#ffd9a8)!important;border-color:#ffb35c!important;filter:none!important;animation:shake .35s}
+.cheer{background:linear-gradient(#2a0f5ccc,#4b1f8fcc);border:2px solid var(--gold);border-radius:18px;padding:4px 14px;display:inline-block;margin:10px auto 0!important;min-height:0!important}.cheer:empty{display:none}.cheer.no{color:#ffd9a8}
