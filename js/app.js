@@ -448,6 +448,7 @@ function plans() {
       <div class="plan"><div class="price">${m.month} <small>/ month</small></div><ul><li>Everything, month to month</li><li>Cancel any time</li></ul>
         <div class="row"><button class="btn" data-buy="month" ${PAY.enabled ? "" : "disabled"}>Choose monthly</button></div></div>
     </div>
+    ${new URLSearchParams(location.search).has("paytest") && PAY.enabled ? `<div class="row"><button class="btn" data-buy="test" data-inr>🧪 Owner test: pay ₹1 (10-minute unlock)</button></div>` : ""}
     <p class="foot" id="paymsg" style="font-size:14px;opacity:1;color:#c0392b"></p>
     ${PAY.enabled ? "" : `<p class="foot">Payments open very soon 🙏</p>`}
     <p class="foot"><button class="btn" id="cur" style="padding:8px 14px;font-size:13px">${curr === "USD" ? "🇮🇳 Paying from India? Pay in ₹" : "💲 Pay in US dollars"}</button></p>
@@ -457,7 +458,7 @@ function plans() {
       <div class="row"><button class="btn" id="restore">Restore purchase</button></div><p class="foot" id="restmsg" style="font-size:14px;opacity:1"></p></details>
     ${legal}
     <p class="foot">First world is free forever, plus the first lesson of every world. Compare: weekly community classes often cost $300+ per year, and need a weekly drive.</p>`;
-  app.querySelectorAll("[data-buy]").forEach(b => b.onclick = () => buy(b.dataset.buy));
+  app.querySelectorAll("[data-buy]").forEach(b => b.onclick = () => { if (b.hasAttribute("data-inr")) curr = "INR"; buy(b.dataset.buy); });
   $("#cur").onclick = () => { curr = curr === "USD" ? "INR" : "USD"; plans(); };
   $("#restore").onclick = restorePurchase;
 }

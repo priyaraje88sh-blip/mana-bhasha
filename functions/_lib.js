@@ -6,6 +6,8 @@ const enc = new TextEncoder();
 export const PLANS = {
   year:  { label: "Mana Bhasha — Family yearly",  days: 366, USD: 9900, INR: 399900 },
   month: { label: "Mana Bhasha — Family monthly", days: 31,  USD: 1299, INR: 49900 },
+  // Owner's ₹1 payment test: unlocks for only 10 minutes, INR only (no USD price), so it is worthless to anyone else.
+  test:  { label: "Mana Bhasha — payment test (₹1)", days: 10 / 1440, USD: null, INR: 100 },
 };
 
 export const json = (obj, status = 200) =>

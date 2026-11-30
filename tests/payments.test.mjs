@@ -37,6 +37,8 @@ let r = await call(order, { plan: "year", amount: 1 });
 assert.equal(r.status, 200); assert.equal(r.body.amount, 9900); assert.equal(r.body.currency, "USD");
 r = await call(order, { plan: "month", currency: "INR" }); assert.equal(r.body.amount, 49900); assert.equal(r.body.currency, "INR");
 assert.equal((await call(order, { plan: "forever" })).status, 400);
+assert.equal((await call(order, { plan: "test", currency: "USD" })).status, 400, "test plan has no USD price");
+r = await call(order, { plan: "test", currency: "INR" }); assert.equal(r.body.amount, 100);
 
 // 3. verify: wrong signature rejected, right signature (and paid order) gives a licence
 const yr = (await call(order, { plan: "year" })).body, pid = "pay_TESTPAYMENT0001";

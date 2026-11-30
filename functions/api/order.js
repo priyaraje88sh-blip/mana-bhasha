@@ -3,7 +3,7 @@ export async function onRequestPost({ request, env }) {
   if (!configured(env)) return json({ error: "payments_not_enabled" }, 503);
   const { plan, currency } = await request.json().catch(() => ({}));
   const cur = currency === "INR" ? "INR" : "USD";
-  if (!PLANS[plan]) return json({ error: "bad_plan" }, 400);
+  if (!PLANS[plan] || !PLANS[plan][cur]) return json({ error: "bad_plan" }, 400);
   try {
     const o = await rzp(env, "POST", "/orders", {
       amount: PLANS[plan][cur], currency: cur,
