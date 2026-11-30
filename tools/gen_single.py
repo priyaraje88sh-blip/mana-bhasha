@@ -24,7 +24,10 @@ def one(group, it, m):
     pcm = tts(STYLE[group] + " " + it["text"], voice=VOICE, model=MODEL, tries=3)
     if pcm == "QUOTA": stop.set(); print("QUOTA — stopping", flush=True); return
     if not pcm: print("  failed:", it["key"], flush=True); return
-    with lock: spent["sec"] += len(pcm) / 48000
+    dur = len(pcm) / 48000
+    with lock: spent["sec"] += dur
+    # SAFETY: the model sometimes reads the style instruction aloud. A real clip is short: reject long ones.
+    if dur > 1.6 + 0.2 * len(it["text"]): print("  REJECTED (too long, instruction read aloud?):", it["key"], round(dur, 1), "s", flush=True); return
     fid = hashlib.sha1(it["key"].encode()).hexdigest()[:12] + ".mp3"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", "-",
                     "-af", "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.12,areverse,loudnorm=I=-17:TP=-2,apad=pad_dur=0.1",
