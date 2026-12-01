@@ -770,3 +770,41 @@ button.imgbtn:active{transform:translateY(4px) scale(.95)}
 main>h2{display:block;width:fit-content;margin:6px auto 10px}
 .whead h2,main>h2{-webkit-text-fill-color:#ffe27a!important;color:#ffe27a!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;
   background-color:#2a0f5ccf!important;text-shadow:0 2px 0 #00000066!important}
+
+/* ===== welcome v2: islands around Amma ===== */
+body.welcoming::before{opacity:0!important}
+body.welcoming main{padding:0!important;max-width:none}
+.wscene{position:fixed;inset:0;z-index:2;overflow:hidden;background:#f6c9a8}
+.wbgi{position:absolute;max-width:none;display:block}
+.ibadge{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;padding:0;display:grid;place-items:center;font-weight:800;font-size:15px;color:#4b1f8f;
+  background:conic-gradient(#ffb800 calc(var(--p) * 1%),#ffffffa0 0);border:2px solid #fff;box-shadow:0 3px 8px #1b0a4a77;animation:pop .5s both}
+.ibadge span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#fffdf6,#fff1c9)}
+.ibadge.full{background:radial-gradient(circle at 35% 30%,#7bea8f,#1f9d55)}.ibadge.full span{background:none;color:#fff}
+.ibadge.lock{filter:grayscale(.8);opacity:.75}
+.ibadge:active{transform:translate(-50%,-48%) scale(.94)}
+.wcenter{position:absolute;left:0;right:0;top:20%;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.wcenter .wpanel{pointer-events:auto;width:min(54%,236px);margin:0;padding:10px 8px 8px}
+.wcenter .wh{font-size:17px}
+.wcenter .ring{width:88px;height:88px;margin:4px auto 0}.wcenter .ring span{width:66px;height:66px;font-size:22px}
+.wcenter .wl1{font-size:12px;font-weight:800}
+.wcap{min-height:34px;font-size:12px;line-height:1.3;margin-top:4px;font-weight:600}
+.wcap.in{animation:capin .5s both}@keyframes capin{from{opacity:0;transform:translateY(6px)}}
+.wcenter .wl3{font-size:12px;margin-top:2px}
+.wcenter .teach.wteach{position:relative;right:auto;left:auto;bottom:auto;margin:6px auto 0;height:clamp(150px,34vh,250px);pointer-events:none;--fx:1}
+.wstart{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+@media (prefers-reduced-motion:reduce){.ibadge{animation:none}}
+
+.wscene{background:linear-gradient(180deg,#f6c9a8 0,#f6c9a8 50%,#4a7108 80%,#3d5e06 100%)!important}
+.wbgi{-webkit-mask-image:linear-gradient(180deg,#000 92%,transparent);mask-image:linear-gradient(180deg,#000 92%,transparent)}
+.wscene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,#4a7108cc,#3d5e06);pointer-events:none}
+.wcenter{top:17.5%}
+.wcenter .wpanel{width:min(46%,196px)!important;padding:8px 6px 6px!important}
+.wcenter .wh{font-size:14px;line-height:1.15}
+.wcenter .ring{width:72px!important;height:72px!important}.wcenter .ring span{width:54px!important;height:54px!important;font-size:18px!important}
+.wcenter .wl1{font-size:10.5px}.wcap{font-size:10.5px;min-height:28px}.wcenter .wl3{font-size:10.5px}
+.wcenter .teach.wteach{height:clamp(130px,25vh,210px)!important;margin-top:4px!important}
+.ibadge{width:30px;height:30px;font-size:13px}.ibadge span{width:21px;height:21px}
+.wscene::after{z-index:1}.wcenter,.wstart,.ibadge{z-index:3}
+.wcenter{top:21.5%!important}
+.wcenter .teach.wteach{height:clamp(120px,23vh,190px)!important}
+.wstart{bottom:calc(30px + env(safe-area-inset-bottom))!important}

@@ -180,6 +180,7 @@ function route() {
   $("#back").hidden = !v;
   window.scrollTo(0, 0);
   document.body.classList.toggle("inlesson", v === "lesson" || v === "exam");
+  document.body.classList.toggle("welcoming", v === "welcome");
   const wbg = (v === "world" || v === "lesson" || v === "exam") && ART.WBG[a] ? `url(/art/bg/world_${a}.webp)` : (!v || v === "welcome") ? "url(/art/bg/bg_home.webp)" : "";   // home/welcome = sunrise meadow; Vowels world keeps the waterfall scene   // each world has its own scenery when the art exists
   if (wbg) document.documentElement.style.setProperty("--bgimg", wbg); else document.documentElement.style.removeProperty("--bgimg");
   if (!S.who) return onboarding();
@@ -211,32 +212,43 @@ function admin() {
 
 // ---------- welcome: Teacher Amma tells how far the learner has come ----------
 function welcome() {
-  document.body.classList.add("inlesson");
+  document.body.classList.add("inlesson", "welcoming");
   const all = C.worlds.reduce((s, w) => s + w.lessons.length, 0), done = Object.keys(S.done).length;
   const pct = all ? Math.round(100 * done / all) : 0, tests = Object.keys(S.exams).length;
   const nextW = C.worlds.find(w => !S.exams[w.id] && unlocked(w)) || C.worlds[0];
   const nextL = nextW.lessons.find(l => !S.done[l.id]) || nextW.lessons[0];
   const left = all - done;
-  const hello = done ? (adult() ? "Welcome back" : "నమస్తే! Welcome back") : (adult() ? "Welcome" : "నమస్తే! Welcome");
-  const line = done
-    ? `You have finished ${done} of ${all} lessons and passed ${tests} of ${C.worlds.length} world tests. ${left} lessons to go!`
-    : `Together we will learn Telugu, step by step: ${all} lessons in ${C.worlds.length} worlds. Let's begin!`;
-  const orbs = C.worlds.map((w, i) => { const p = worldProgress(w); const st = !unlocked(w) && !p.d ? "lock" : p.pct >= 100 ? "full" : p.d ? "part" : "new";
-    return `<i class="${st}" style="--c:${w.color};animation-delay:${.6 + i * .12}s" title="${esc(w.en)}"><b>${i + 1}</b></i>`; }).join("");
-  app.innerHTML = `<div class="lstage wel"><div class="wpanel"><div class="wh te">${hello}</div>
+  const hello = done ? (adult() ? "Welcome back" : "నమస్కారం! Welcome back") : (adult() ? "Welcome" : "నమస్కారం! Welcome");
+  const caps = [
+    "I came to teach you Telugu, step by step.",
+    adult() ? "Grown-ups can learn too, from the first letter onward." : "Children and grown-ups can all learn here.",
+    "From your very first letter to a Master's level of Telugu.",
+    done ? `${done} of ${all} lessons done, ${left} to go!` : `${all} lessons in ${C.worlds.length} worlds are waiting!`
+  ];
+  // island badge anchors (x, y in the 1024x1536 artwork), in the same order as the worlds
+  const AN = [[195, 395], [405, 340], [645, 335], [865, 390], [140, 620], [875, 625], [140, 875], [880, 880], [160, 1115], [850, 1360], [200, 1365]];
+  const badges = C.worlds.map((w, k) => { const p = worldProgress(w), lock = !unlocked(w) && !p.d, full = p.pct >= 100;
+    return `<button class="ibadge ${full ? "full" : p.d ? "part" : "new"} ${lock ? "lock" : ""}" data-w="${w.id}" data-ax="${AN[k][0]}" data-ay="${AN[k][1]}" style="--p:${p.pct};--c:${w.color}" aria-label="${esc(w.en)}"><span>${full ? "✓" : k + 1}</span></button>`; }).join("");
+  app.innerHTML = `<div class="wscene" id="wsc"><img class="wbgi" id="wbgi" src="art/bg/bg_welcome.webp" alt="" decoding="async">${badges}
+    <div class="wcenter"><div class="wpanel"><div class="wh te">${hello}</div>
       <div class="ring" id="ring" style="--p:0"><span id="rp">0%</span></div>
-      <div class="wl1">${done} / ${all} lessons</div>
-      <div class="orbs">${orbs}</div>
-      <div class="wl2">${esc(line)}</div>
-      <div class="wl3">Next: <b class="te">${nextW.te}</b> · ${esc(nextL.title.replace(/^.*·\s*/, ""))}</div>
-      <div class="wl4">${adult() ? "15 minutes a day builds real fluency." : "Parents: 10 minutes a day is enough!"}</div></div>
+      <div class="wl1">${done} / ${all} lessons · ${tests} / ${C.worlds.length} tests</div>
+      <div class="wcap" id="wcap">${esc(caps[0])}</div>
+      <div class="wl3">Next: <b class="te">${nextW.te}</b></div></div>
       ${teachTag(outfitFor(new Date().getDate() % 7), "wt", "wteach")}</div>
-    <div class="row"><span class="nxt big"><img class="frog" src="art/words/w017.webp" alt="" aria-hidden="true"><button class="btn go big" id="wgo">${done ? "Continue ▶" : "Start ▶"}</button></span></div>`;
+    <div class="wstart"><span class="nxt big"><img class="frog" src="art/words/w017.webp" alt="" aria-hidden="true"><button class="btn go big" id="wgo">${done ? "Continue ▶" : "Start ▶"}</button></span></div></div>`;
+  // place badges on the artwork (image is "cover"-fitted, centred horizontally, anchored to the top)
+  const place = () => { const W = innerWidth, H = innerHeight, s = Math.max(W / 1024, .84 * H / 1536), ox = (W - 1024 * s) / 2, oy = 0;
+    const im = $("#wbgi"); if (im) { im.style.width = 1024 * s + "px"; im.style.height = 1536 * s + "px"; im.style.left = ox + "px"; im.style.top = oy + "px"; }
+    document.querySelectorAll(".ibadge").forEach(b => { b.style.left = ox + b.dataset.ax * s + "px"; b.style.top = oy + b.dataset.ay * s + "px"; }); };
+  place(); addEventListener("resize", place);
   const my = tok, ring = $("#ring"), rp = $("#rp"); let t0 = null;
   const step = ts => { if (my !== tok) return; t0 = t0 || ts; const k = Math.min(1, (ts - t0) / 1400), e = 1 - Math.pow(1 - k, 3); const v = Math.round(pct * e);
     ring.style.setProperty("--p", v); rp.textContent = v + "%"; if (k < 1) requestAnimationFrame(step); };
   setTimeout(() => requestAnimationFrame(step), 350);
-  setTimeout(() => { if (my === tok) speak(PHRASES.welcome); }, 500);
+  let ci = 0; const capT = setInterval(() => { if (my !== tok || !$("#wcap")) { clearInterval(capT); return; } ci = (ci + 1) % caps.length; const c = $("#wcap"); c.classList.remove("in"); void c.offsetWidth; c.textContent = caps[ci]; c.classList.add("in"); }, 3600);
+  setTimeout(() => { if (my === tok) speak(PHRASES.welcome); }, 600);
+  document.querySelectorAll(".ibadge").forEach(b => b.onclick = () => { FX.pop(); stopSpeech(); go("world/" + b.dataset.w); });
   $("#wgo").onclick = () => { FX.pop(); stopSpeech(); go(done ? `lesson/${nextW.id}/${nextL.id}` : ""); if (!done) route(); };
 }
 
