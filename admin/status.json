@@ -87,9 +87,9 @@
    "n": "outfits have no talking mouth frames yet (only the purple saree lip-syncs)"
   },
   {
-   "t": "World backgrounds: 9 of 11 (left: Chaduvu Read&Write, Vruttiparam Fluent)",
+   "t": "World backgrounds: 10 of 11 (left: Vruttiparam Fluent)",
    "s": "wait",
-   "n": "Next: Chaduvu — bright open-air classroom"
+   "n": "Last: golden palace garden"
   },
   {
    "t": "Little hopping frog on every Next / Start button (done)",
@@ -97,6 +97,10 @@
   },
   {
    "t": "Premium button set (speaker orange/green, next, back, progress beads) from ChatGPT",
+   "s": "done"
+  },
+  {
+   "t": "Tracing screen rebuilt on the garden board (premium buttons, frog, Amma)",
    "s": "done"
   },
   {

@@ -267,7 +267,7 @@ function home() {
         <span class="sts">${S.exams[w.id] ? [0, 1, 2].map(i => `<img class="si" src="art/ui/star_${i < st ? "gold" : "empty"}.webp" alt="">`).join("") : ""}</span></button>`;
     }).join("")}<div class="path"></div>
     <button class="node cert-node" data-cert>${`<span class="isl" style="--gx:${ART.ISLE.cert[0]}%;--gy:${ART.ISLE.cert[1]}%"><img src="art/islands/island_cert.webp" alt="" decoding="async"><b>🎓</b></span>`}<span class="t1">Certificate</span><span class="t2">Pass all ${C.worlds.length} tests</span></button></div>
-    <div class="row"><button class="btn go" data-plans>⭐ Unlock all worlds</button><button class="btn" data-road>🗺️ Course path</button><button class="btn" data-parent>👨‍👩‍👧 Parent corner</button><button class="btn" data-about>ℹ️ About</button></div>
+    <div class="row"><button class="btn go" data-plans>⭐ Unlock all worlds</button><button class="btn" data-road>🗺️ Course path</button><button class="btn" data-parent>Parent corner</button><button class="btn" data-about>ℹ️ About</button></div>
     <p class="foot">We never collect any data about your child. Progress stays only on this device.</p><p class="foot legal"><a href="legal/pricing.html">Pricing</a> · <a href="legal/terms.html">Terms</a> · <a href="legal/privacy.html">Privacy</a> · <a href="legal/refund.html">Refunds</a> · <a href="legal/shipping.html">Delivery</a> · <a href="legal/contact.html">Contact</a></p>`;
   wireInstall();
   app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { const w = C.worlds.find(x => x.id === b.dataset.w); go("world/" + w.id); });
@@ -462,15 +462,20 @@ function exam(wid, onlyLesson) {
 
 function trace(w, l) {
   let i = 0;
+  const tv = ((C.worlds.indexOf(w) + 1) % 2) ? "tvl" : "tvr";
   function draw() {
     const t = l.items[i];
-    app.innerHTML = `${guide(adult() ? "Trace the letter with your finger." : "Draw over the letter with your finger! ✍️", "think")}
-      <div class="tracebox" id="tb"><div class="ghost te">${t}</div><canvas id="cv"></canvas></div>
-      <div class="row"><button class="btn" id="clr">🧽 Clear</button>${audioBtn(t)}<button class="btn go" id="ok">${i < l.items.length - 1 ? "Next →" : "Done ⭐"}</button></div>`;
+    app.innerHTML = `<div class="lstage ${tv} trc"><div class="bdwrap"><img class="bdimg" src="art/bg/board.webp" alt="" decoding="async">
+        <div class="book"><div class="page"><div class="qprompt" id="tmsg">${adult() ? "Trace the letter with your finger." : "Draw over the letter with your finger!"}</div>
+          <div class="tracebox" id="tb"><div class="ghost te">${t}</div><canvas id="cv"></canvas></div></div></div>
+        <img class="perchowl owl ch" id="qowl" data-talk data-lip="mascot" src="art/mascot/happy.webp" alt=""></div>
+        ${teachTag(outfitFor(w.id), "qteach")}<div class="spk">${audioBtn(t)}</div></div>
+      <div class="navrow"><button class="btn imgbtn" id="clr" aria-label="Clear"></button><div class="dots">${l.items.map((_, k) => `<i class="${k <= i ? "on" : ""}"></i>`).join("")}</div>
+        <span class="nxt"><img class="frog" src="art/words/w017.webp" alt="" aria-hidden="true"><button class="btn go imgbtn ${i < l.items.length - 1 ? "" : "fin"}" id="ok" aria-label="Next">${i < l.items.length - 1 ? "" : "Done ⭐"}</button></span></div>`;
     wireAudio(app); setTimeout(() => speak(i === 0 ? PHRASES.trace : null, null, () => speak(t)), 500);
     const cv = $("#cv"), tb = $("#tb"); const r = tb.getBoundingClientRect(); const dpr = devicePixelRatio || 1;
     cv.width = r.width * dpr; cv.height = r.height * dpr; const g = cv.getContext("2d"); g.scale(dpr, dpr);
-    g.lineCap = g.lineJoin = "round"; g.lineWidth = 18; g.strokeStyle = w.color;
+    g.lineCap = g.lineJoin = "round"; g.lineWidth = 14; g.strokeStyle = "#e8452f";
     let down = false, inked = 0;
     const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
     cv.onpointerdown = e => { down = true; cv.setPointerCapture(e.pointerId); g.beginPath(); g.moveTo(...pos(e)); };
@@ -478,7 +483,7 @@ function trace(w, l) {
     cv.onpointerup = () => down = false;
     $("#clr").onclick = () => { g.clearRect(0, 0, cv.width, cv.height); inked = 0; };
     $("#ok").onclick = () => {
-      if (inked < 15) { $(".bubble").textContent = "Trace it first! ✍️"; return; }
+      if (inked < 15) { $("#tmsg").textContent = "Trace it first! ✍️"; return; }
       earn(1); FX.good(); const r2 = $("#ok").getBoundingClientRect(); FX.burst(r2.left + r2.width / 2, r2.top, ["⭐", "✨"], 10);
       if (i < l.items.length - 1) { i++; setTimeout(draw, 350); }
       else { if (!S.done[l.id]) { S.done[l.id] = 1; earn(3); } FX.win(); go("world/" + w.id); }
@@ -512,7 +517,7 @@ function parent() {
   const wordsLearned = C.worlds.reduce((n, w) => n + w.lessons.filter(l => S.done[l.id]).reduce((m, l) => m + (l.items ? l.items.length : 0), 0), 0);
   const next = C.worlds.find(w => !S.exams[w.id]) || C.worlds[0];
   const nl = next.lessons.find(l => !S.done[l.id]);
-  app.innerHTML = `<h2>👨‍👩‍👧 Parent corner</h2>
+  app.innerHTML = `<h2>Parent corner</h2>
     <div class="pstats"><div><b>${lessonsDone}/${totalLessons}</b><span>lessons done</span></div><div><b>${wordsLearned}</b><span>words &amp; phrases met</span></div><div><b>${Object.keys(S.exams).length}/${C.worlds.length}</b><span>world tests passed</span></div><div><b>🔥 ${S.streak}</b><span>day streak</span></div></div>
     <div class="qcard" style="text-align:left"><b>Minutes practised this week</b>
       <div class="wk">${days.map((d, i) => `<div><i style="height:${Math.max(4, 90 * mins[i] / mx)}px"></i><small>${mins[i]}</small><small>${d.l}</small></div>`).join("")}</div></div>

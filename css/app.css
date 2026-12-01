@@ -740,3 +740,33 @@ button.imgbtn:active{transform:translateY(4px) scale(.95)}
 
 .teach.cheerhop{animation:teachHop .6s ease-out 2!important}
 @keyframes teachHop{0%,100%{transform:scaleX(var(--fx)) translateY(0)}40%{transform:scaleX(var(--fx)) translateY(-22px) rotate(2deg)}}
+
+/* tracing board */
+.lstage.trc .page{padding:4px 6px 6px!important;justify-content:flex-start!important}
+.lstage.trc .qprompt{font-size:11.5px;margin:0 0 3px}
+.lstage .tracebox{position:relative;width:100%;flex:1;min-height:0;margin:0;border-radius:12px;background:#ffffffaa;border:2px dashed #b88a1d88;overflow:hidden;touch-action:none;box-shadow:none}
+.lstage .tracebox .ghost{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(110px,34vw,150px);font-weight:700;color:#5a1fb033;line-height:1;pointer-events:none}
+.lstage .tracebox canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#clr.imgbtn{background-image:url(../art/ui/btn_back.webp)!important;filter:hue-rotate(40deg) drop-shadow(0 5px 4px #1b0a4a66);position:relative}
+#clr.imgbtn::after{content:"↺";position:absolute;inset:0;display:grid;place-items:center;font-size:30px;font-weight:800;color:#fff;text-shadow:0 2px 0 #0006;filter:hue-rotate(-40deg)}
+/* trace screen buttons: use the same image-button rules as lesson pages */
+#ok.imgbtn:not(.fin){width:76px!important;height:76px!important;min-width:0!important;padding:0!important;font-size:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  background:url(../art/ui/btn_next.webp) center/contain no-repeat transparent!important;filter:drop-shadow(0 5px 4px #1b0a4a66)}
+#ok.imgbtn.fin{width:auto!important;height:auto!important;min-width:124px!important;padding:14px 22px!important;font-size:19px!important;color:#fff!important;font-weight:800;background:linear-gradient(#9cf58a,#2bb673)!important;border:3px solid #ffe27a!important;border-radius:26px!important;text-shadow:0 2px 0 #0003;box-shadow:0 6px 0 #178a53,0 10px 14px #1b0a4a55!important}
+#clr.imgbtn{width:66px!important;height:66px!important;min-width:0!important;padding:0!important;font-size:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  background:url(../art/ui/btn_back.webp) center/contain no-repeat transparent!important;filter:hue-rotate(35deg) drop-shadow(0 5px 4px #1b0a4a66)}
+#clr.imgbtn::after{filter:hue-rotate(-35deg)}
+#clr.imgbtn{filter:drop-shadow(0 5px 4px #1b0a4a66)!important;color:#fff}
+#clr.imgbtn::after{content:"";background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M20 12a8 8 0 1 1-2.6-5.9'/><path d='M20 3v6h-6'/></svg>") center/46% no-repeat;filter:drop-shadow(0 2px 0 #0006)!important;font-size:0}
+
+#clr.imgbtn{background:url(../art/ui/btn_clear.webp) center/contain no-repeat transparent!important}
+#clr.imgbtn::after{content:none!important;background:none!important}
+
+/* titles always on a dark glass pill so they read on bright backdrops too */
+.whead,main>h2{position:relative}
+.whead h2,main>h2{display:inline-block;padding:2px 22px 4px;border-radius:22px;background:#2a0f5ccf;border:2px solid #ffffff55;filter:none!important;
+  -webkit-text-fill-color:transparent;box-shadow:0 5px 14px #1b0a4a66}
+.whead{display:flex;flex-direction:column;align-items:center}
+main>h2{display:block;width:fit-content;margin:6px auto 10px}
+.whead h2,main>h2{-webkit-text-fill-color:#ffe27a!important;color:#ffe27a!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;
+  background-color:#2a0f5ccf!important;text-shadow:0 2px 0 #00000066!important}
