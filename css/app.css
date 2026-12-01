@@ -865,3 +865,8 @@ body.welcoming #app{padding:0}
 .wfit .ibadge{overflow:visible}
 .wfit .ibadge .ilab{position:absolute!important;left:50%!important;top:100%!important;transform:translate(-50%,3px)!important;font-style:normal;margin:0}
 .wfit .ibadge span:not(.ilab){position:relative}
+
+/* the frog appears and hops ONLY when the child is expected to tap (teacher finished speaking / letter traced) */
+.nxt .frog{display:none!important}
+.nxt.ready .frog{display:block!important;animation:frogIn .35s ease-out,frogHop 1.5s ease-in-out .35s infinite!important}
+@keyframes frogIn{from{transform:translateY(-14px) scale(.3);opacity:0}to{transform:none;opacity:1}}

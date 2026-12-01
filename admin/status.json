@@ -90,8 +90,12 @@
    "s": "done"
   },
   {
-   "t": "Audio: sample cleaned of static bursts; awaiting owner OK (clips staged, not live)",
+   "t": "Teacher voice: owner APPROVED; 18 clips live; daily batch job ON (about 20-70 clips/day free)",
    "s": "wait"
+  },
+  {
+   "t": "Sound effects everywhere (chime, whoosh, cheer, frog, scribble, boing) + frog only when child must tap",
+   "s": "done"
   },
   {
    "t": "Teacher Amma namaste on welcome; clap/think/encourage poses saved (yellow saree) for test reactions",
@@ -148,7 +152,7 @@
    "n": "114 of ~259 done (W1–W23); ~135 left"
   },
   {
-   "t": "Teacher voice clips (Vindemiatrix)",
+   "t": "Teacher voice clips (Vindemiatrix): 18 of ~600 live, daily job running",
    "s": "wait",
    "n": "Sample for owner approval, then daily batches"
   },

@@ -63,6 +63,7 @@ fetch("audio/" + C.lang + "/map.json").then(r => r.ok ? r.json() : {}).then(m =>
 if ("speechSynthesis" in window) { const f = () => { TEV = speechSynthesis.getVoices().find(v => /^te/i.test(v.lang)) || null; }; f(); speechSynthesis.onvoiceschanged = f; }
 let lipT = null;
 function setTalk(on) {
+  document.dispatchEvent(new Event(on ? "mb-talk-start" : "mb-talk-end"));
   document.body.classList.toggle("speaking", !!on);
   document.querySelectorAll("[data-talk]").forEach(el => el.classList.toggle("talk", on));
   clearInterval(lipT);   // lip-sync: alternate the two talking owl frames while speaking
@@ -97,6 +98,16 @@ function speak(text, btn, then) {
   if (then) then();
   return false;
 }
+// calls cb once the teacher has FINISHED speaking on this screen (token `my`), or after `fallback` ms if no speech starts (muted / no voice)
+function whenSpoken(my, cb, fallback) {
+  let started = false, done = false;
+  const fin = () => { if (done) return; done = true; document.removeEventListener("mb-talk-start", st); document.removeEventListener("mb-talk-end", en); clearTimeout(tm); if (my === tok) cb(); };
+  const st = () => { started = true; }, en = () => { if (started) setTimeout(fin, 250); };
+  document.addEventListener("mb-talk-start", st); document.addEventListener("mb-talk-end", en);
+  const tm = setTimeout(() => { if (!started) fin(); }, fallback);
+  return () => { done = true; document.removeEventListener("mb-talk-start", st); document.removeEventListener("mb-talk-end", en); clearTimeout(tm); };
+}
+const frogReady = () => { const n = document.querySelector(".nxt"); if (n && !n.classList.contains("ready")) { n.classList.add("ready"); FX.frog(); } };
 const SPK = `<img class="i1" src="art/ui/btn_spk_off.webp" alt=""><img class="i2" src="art/ui/btn_spk_on.webp" alt="">`;
 const audioBtn = text => text ? `<button class="audio" data-say="${esc(text)}" data-q aria-label="Listen / stop">${SPK}</button>` : "";
 function wireAudio(root) { root.querySelectorAll("[data-say]").forEach(b => b.onclick = e => { e.stopPropagation(); FX.pop(); if (document.body.classList.contains("speaking")) stopSpeech(); else speak(b.dataset.say, b); }); }
@@ -242,6 +253,7 @@ function welcome() {
   const fit = () => { const sc = $("#wsc"); if (!sc) return; const W = sc.clientWidth, H = sc.clientHeight, s = Math.max(W / 1024, .84 * H / 1536);
     const f = $("#wfit"); f.style.width = 1024 * s + "px"; f.style.height = 1536 * s + "px"; f.style.left = (W - 1024 * s) / 2 + "px"; f.style.top = "0px"; };
   fit(); addEventListener("resize", fit); if (window.ResizeObserver) new ResizeObserver(fit).observe($("#wsc"));
+  whenSpoken(tok, frogReady, 2200); setTimeout(() => FX.chime(), 500);
   document.querySelectorAll(".wlinks [data-plans]").forEach(b => b.onclick = () => go("plans"));
   $(".wlinks [data-road]").onclick = () => go("roadmap"); $(".wlinks [data-parent]").onclick = () => go("parent");
   $(".wlinks [data-about]").onclick = () => go("about"); $(".wlinks [data-cert]").onclick = () => go("cert");
@@ -251,14 +263,14 @@ function welcome() {
   setTimeout(() => requestAnimationFrame(step), 350);
   let ci = 0; const capT = setInterval(() => { if (my !== tok || !$("#wcap")) { clearInterval(capT); return; } ci = (ci + 1) % caps.length; const c = $("#wcap"); c.classList.remove("in"); void c.offsetWidth; c.textContent = caps[ci]; c.classList.add("in"); }, 3600);
   if (!sessionStorage.getItem("mb_spoke")) { sessionStorage.setItem("mb_spoke", "1"); setTimeout(() => { if (my === tok) speak(PHRASES.welcome); }, 600); }
-  document.querySelectorAll(".ibadge").forEach(b => b.onclick = () => { FX.pop(); stopSpeech(); go("world/" + b.dataset.w); });
+  document.querySelectorAll(".ibadge").forEach(b => b.onclick = () => { FX.whoosh(); stopSpeech(); go("world/" + b.dataset.w); });
   $("#wgo").onclick = () => { FX.pop(); stopSpeech(); go(done ? `lesson/${nextW.id}/${nextL.id}` : ""); if (!done) route(); };
 }
 
 // ---------- views ----------
 function onboarding() {
   $("#back").hidden = true;
-  app.innerHTML = `${guide("నమస్తే! I'm <b>Chitti</b> 🦜<br>I'll help you learn Telugu. Who is learning today?")}
+  app.innerHTML = `${guide("నమస్కారం! I'm <b>Chitti</b> the owl 🦉<br>Teacher Amma and I will help you learn Telugu. Who is learning today?")}
     <div class="who">
       <button data-w="kid"><span>🧒</span>A child<br><small class="muted">with Amma/Nanna nearby</small></button>
       <button data-w="adult"><span>🧑</span>A grown-up<br><small class="muted">learning for myself</small></button>
@@ -341,6 +353,7 @@ function lesson(wid, lid) {
   document.documentElement.style.setProperty("--c", w.color);
   if (l.type === "trace") return trace(w, l);
   const pages = pagesFor(l); let i = 0;
+  setTimeout(() => FX.whoosh(), 350);
   const tv = ((C.worlds.indexOf(w) + w.lessons.indexOf(l)) % 2) ? "tvr" : "tvl";   // tvl: Amma left of the board (pointer toward the board) · tr: Amma right, mirrored
   app.innerHTML = `<div class="lstage ${tv}"><div class="bdwrap"><img class="bdimg" src="art/bg/board.webp" alt="" decoding="async"><div class="book" id="book"></div><img class="perchowl owl ch" data-talk data-lip="mascot" src="art/mascot/wave.webp" alt=""></div>
       ${teachTag(outfitFor(w.id), "teach")}<div class="spk" id="spk"></div></div><div class="bubble te" id="bub" hidden></div>
@@ -355,6 +368,7 @@ function lesson(wid, lid) {
     p.innerHTML = pages[i].h + `<span class="pg-no">${i + 1} / ${pages.length}</span>`;
     if (old) { old.classList.add(dir > 0 ? "out-next" : "out-prev"); setTimeout(() => old.remove(), 300); }
     book.appendChild(p);
+    { const nx = document.querySelector(".nxt"); if (nx) nx.classList.remove("ready"); whenSpoken(my, frogReady, pages[i].say ? 4500 : 900); }
     const ab = p.querySelector(".audio"); const spk = $("#spk"); spk.innerHTML = ab ? ab.outerHTML : ""; if (ab) ab.remove(); wireAudio(spk); wireAudio(p);
     const bub = $("#bub"); bub.textContent = pages[i].b || ""; bub.style.animation = "none"; void bub.offsetWidth; bub.style.animation = "";
     $("#dots").innerHTML = pages.map((_, k) => `<i class="${k <= i ? "on" : ""}"></i>`).join("");
@@ -382,6 +396,7 @@ function lesson(wid, lid) {
       ${first ? '<img class="prize" src="art/ui/chest_open.webp" alt="">' : ""}
       <div class="bubble" style="display:inline-block;margin:6px 0">${adult() ? "Lesson complete! " + (first ? "+3 ⭐" : "") : "బాగుంది! Super! " + (first ? "You earned 3 stars! ⭐⭐⭐" : "")}</div>
       <div class="row"><span class="nxt big"><img class="frog" src="art/words/w017.webp" alt="" aria-hidden="true"><button class="btn go big" id="play">🎯 Play the game</button></span><button class="btn" id="back2">Back</button></div></div>`;
+    whenSpoken(tok, frogReady, 4000);
     $("#play").onclick = () => go(`exam/${w.id}/${l.id}`);
     $("#back2").onclick = () => go("world/" + w.id);
   }
@@ -439,7 +454,7 @@ function exam(wid, onlyLesson) {
     $("#qplay").onclick = () => { FX.pop(); if (document.body.classList.contains("speaking")) stopSpeech(); else playQ(); };
     setTimeout(() => { if (myq === tok) playQ(); }, 500);
     const pose = (el, f) => { if (el) { el.src = f; el.dataset.src0 = f; } };
-    const mood = e => { const T = $("#qteach"); if (T && T.hasAttribute("data-nolip")) { T.classList.remove("cheerhop"); void T.offsetWidth; if (e === "cheer") T.classList.add("cheerhop"); } const o = { cheer: "celebrate", oops: "encourage" }[e] || "happy"; pose($("#qowl"), `art/mascot/${o}.webp`); if (!$("#qteach").hasAttribute("data-nolip")) pose($("#qteach"), `art/teacher/${e === "cheer" ? "happy" : "idle"}.webp`); setTimeout(() => { pose($("#qowl"), "art/mascot/happy.webp"); if (!$("#qteach").hasAttribute("data-nolip")) pose($("#qteach"), "art/teacher/idle.webp"); }, 1400); };
+    const mood = e => { const T = $("#qteach"); if (T && T.hasAttribute("data-nolip")) { T.classList.remove("cheerhop"); void T.offsetWidth; if (e === "cheer") { T.classList.add("cheerhop"); setTimeout(() => FX.boing(), 80); } } const o = { cheer: "celebrate", oops: "encourage" }[e] || "happy"; pose($("#qowl"), `art/mascot/${o}.webp`); if (!$("#qteach").hasAttribute("data-nolip")) pose($("#qteach"), `art/teacher/${e === "cheer" ? "happy" : "idle"}.webp`); setTimeout(() => { pose($("#qowl"), "art/mascot/happy.webp"); if (!$("#qteach").hasAttribute("data-nolip")) pose($("#qteach"), "art/teacher/idle.webp"); }, 1400); };
     let tried = false;
     let lockUntil = 0;
     app.querySelectorAll(".choice").forEach(b => b.onclick = () => {
@@ -447,7 +462,7 @@ function exam(wid, onlyLesson) {
       FX.unlock();
       if (b.dataset.o === q.ans) {
         b.classList.add("right"); const r = b.getBoundingClientRect();
-        FX.good(); FX.applause(1); FX.burst(r.left + r.width / 2, r.top + r.height / 2, ["⭐", "✨", "🍬", "💖"], 14);
+        FX.good(); FX.applause(1); FX.cheer(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, ["⭐", "✨", "🍬", "💖"], 14);
         if (!tried) { right++; combo++; } else combo = 0;
         const cb = $("#combo"); if (combo >= 2) { cb.textContent = `×${combo} 🔥`; cb.classList.remove("show"); void cb.offsetWidth; cb.classList.add("show"); }
         $("#cheer").className = "cheer"; $("#cheer").textContent = tried ? "Got it 👍" : ["బాగుంది! ⭐", "Super! 🎉", "భలే! 🌟", "Wow! 💖"][k % 4];
@@ -494,7 +509,8 @@ function trace(w, l) {
     let down = false, inked = 0;
     const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
     cv.onpointerdown = e => { down = true; cv.setPointerCapture(e.pointerId); g.beginPath(); g.moveTo(...pos(e)); };
-    cv.onpointermove = e => { if (!down) return; g.lineTo(...pos(e)); g.stroke(); inked++; };
+    let lastS = 0;
+    cv.onpointermove = e => { if (!down) return; g.lineTo(...pos(e)); g.stroke(); inked++; const n = performance.now(); if (n - lastS > 70) { lastS = n; FX.scribble(); } if (inked === 15) frogReady(); };
     cv.onpointerup = () => down = false;
     $("#clr").onclick = () => { g.clearRect(0, 0, cv.width, cv.height); inked = 0; };
     $("#ok").onclick = () => {

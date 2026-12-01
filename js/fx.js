@@ -49,6 +49,25 @@ const FX = (() => {
     star(i) { const k = 1 + (i || 0) * 0.25; osc("sine", 880 * k, 1320 * k, 0, 0.28, 0.22); osc("triangle", 1760 * k, 0, 0.05, 0.2, 0.08); },
     win() { [523, 659, 784, 1047, 1319].forEach((f, i) => osc("triangle", f, 0, i * 0.09, 0.4, 0.22)); },
     pop() { osc("sine", 300, 900, 0, 0.12, 0.2); },
+    frog() { osc("sine", 170, 420, 0, 0.13, 0.24); osc("sine", 250, 640, 0.15, 0.15, 0.22); noise(0, 0.06, 0.06, 700, 1700, 1); },
+    boing() { osc("sine", 200, 540, 0, 0.2, 0.2); },
+    whoosh() { noise(0, 0.38, 0.26, 280, 3600, 0.8); },
+    chime() { [784, 988, 1319].forEach((fr, i) => osc("sine", fr, 0, i * 0.12, 0.55, 0.13)); },
+    scribble() { noise(0, 0.05, 0.045, 1700, 2500, 2); },
+    cheer() {   // a small group of children shouting "yay" (formant-filtered voices) on top of a short clap
+      const c = ac(); if (!c || muted) return;
+      [0, 0.07, 0.15, 0.24].forEach((d, i) => {
+        const t0 = c.currentTime + d, f0 = 520 + i * 85 + Math.random() * 50, dur = 0.55 + Math.random() * 0.15;
+        const o = c.createOscillator(), g = c.createGain(), b1 = c.createBiquadFilter(), b2 = c.createBiquadFilter(), lfo = c.createOscillator(), lg = c.createGain();
+        o.type = "sawtooth"; o.frequency.setValueAtTime(f0, t0); o.frequency.linearRampToValueAtTime(f0 * 1.3, t0 + dur * 0.5); o.frequency.linearRampToValueAtTime(f0 * 1.1, t0 + dur);
+        lfo.frequency.value = 6 + Math.random() * 2; lg.gain.value = f0 * 0.02; lfo.connect(lg); lg.connect(o.frequency);
+        b1.type = "bandpass"; b2.type = "bandpass"; b1.Q.value = 5; b2.Q.value = 7;
+        b1.frequency.setValueAtTime(700, t0); b1.frequency.linearRampToValueAtTime(420, t0 + dur); b2.frequency.setValueAtTime(1500, t0); b2.frequency.linearRampToValueAtTime(2700, t0 + dur);
+        g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.1, t0 + 0.06); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        o.connect(b1); o.connect(b2); b1.connect(g); b2.connect(g); g.connect(master); o.start(t0); lfo.start(t0); o.stop(t0 + dur + 0.05); lfo.stop(t0 + dur + 0.05);
+      });
+    },
+
     burst(x, y, items, n) {
       const fx = document.getElementById("fx"); items = items || ["⭐", "✨"]; n = n || 14;
       for (let i = 0; i < n; i++) {
