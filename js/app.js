@@ -326,7 +326,7 @@ function lesson(wid, lid) {
   document.documentElement.style.setProperty("--c", w.color);
   if (l.type === "trace") return trace(w, l);
   const pages = pagesFor(l); let i = 0;
-  const tv = ((C.worlds.indexOf(w) + w.lessons.indexOf(l)) % 2) ? "tr" : "tl";   // tl: Amma left of the board (pointer toward the board) · tr: Amma right, mirrored
+  const tv = ((C.worlds.indexOf(w) + w.lessons.indexOf(l)) % 2) ? "tvr" : "tvl";   // tvl: Amma left of the board (pointer toward the board) · tr: Amma right, mirrored
   app.innerHTML = `<div class="lstage ${tv}"><div class="bdwrap"><img class="bdimg" src="art/bg/board.webp" alt="" decoding="async"><div class="book" id="book"></div><img class="perchowl owl ch" data-talk data-lip="mascot" src="art/mascot/wave.webp" alt=""></div>
       ${teachTag(outfitFor(w.id), "teach")}<div class="spk" id="spk"></div></div><div class="bubble te" id="bub" hidden></div>
     <div class="navrow"><button class="btn" id="prev" data-q>←</button><div class="dots" id="dots"></div><button class="btn go" id="next" data-q>→</button></div>
@@ -413,7 +413,7 @@ function exam(wid, onlyLesson) {
     const q = qs[k];
     const wrongs = shuffle([...new Set(q.pool)].filter(x => x !== q.ans)).slice(0, q.two ? 1 : 2);
     const opts = shuffle([q.ans, ...wrongs]);
-    app.innerHTML = `<div class="lstage qs ${(C.worlds.indexOf(w) % 2) ? "tr" : "tl"}"><div class="bdwrap"><img class="bdimg" src="art/bg/board.webp" alt="" decoding="async"><div class="book"><div class="page qpage"><div class="qprompt">${k + 1}/${qs.length} · ${q.prompt}</div>${q.show}</div><div class="qseg" aria-label="Progress">${qs.map((_, i) => `<i class="${i < k ? "on" : i === k ? "cur" : ""}"></i>`).join("")}<img src="art/ui/star_gold.webp" alt=""></div><div class="combo" id="combo"></div></div>
+    app.innerHTML = `<div class="lstage qs ${(C.worlds.indexOf(w) % 2) ? "tvr" : "tvl"}"><div class="bdwrap"><img class="bdimg" src="art/bg/board.webp" alt="" decoding="async"><div class="book"><div class="page qpage"><div class="qprompt">${k + 1}/${qs.length} · ${q.prompt}</div>${q.show}</div><div class="qseg" aria-label="Progress">${qs.map((_, i) => `<i class="${i < k ? "on" : i === k ? "cur" : ""}"></i>`).join("")}<img src="art/ui/star_gold.webp" alt=""></div><div class="combo" id="combo"></div></div>
         <img class="perchowl owl ch" id="qowl" data-talk data-lip="mascot" src="art/mascot/happy.webp" alt=""></div>
         ${teachTag(outfitFor(w.id), "qteach")}<div class="spk"><button class="audio" id="qplay" data-q aria-label="Listen / stop">${SPK}</button></div></div>
       <div class="choices ${q.two ? "two" : ""}">${opts.map(o => `<button class="choice te ${q.small ? "small" : ""}" data-o="${esc(o)}" data-q>${o}</button>`).join("")}</div>

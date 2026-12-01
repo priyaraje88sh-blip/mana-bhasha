@@ -684,18 +684,18 @@ body::before{background-image:var(--bgimg,url(../art/bg/bg_main.webp))!important
 .dots{max-width:70%;gap:4px}.dots i{width:8px;height:8px}
 
 /* ===== Teacher Amma always looks/points at the board; alternate sides for variety ===== */
-.lstage.tl .teach{left:-3%;right:auto}
-.lstage.tr .teach{right:-3%;left:auto;transform:scaleX(-1)}
-.lstage.tr .teach{animation:teachswayM 4s ease-in-out infinite}
+.lstage.tvl .teach{left:-3%;right:auto}
+.lstage.tvr .teach{right:-3%;left:auto;transform:scaleX(-1)}
+.lstage.tvr .teach{animation:teachswayM 4s ease-in-out infinite}
 @keyframes teachswayM{50%{transform:scaleX(-1) rotate(1.2deg)}}
-.lstage.tr .teach.talk{animation:teachtalkM .3s ease-in-out infinite alternate}
+.lstage.tvr .teach.talk{animation:teachtalkM .3s ease-in-out infinite alternate}
 @keyframes teachtalkM{to{transform:scaleX(-1) translateY(-4px) scale(1.03,.98)}}
-.lstage.tr .teach[data-nolip].talk{animation:teachtalkM .5s ease-in-out infinite alternate}
+.lstage.tvr .teach[data-nolip].talk{animation:teachtalkM .5s ease-in-out infinite alternate}
 /* owl takes the opposite corner of the board */
-.lstage.tl .bdwrap img.perchowl.ch.owl{left:auto!important;right:4%!important}
-.lstage.tl .bdwrap img.perchowl.ch.owl{animation-name:owllandR,owlbob2!important}
+.lstage.tvl .bdwrap img.perchowl.ch.owl{left:auto!important;right:4%!important}
+.lstage.tvl .bdwrap img.perchowl.ch.owl{animation-name:owllandR,owlbob2!important}
 @keyframes owllandR{0%{transform:translate(-420%,-380%) rotate(-25deg) scale(.5);opacity:0}25%{opacity:1}60%{transform:translate(-60%,-60%) rotate(10deg) scale(1.1)}80%{transform:translate(0,10%) rotate(-4deg) scale(1)}100%{transform:none}}
-.lstage.tl .bdwrap img.perchowl.ch.owl.talk{animation:owltalk .28s ease-in-out infinite alternate!important}
+.lstage.tvl .bdwrap img.perchowl.ch.owl.talk{animation:owltalk .28s ease-in-out infinite alternate!important}
 /* welcome: panel on the left, Amma on the right mirrored so she points at it */
 .wel .teach{transform:scaleX(-1);animation:teachswayM 4s ease-in-out infinite}
 .wel .teach.talk,.wel .teach[data-nolip].talk{animation:teachtalkM .3s ease-in-out infinite alternate}
