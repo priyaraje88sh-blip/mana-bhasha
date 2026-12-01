@@ -180,7 +180,7 @@ function route() {
   $("#back").hidden = !v;
   window.scrollTo(0, 0);
   document.body.classList.toggle("inlesson", v === "lesson" || v === "exam");
-  const wbg = (v === "world" || v === "lesson" || v === "exam") && ART.WBG[a] ? `url(/art/bg/world_${a}.webp)` : "";   // each world has its own scenery when the art exists
+  const wbg = (v === "world" || v === "lesson" || v === "exam") && ART.WBG[a] ? `url(/art/bg/world_${a}.webp)` : (!v || v === "welcome") ? "url(/art/bg/bg_home.webp)" : "";   // home/welcome = sunrise meadow; Vowels world keeps the waterfall scene   // each world has its own scenery when the art exists
   if (wbg) document.documentElement.style.setProperty("--bgimg", wbg); else document.documentElement.style.removeProperty("--bgimg");
   if (!S.who) return onboarding();
   touchStreak();
