@@ -1,12 +1,15 @@
-"""Cut a 4-picture word sheet and register it. Usage: python3 tools/add_words.py [--grid=3x2] SHEET.png "w005:ఉడుత" "w006:ఊరు" "w007:ఋషి" "w009:ఎలుక"  (TL TR BL BR)"""
+"""Cut a 4-picture word sheet and register it. Usage: python3 tools/add_words.py [--grid=3x2] [--key=magenta] SHEET.png "w005:ఉడుత" "w006:ఊరు" "w007:ఋషి" "w009:ఎలుక"  (TL TR BL BR)"""
 import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cut_sheet import cut
-args = sys.argv[1:]; grid = "2x2"
-if args[0].startswith("--grid="): grid = args[0][7:]; args = args[1:]
+args = sys.argv[1:]; grid = "2x2"; key = "green"
+while args and args[0].startswith("--"):
+    if args[0].startswith("--grid="): grid = args[0][7:]
+    if args[0].startswith("--key="): key = args[0][6:]
+    args = args[1:]
 cols, rows = map(int, grid.split("x"))
 sheet, pairs = args[0], [p.split(":") for p in args[1:1 + cols * rows]]
-cut(sheet, "green", "art/words", 512, [p[0] for p in pairs], cols=cols, rows=rows)
+cut(sheet, key, "art/words", 512, [p[0] for p in pairs], cols=cols, rows=rows)
 mp = "art/words/map.json"; m = json.load(open(mp, encoding="utf-8")) if os.path.exists(mp) else {}
 for fid, word in pairs: m[word] = fid + ".webp"
 json.dump(m, open(mp, "w", encoding="utf-8"), ensure_ascii=False)

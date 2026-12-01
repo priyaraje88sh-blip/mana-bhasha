@@ -18,6 +18,9 @@ def cut(path, keyname, outdir, maxside, names, thr_hard=70, thr_soft=140, cols=2
         if keyname == "green":   # owls contain no green: also remove enclosed green pockets (e.g. inside the tassel loop)
             dom = c[..., 1] - np.maximum(c[..., 0], c[..., 2])
             a = np.minimum(a, np.clip(1 - (dom - 30) / 60, 0, 1))
+        if keyname == "magenta":   # sheets on magenta contain no magenta: remove enclosed pockets (e.g. between feet)
+            mg = np.minimum(c[..., 0], c[..., 2]) - c[..., 1]
+            a = np.minimum(a, np.clip(1 - (mg - 110) / 60, 0, 1))
         l2, n2 = ndi.label(a > 0.5)
         if n2 > 1:
             keep = 1 + int(np.argmax(ndi.sum(a > 0.5, l2, range(1, n2 + 1))))
