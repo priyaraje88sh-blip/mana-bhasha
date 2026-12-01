@@ -4,7 +4,7 @@ import sys, os, numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 KEYS = {"green": (0, 255, 0), "magenta": (255, 0, 255), "blue": (0, 0, 255)}
-def cut(path, keyname, outdir, maxside, names, thr_hard=70, thr_soft=140, cols=2, rows=2):
+def cut(path, keyname, outdir, maxside, names, thr_hard=70, thr_soft=140, cols=2, rows=2, multi=False):
     key = KEYS[keyname]; im = Image.open(path).convert("RGB"); W, H = im.size
     arr = np.asarray(im).astype(np.float32); os.makedirs(outdir, exist_ok=True)
     for q, name in enumerate(names):
@@ -23,8 +23,15 @@ def cut(path, keyname, outdir, maxside, names, thr_hard=70, thr_soft=140, cols=2
             a = np.minimum(a, np.clip(1 - (mg - 110) / 60, 0, 1))
         l2, n2 = ndi.label(a > 0.5)
         if n2 > 1:
-            keep = 1 + int(np.argmax(ndi.sum(a > 0.5, l2, range(1, n2 + 1))))
-            a = np.where(ndi.binary_dilation(l2 == keep, iterations=6), a, 0)
+            sizes = ndi.sum(a > 0.5, l2, range(1, n2 + 1))
+            if multi:   # groups (e.g. 4 cupcakes): keep every sizeable piece
+                keepm = np.zeros(a.shape, bool)
+                for ci, sz in enumerate(sizes, 1):
+                    if sz > 0.03 * sizes.max(): keepm |= ndi.binary_dilation(l2 == ci, iterations=6)
+                a = np.where(keepm, a, 0)
+            else:
+                keep = 1 + int(np.argmax(sizes))
+                a = np.where(ndi.binary_dilation(l2 == keep, iterations=6), a, 0)
         a = ndi.gaussian_filter(ndi.minimum_filter(a, size=3), 0.6)   # shave the 1-px chroma fringe
         rgb = c.copy(); soft = a < 1
         if keyname == "green":

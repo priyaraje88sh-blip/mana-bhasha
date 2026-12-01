@@ -273,7 +273,7 @@ function pagesFor(l) {
       ...row.map(r => ({ b: r.t, say: r.t, h: `<div class="ltr"><div class="rays"></div><div class="big te">${r.t}</div></div><div class="say">${l.base} + "${r.s}"</div>${audioBtn(r.t)}` }))];
   }
   if (l.type === "words") return l.items.map(it => ({ b: it.t, say: it.t,
-    h: `${wpic(it.t, it.pic, "font-size:84px")}<div class="mid te">${it.t}</div>${trLine(it.t)}<div class="en">${esc(it.en)}</div>${it.note ? `<div class="note te">${it.note}</div>` : ""}${audioBtn(it.t)}` }));
+    h: `${wpic(it.k || it.t, it.pic, "font-size:84px")}<div class="mid te">${it.t}</div>${trLine(it.t)}<div class="en">${esc(it.en)}</div>${it.note ? `<div class="note te">${it.note}</div>` : ""}${audioBtn(it.t)}` }));
   if (l.type === "sentences" || l.type === "story") return l.items.map(it => ({ b: it.t, say: it.t,
     h: `<div class="pic wig">${l.type === "story" ? "🦜" : "💬"}</div><div class="sent te">${it.t}</div>${trLine(it.t)}<div class="en">${esc(it.en)}</div>${it.note ? `<div class="note te">${it.note}</div>` : ""}${audioBtn(it.t)}` }));
   if (l.type === "poem") return [
@@ -350,7 +350,7 @@ function qPool(w, onlyLesson) {
         say: it.w ? it.t + ". " + it.w : it.t, pq: art ? PHRASES.q_letter : PHRASES.q_sound, stim: art ? null : it.t });
     });
     if (l.type === "gunintham") gunintham(l.base).slice(0, 14).forEach(r => out.push({ ans: r.t, prompt: `Which one is ${l.base} + "${r.s}"?`, art: false, kind: "listen", show: qlisten(), pool: gunintham(l.base).map(x => x.t), say: r.t, pq: PHRASES.q_sound, stim: r.t }));
-    if (l.type === "words") l.items.forEach(it => out.push({ ans: it.t, prompt: WMAP[it.t] ? "Which word is this?" : "Which word means this?", art: !!WMAP[it.t], show: WMAP[it.t] ? qpic(it.t) : qbig(`“${esc(it.en)}”`), pool: l.items.map(x => x.t), small: true, say: it.t, pq: PHRASES.q_word }));
+    if (l.type === "words") l.items.forEach(it => out.push({ ans: it.t, prompt: WMAP[it.k || it.t] ? "Which word is this?" : "Which word means this?", art: !!WMAP[it.k || it.t], show: WMAP[it.k || it.t] ? qpic(it.k || it.t) : qbig(`“${esc(it.en)}”`), pool: l.items.map(x => x.t), small: true, say: it.t, pq: PHRASES.q_word }));
     if (l.type === "sentences" || l.type === "story") l.items.forEach(it => out.push({ ans: it.t, prompt: "Which one means:", show: `<div class="word" style="font-size:24px">"${esc(it.en)}"</div>`, pool: l.items.map(x => x.t), small: true, two: true, say: it.t, pq: PHRASES.q_mean }));
     if (l.type === "poem") out.push({ ans: l.lines[1], prompt: "What comes next?", show: `<div class="te" style="font-size:20px;font-weight:700">${l.lines[0]}</div>`, pool: w.lessons.filter(x => x.type === "poem").flatMap(x => x.lines.slice(1)), small: true, two: true, pq: PHRASES.q_next });
     if (l.type === "trace") l.items.forEach(t => out.push({ ans: t, prompt: "Find this letter", art: false, kind: "listen", show: qlisten(), pool: l.items, say: t, pq: PHRASES.q_find, stim: t }));

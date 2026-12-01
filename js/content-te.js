@@ -173,7 +173,7 @@ const TE = {
         { id: "p5", title: "అంకెలు · Numbers", type: "words", items: [
           { t: "ఒకటి", en: "One · 1", pic: "1️⃣" }, { t: "రెండు", en: "Two · 2", pic: "2️⃣" },
           { t: "మూడు", en: "Three · 3", pic: "3️⃣" }, { t: "నాలుగు", en: "Four · 4", pic: "4️⃣" },
-          { t: "ఐదు", en: "Five · 5", pic: "5️⃣" }, { t: "ఆరు", en: "Six · 6", pic: "6️⃣" },
+          { t: "ఐదు", k: "ఐదు-నక్షత్రాలు", en: "Five · 5", pic: "5️⃣" }, { t: "ఆరు", en: "Six · 6", pic: "6️⃣" },
           { t: "ఏడు", en: "Seven · 7", pic: "7️⃣" }, { t: "ఎనిమిది", en: "Eight · 8", pic: "8️⃣" },
           { t: "తొమ్మిది", en: "Nine · 9", pic: "9️⃣" }, { t: "పది", en: "Ten · 10", pic: "🔟" },
         ]},
