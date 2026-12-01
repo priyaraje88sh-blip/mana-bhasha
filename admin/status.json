@@ -74,11 +74,6 @@
    "n": "Next after welcome v1"
   },
   {
-   "t": "Teacher Amma outfit variety (different sarees, white churidar with flowers, hairstyles) per scene",
-   "s": "todo",
-   "n": "ChatGPT sheets: outfit sets"
-  },
-  {
    "t": "Welcome: all-worlds animated showcase + Amma's namaste speech (Masters-degree promise, AI teacher at the end)",
    "s": "todo",
    "n": "Design after backgrounds"
@@ -86,6 +81,16 @@
   {
    "t": "Home/welcome backdrop: sunrise meadow (done); Vowels world keeps waterfall scene",
    "s": "done"
+  },
+  {
+   "t": "Teacher Amma 7 outfits (saree, churidar, half-saree...) changing per world",
+   "s": "done",
+   "n": "outfits have no talking mouth frames yet (only the purple saree lip-syncs)"
+  },
+  {
+   "t": "World backgrounds: 2 of 11 (Vowels waterfall, Consonants gurukulam)",
+   "s": "wait",
+   "n": "Next: Guninthalu crystal garden"
   },
   {
    "t": "Clear-sky header + bottom stats bar",

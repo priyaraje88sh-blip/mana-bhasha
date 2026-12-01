@@ -677,3 +677,8 @@ canvas.cert{border-radius:16px;border:3px solid var(--gold);box-shadow:0 8px 0 #
 .wprog i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#fff2a8,#ffb300);transition:width .6s}
 .wprog span{position:relative;display:block;text-align:center;font-size:12px;font-weight:800;line-height:20px;color:#fff;text-shadow:0 1px 2px #000a}
 body::before{background-image:var(--bgimg,url(../art/bg/bg_main.webp))!important;transition:opacity .4s}
+.teach[data-nolip].talk{animation:teachtalk .5s ease-in-out infinite alternate}@keyframes teachtalk{to{transform:rotate(-1.6deg) translateY(-3px)}}
+/* gunintham grid + long dot rows fit the board */
+.lstage .grid4{gap:3px;margin-top:2px}.lstage .grid4 .cell{font-size:clamp(15px,4.6vw,19px)!important;padding:2px 0!important;border-radius:9px}
+.lstage .page .mid.te{font-size:clamp(20px,6vw,26px)!important}
+.dots{max-width:70%;gap:4px}.dots i{width:8px;height:8px}

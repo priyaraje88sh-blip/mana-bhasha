@@ -66,7 +66,7 @@ function setTalk(on) {
   document.body.classList.toggle("speaking", !!on);
   document.querySelectorAll("[data-talk]").forEach(el => el.classList.toggle("talk", on));
   clearInterval(lipT);   // lip-sync: alternate the two talking owl frames while speaking
-  const owls = [...document.querySelectorAll("img[data-talk]")].filter(o => o.tagName === "IMG");
+  const owls = [...document.querySelectorAll("img[data-talk]")].filter(o => o.tagName === "IMG" && !o.hasAttribute("data-nolip"));
   owls.forEach(o => { if (!o.dataset.src0) o.dataset.src0 = o.getAttribute("src"); });
   if (!on) { owls.forEach(o => o.src = o.dataset.src0); return; }
   let k = 0; lipT = setInterval(() => { k ^= 1; owls.forEach(o => o.src = `art/${o.dataset.lip === "teacher" ? "teacher" : "mascot"}/${k ? "speak_b" : "speak_a"}.webp`); }, 170);
@@ -230,7 +230,7 @@ function welcome() {
       <div class="wl2">${esc(line)}</div>
       <div class="wl3">Next: <b class="te">${nextW.te}</b> · ${esc(nextL.title.replace(/^.*·\s*/, ""))}</div>
       <div class="wl4">${adult() ? "15 minutes a day builds real fluency." : "Parents: 10 minutes a day is enough!"}</div></div>
-      <img class="teach wteach" id="wt" data-talk data-lip="teacher" src="art/teacher/idle.webp" alt=""></div>
+      ${teachTag(outfitFor(new Date().getDate() % 7), "wt", "wteach")}</div>
     <div class="row"><button class="btn go big" id="wgo">${done ? "Continue ▶" : "Start ▶"}</button></div>`;
   const my = tok, ring = $("#ring"), rp = $("#rp"); let t0 = null;
   const step = ts => { if (my !== tok) return; t0 = t0 || ts; const k = Math.min(1, (ts - t0) / 1400), e = 1 - Math.pow(1 - k, 3); const v = Math.round(pct * e);
@@ -327,7 +327,7 @@ function lesson(wid, lid) {
   if (l.type === "trace") return trace(w, l);
   const pages = pagesFor(l); let i = 0;
   app.innerHTML = `<div class="lstage"><div class="bdwrap"><img class="bdimg" src="art/bg/board.webp" alt="" decoding="async"><div class="book" id="book"></div><img class="perchowl owl ch" data-talk data-lip="mascot" src="art/mascot/wave.webp" alt=""></div>
-      <img class="teach" id="teach" data-talk data-lip="teacher" src="art/teacher/idle.webp" alt=""><div class="spk" id="spk"></div></div><div class="bubble te" id="bub" hidden></div>
+      ${teachTag(outfitFor(w.id), "teach")}<div class="spk" id="spk"></div></div><div class="bubble te" id="bub" hidden></div>
     <div class="navrow"><button class="btn" id="prev" data-q>←</button><div class="dots" id="dots"></div><button class="btn go" id="next" data-q>→</button></div>
     <div class="gtip">💡 ${adult() ? "Repeat each one aloud 3 times." : "Listen first, then say it back together."}</div>`;
   const book = $("#book");
@@ -375,6 +375,9 @@ function lesson(wid, lid) {
 // Questions from a lesson (or the whole world for the test)
 const qlisten = () => `<div class="qlisten">${SPK}</div><div class="say">Listen, then tap the answer</div>`;
 const qbig = t => `<div class="qbig">${t}</div>`;
+const OUTFITS = ["idle", "o1", "o2", "o3", "o4", "o5", "o6"];   // idle = purple saree (talking frames exist)
+const outfitFor = key => { const i = typeof key === "number" ? key : Math.max(0, C.worlds.findIndex(w => w.id === key)); return OUTFITS[i % OUTFITS.length]; };
+const teachTag = (outfit, id, cls) => `<img class="teach ${cls || ""}" id="${id}" data-talk data-lip="teacher" ${outfit === "idle" ? "" : "data-nolip"} data-outfit="${outfit}" src="art/teacher/${outfit}.webp" alt="">`;
 const qpic = word => `<div class="qpic"><img src="art/words/${WMAP[word]}" alt="" decoding="async"></div>`;
 function qPool(w, onlyLesson) {
   const out = [];
@@ -411,7 +414,7 @@ function exam(wid, onlyLesson) {
     const opts = shuffle([q.ans, ...wrongs]);
     app.innerHTML = `<div class="lstage qs"><div class="bdwrap"><img class="bdimg" src="art/bg/board.webp" alt="" decoding="async"><div class="book"><div class="page qpage"><div class="qprompt">${k + 1}/${qs.length} · ${q.prompt}</div>${q.show}</div><div class="qseg" aria-label="Progress">${qs.map((_, i) => `<i class="${i < k ? "on" : i === k ? "cur" : ""}"></i>`).join("")}<img src="art/ui/star_gold.webp" alt=""></div><div class="combo" id="combo"></div></div>
         <img class="perchowl owl ch" id="qowl" data-talk data-lip="mascot" src="art/mascot/happy.webp" alt=""></div>
-        <img class="teach" id="qteach" data-talk data-lip="teacher" src="art/teacher/idle.webp" alt=""><div class="spk"><button class="audio" id="qplay" data-q aria-label="Listen / stop">${SPK}</button></div></div>
+        ${teachTag(outfitFor(w.id), "qteach")}<div class="spk"><button class="audio" id="qplay" data-q aria-label="Listen / stop">${SPK}</button></div></div>
       <div class="choices ${q.two ? "two" : ""}">${opts.map(o => `<button class="choice te ${q.small ? "small" : ""}" data-o="${esc(o)}" data-q>${o}</button>`).join("")}</div>
       <div class="cheer" id="cheer"></div>`;
     wireAudio(app);
@@ -420,7 +423,7 @@ function exam(wid, onlyLesson) {
     $("#qplay").onclick = () => { FX.pop(); if (document.body.classList.contains("speaking")) stopSpeech(); else playQ(); };
     setTimeout(() => { if (myq === tok) playQ(); }, 500);
     const pose = (el, f) => { if (el) { el.src = f; el.dataset.src0 = f; } };
-    const mood = e => { const o = { cheer: "celebrate", oops: "encourage" }[e] || "happy"; pose($("#qowl"), `art/mascot/${o}.webp`); pose($("#qteach"), `art/teacher/${e === "cheer" ? "happy" : "idle"}.webp`); setTimeout(() => { pose($("#qowl"), "art/mascot/happy.webp"); pose($("#qteach"), "art/teacher/idle.webp"); }, 1400); };
+    const mood = e => { const o = { cheer: "celebrate", oops: "encourage" }[e] || "happy"; pose($("#qowl"), `art/mascot/${o}.webp`); if (!$("#qteach").dataset.nolip) pose($("#qteach"), `art/teacher/${e === "cheer" ? "happy" : "idle"}.webp`); setTimeout(() => { pose($("#qowl"), "art/mascot/happy.webp"); if (!$("#qteach").dataset.nolip) pose($("#qteach"), "art/teacher/idle.webp"); }, 1400); };
     let tried = false;
     let lockUntil = 0;
     app.querySelectorAll(".choice").forEach(b => b.onclick = () => {
