@@ -297,6 +297,7 @@ function lesson(wid, lid) {
   const book = $("#book");
   function show(dir) {
     const my = ++tok;
+    book.querySelectorAll(".page").forEach((x, ix, all) => { if (ix < all.length - 1) x.remove(); });
     const old = book.querySelector(".page");
     const p = document.createElement("div"); p.className = "page" + (dir ? (dir > 0 ? " in-next" : " in-prev") : "");
     p.innerHTML = pages[i].h + `<span class="pg-no">${i + 1} / ${pages.length}</span>`;
@@ -313,8 +314,10 @@ function lesson(wid, lid) {
       if (pages[i].poem && player) { const pl = player; pl.ontimeupdate = () => { const ls = document.querySelectorAll(".poem div"); if (!ls.length || !pl.duration) return; const idx = Math.min(ls.length - 1, Math.floor(pl.currentTime / pl.duration * ls.length)); ls.forEach((d, k) => d.classList.toggle("hl", k === idx)); }; }
     }, dir ? 420 : 700);
   }
-  const next = () => { if (i < pages.length - 1) { i++; show(1); } else finish(); };
-  const prev = () => { if (i > 0) { i--; show(-1); } };
+  let busyUntil = 0;
+  const free = () => { const t = Date.now(); if (t < busyUntil) return false; busyUntil = t + 620; return true; };
+  const next = () => { if (!free()) return; if (i < pages.length - 1) { i++; show(1); } else finish(); };
+  const prev = () => { if (!free()) return; if (i > 0) { i--; show(-1); } };
   $("#next").onclick = next; $("#prev").onclick = prev;
   let x0 = null;
   book.onpointerdown = e => x0 = e.clientX;
@@ -383,7 +386,9 @@ function exam(wid, onlyLesson) {
     const pose = (el, f) => { if (el) { el.src = f; el.dataset.src0 = f; } };
     const mood = e => { const o = { cheer: "celebrate", oops: "encourage" }[e] || "happy"; pose($("#qowl"), `art/mascot/${o}.webp`); pose($("#qteach"), `art/teacher/${e === "cheer" ? "happy" : "idle"}.webp`); setTimeout(() => { pose($("#qowl"), "art/mascot/happy.webp"); pose($("#qteach"), "art/teacher/idle.webp"); }, 1400); };
     let tried = false;
+    let lockUntil = 0;
     app.querySelectorAll(".choice").forEach(b => b.onclick = () => {
+      if (Date.now() < lockUntil) return; lockUntil = Date.now() + 450;
       FX.unlock();
       if (b.dataset.o === q.ans) {
         b.classList.add("right"); const r = b.getBoundingClientRect();

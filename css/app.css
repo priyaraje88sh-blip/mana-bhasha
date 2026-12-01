@@ -638,3 +638,20 @@ main>h2,.result h2{font-size:clamp(26px,7.6vw,32px);background:linear-gradient(9
 .plan-note,.plans-note{background:#2a0f5ccc;color:#fff}
 canvas.cert{border-radius:16px;border:3px solid var(--gold);box-shadow:0 8px 0 #b88a1d,0 14px 24px #1b0a4a66}
 .node .t2{display:inline-block;padding:3px 12px;border-radius:12px;background:#2a0f5ccc;color:#ffe27a!important;font-weight:700;font-size:12.5px;border:1.5px solid #ffffff44;text-shadow:none!important;opacity:1!important}
+
+/* ===== test screen: smaller picture, slim progress track at the very bottom of the board ===== */
+.qpic img{height:clamp(84px,25vw,112px)!important;max-width:70%!important}
+.qs .qpage{padding:6px 8px 26px!important;justify-content:center!important}
+.lstage .qprompt{font-size:11.5px!important}
+.lstage .book .qseg{left:12%;right:12%;bottom:5px;padding:3px 7px;gap:3px;border-radius:12px;border-width:1.5px;box-shadow:0 2px 0 #b88a1d}
+.lstage .book .qseg i{height:6px}
+.lstage .book .qseg img{width:15px;height:15px}
+.lstage .book .combo{top:2px;font-size:12px}
+
+/* ===== transparent (glass) widgets ===== */
+.bubble,.tip,.install,.lesson,.btn:not(.go),.qcard,.adm,.plan{background:linear-gradient(135deg,#ffffffc9,#fff6dca3)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:2px solid #ffffffaa!important;box-shadow:0 6px 18px #1b0a4a55,inset 0 1px 0 #fff!important}
+.lesson.exam{background:linear-gradient(135deg,#fff3b8dd,#ffd25aa8)!important}
+.lesson .n{border:2px solid #ffffffcc}
+.choice{background:linear-gradient(135deg,#ffffffd9,#fff3c9b5)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:3px solid #ffffffcc!important}
+.node .t1{background:linear-gradient(135deg,#ffffffc9,#fff6dca3)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:2px solid #ffffffaa!important}
+.gtip{background:linear-gradient(135deg,#ffe97cc2,#ffd23fa0)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
