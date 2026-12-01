@@ -224,7 +224,7 @@ function admin() {
 function home() { return welcome(); }
 function welcome() {
   const all = C.worlds.reduce((s, w) => s + w.lessons.length, 0), done = Object.keys(S.done).length;
-  const pct = all ? Math.round(100 * done / all) : 0, tests = Object.keys(S.exams).length;
+  const pct = all ? Math.min(99, Math.round(100 * done / all)) : 0, tests = Object.keys(S.exams).length;
   const nextW = C.worlds.find(w => !S.exams[w.id] && unlocked(w)) || C.worlds[0];
   const nextL = nextW.lessons.find(l => !S.done[l.id]) || nextW.lessons[0];
   const left = all - done;
@@ -233,30 +233,30 @@ function welcome() {
     "I came to teach you Telugu, step by step.",
     adult() ? "Grown-ups can learn too, from the first letter onward." : "Children and grown-ups can all learn here.",
     "From your very first letter to a Master's level of Telugu.",
-    done ? `${done} of ${all} lessons done, ${left} to go!` : `${all} lessons in ${C.worlds.length} worlds are waiting!`
+    done ? `${done} lessons so far, there is always more to learn!` : `${all} lessons in ${C.worlds.length} worlds are waiting!`
   ];
   // island badge anchors (x, y in the 1024x1536 artwork), in the same order as the worlds
-  const AN = [[195, 395], [405, 340], [645, 335], [865, 390], [140, 620], [875, 625], [140, 875], [880, 880], [160, 1115], [850, 1360], [200, 1365]];
+  const AN = [[195, 215, 395], [410, 145, 345], [648, 140, 345], [868, 220, 395], [140, 400, 625], [880, 400, 630], [141, 645, 885], [885, 640, 885], [160, 900, 1120], [848, 1075, 1365], [200, 1110, 1370]];   // island: centre x, top y, bottom y in the 1024x1536 artwork
   const badges = C.worlds.map((w, k) => { const p = worldProgress(w), lock = !unlocked(w) && !p.d, full = p.pct >= 100;
     return `<button class="ibadge ${full ? "full" : p.d ? "part" : "new"} ${lock ? "lock" : ""}" data-w="${w.id}" data-ax="${AN[k][0]}" data-ay="${AN[k][1]}" style="--p:${p.pct};--c:${w.color}" aria-label="${esc(w.en)}"><span>${full ? "✓" : k + 1}</span></button>`; }).join("");
   const badges2 = C.worlds.map((w, k) => { const p = worldProgress(w), lock = !unlocked(w) && !p.d, full = p.pct >= 100;
-    const x = (AN[k][0] / 10.24).toFixed(2), y = (AN[k][1] / 15.36).toFixed(2);
-    return `<button class="ibadge ${full ? "full" : p.d ? "part" : "new"} ${lock ? "lock" : ""}" data-w="${w.id}" style="left:${x}%;top:${y}%;--p:${p.pct};--c:${w.color}" aria-label="${esc(w.en)}"><span>${full ? "✓" : k + 1}</span><em class="ilab">${p.d}/${p.n}${S.exams[w.id] ? " ★" : ""}</em></button>`; }).join("");
+    const x = (AN[k][0] / 10.24).toFixed(2), y = ((AN[k][1] + 34) / 15.36).toFixed(2), ly = 40;
+    return `<button class="ibadge ${full ? "full" : p.d ? "part" : "new"} ${lock ? "lock" : ""}" data-w="${w.id}" style="left:${x}%;top:${y}%;--p:${p.pct};--c:${w.color};--ly:${ly}" aria-label="${esc(w.en)}"><span>${k + 1}</span>${full ? '<i class="pip">★</i>' : ""}<em class="ilab">${p.d}/${p.n}${S.exams[w.id] ? " ★" : ""}</em></button>`; }).join("");
   const amma = (() => { const o = outfitFor(1); return teachTag(o, "wt", "wamma").replace(`art/teacher/${o}.webp`, `art/teacher/${o}_namaste.webp`).replace('data-dir="R"', 'data-dir="N"'); })();
   app.innerHTML = `<div class="wscene" id="wsc"><div class="wfit" id="wfit"><img class="wbgi" src="art/bg/bg_welcome.webp" alt="" decoding="async">${badges2}
       <div class="wammabox">${amma}</div>
       <div class="wcap" id="wcap">${esc(caps[0])}</div></div>
     <div class="wstart"><div class="wsum"><b id="rp">0%</b> · ${done} / ${all} lessons · ${tests} / ${C.worlds.length} tests</div>
       <span class="nxt big"><img class="frog" src="art/words/w017.webp" alt="" aria-hidden="true"><button class="btn go big" id="wgo">${done ? "Continue ▶" : "Start ▶"}</button></span>
-      <div class="wlinks"><button data-plans>⭐ Unlock</button><button data-road>🗺️ Path</button><button data-parent>Parents</button><button data-about>About</button><button data-cert>🎓</button></div>
+      <div class="wlinks"><button data-plans>⭐ Unlock</button><button data-road>🗺️ Path</button><button data-parent>Parents</button><button data-about>About</button></div>
       <p class="wlegal"><a href="legal/pricing.html">Pricing</a> · <a href="legal/terms.html">Terms</a> · <a href="legal/privacy.html">Privacy</a> · <a href="legal/refund.html">Refunds</a> · <a href="legal/shipping.html">Delivery</a> · <a href="legal/contact.html">Contact</a></p></div></div>`;
   const fit = () => { const sc = $("#wsc"); if (!sc) return; const W = sc.clientWidth, H = sc.clientHeight, s = Math.max(W / 1024, .84 * H / 1536);
-    const f = $("#wfit"); f.style.width = 1024 * s + "px"; f.style.height = 1536 * s + "px"; f.style.left = (W - 1024 * s) / 2 + "px"; f.style.top = "0px"; };
+    const f = $("#wfit"); f.style.setProperty("--s", s); f.style.width = 1024 * s + "px"; f.style.height = 1536 * s + "px"; f.style.left = (W - 1024 * s) / 2 + "px"; f.style.top = "0px"; };
   fit(); addEventListener("resize", fit); if (window.ResizeObserver) new ResizeObserver(fit).observe($("#wsc"));
   whenSpoken(tok, frogReady, 2200); setTimeout(() => FX.chime(), 500);
   document.querySelectorAll(".wlinks [data-plans]").forEach(b => b.onclick = () => go("plans"));
   $(".wlinks [data-road]").onclick = () => go("roadmap"); $(".wlinks [data-parent]").onclick = () => go("parent");
-  $(".wlinks [data-about]").onclick = () => go("about"); $(".wlinks [data-cert]").onclick = () => go("cert");
+  $(".wlinks [data-about]").onclick = () => go("about");
   const my = tok, rp = $("#rp"); let t0 = null;
   const step = ts => { if (my !== tok) return; t0 = t0 || ts; const k = Math.min(1, (ts - t0) / 1400), e = 1 - Math.pow(1 - k, 3); const v = Math.round(pct * e);
     rp.textContent = v + "%"; if (k < 1) requestAnimationFrame(step); };
@@ -531,7 +531,7 @@ function roadmap() {
     return { tag: passed === st.worlds.length ? "Completed ✓" : "Available now", pct: Math.round(100 * passed / st.worlds.length), cls: passed === st.worlds.length ? "done" : "now" };
   };
   app.innerHTML = `<h2>Your path to fluent Telugu</h2>
-    ${guide("Follow the path one stage at a time. 15 minutes a day is enough. Every stage ends with a test, and you earn a certificate at the end. 🎓", "happy")}
+    ${guide("Follow the path one stage at a time. 15 minutes a day is enough. Every stage has a test, and Teacher Amma keeps guiding you further. 🌟", "happy")}
     <div class="road">${ROADMAP.map(st => { const x = stageStatus(st); return `<div class="stage ${x.cls}">
       <div class="sn">${st.icon}</div>
       <div class="sb"><div class="st1"><span class="te">${st.n}. ${st.te}</span> · ${st.en}</div>
@@ -567,10 +567,10 @@ function plans() {
     $("#home2").onclick = () => go(""); return;
   }
   const m = money[curr];
-  app.innerHTML = `${guide("Unlock every world — from your first letter to professional Telugu — with all tests and the certificate! 🎓", "cheer")}
+  app.innerHTML = `${guide("Unlock every world — from your first letter to professional Telugu — with every test and Teacher Amma by your side! 🌟", "cheer")}
     <div class="plans">
       <div class="plan best"><span class="ribbon">BEST VALUE</span><div class="price">${m.year} <small>/ year · family</small></div>
-        <ul><li>Every world, test and the certificate</li><li>Every child and grown-up in your home</li><li>Teacher voice, songs, games, works offline</li><li>New lessons added all year</li><li>7-day full refund, no questions</li></ul>
+        <ul><li>Every world and test, with Teacher Amma guiding you</li><li>Every child and grown-up in your home</li><li>Teacher voice, songs, games, works offline</li><li>New lessons added all year</li><li>7-day full refund, no questions</li></ul>
         <div class="row"><button class="btn go big" data-buy="year" ${PAY.enabled ? "" : "disabled"}>Choose yearly</button></div></div>
       <div class="plan"><div class="price">${m.month} <small>/ month</small></div><ul><li>Everything, month to month</li><li>Cancel any time</li></ul>
         <div class="row"><button class="btn" data-buy="month" ${PAY.enabled ? "" : "disabled"}>Choose monthly</button></div></div>
@@ -600,8 +600,14 @@ function thanks() {
 }
 
 function cert() {
-  const all = C.worlds.every(w => S.exams[w.id]);
-  if (!all && !PREVIEW) {
+  if (!PREVIEW) {   // locked: certificates come only from Teacher Amma's final check (not built yet)
+    app.innerHTML = `${guide("Your certificate comes at the very end of the journey, when Teacher Amma herself checks your Telugu. Keep learning, there is always more! 🌟", "happy")}
+      <div class="row"><button class="btn go big" id="cgo">Keep learning ▶</button></div>`;
+    $("#cgo").onclick = () => go("");
+    return;
+  }
+  const all = true;
+  if (!all) {
     const n = Object.keys(S.exams).length;
     app.innerHTML = `${guide(`Pass all ${C.worlds.length} world tests to get your certificate! You have passed <b>${n}</b>. 🏅`, "think")}
       <div class="lessons">${C.worlds.map(w => `<div class="lesson"><span class="n" style="background:${S.exams[w.id] ? "#2bb673" : "#bbb"}">${S.exams[w.id] ? "🏅" : "·"}</span><span class="lt te">${w.te}</span></div>`).join("")}</div>`;

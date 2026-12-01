@@ -37,11 +37,11 @@ PAGES = {
 <p>Prices are in US dollars and may change; the price you see at checkout is the price you pay.</p>"""),
 "terms": ("Terms and Conditions", """
 <p>Welcome to Mana Bhasha (“we”, “us”), a website and app operated by <b>{legal_name}</b>, India, that helps children and adults learn Indian languages at home. By using mana-bhasha.pages.dev (the “Service”) you agree to these terms.</p>
-<h2>1. The Service</h2><p>The first learning world is free. The full course (all worlds, tests and certificate) needs a paid subscription (monthly or yearly), priced in US dollars as shown on the Plans page at the time of purchase.</p>
+<h2>1. The Service</h2><p>The first learning world is free. The full course (all worlds and tests) needs a paid subscription (monthly or yearly), priced in US dollars as shown on the Plans page at the time of purchase.</p>
 <h2>2. Who can buy</h2><p>Purchases must be made by a parent, guardian or adult. Children use the Service under the supervision of a parent or guardian.</p>
 <h2>3. Subscriptions and payment</h2><p>Payments are processed securely by Razorpay. We never see or store your card details. Subscriptions renew at the end of each period until cancelled. You can cancel any time (see Refund &amp; Cancellation Policy); access continues until the end of the period you paid for.</p>
 <h2>4. Our content</h2><p>All lessons, artwork, audio and text are owned by or licensed to us. You may use them for personal, non-commercial learning. Do not copy, resell or redistribute them. Third-party components are credited in the app (About page).</p>
-<h2>5. Certificates</h2><p>The certificate is a Mana Bhasha course certificate. It is not a school, board or university qualification or credit.</p>
+<h2>5. Certificates</h2><p>Any certificate we issue is a Mana Bhasha course certificate. It is not a school, board or university qualification or credit.</p>
 <h2>6. Accuracy and availability</h2><p>We work hard to make every letter, word, pronunciation and translation correct, but language learning content may contain mistakes. Please tell us at {email} and we will fix them. The Service is provided “as is”; we do not guarantee uninterrupted access.</p>
 <h2>7. Limitation of liability</h2><p>To the extent permitted by law, our total liability to you is limited to the amount you paid us in the 12 months before the claim.</p>
 <h2>8. Changes</h2><p>We may update these terms or the Service. Material changes will be posted on this page.</p>
