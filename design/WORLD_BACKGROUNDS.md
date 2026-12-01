@@ -5,7 +5,7 @@ Files: art/bg/world_<id>.webp  then set ART.WBG.<id> = true in js/art.js (I do i
 |---|---|---|
 | 1 | achulu | Dawn: golden sunrise meadow under a giant banyan tree |
 | 2 | hallulu | Gurukulam courtyard: thatched huts, lake, peacocks-free calm |
-| 3 | gunintalu | Magical crystal garden: glowing emerald crystals and waterfall |
+| 3 | gunintalu | DONE: village evening, banyan-tree school, golden hour (crystal cave rejected: too spooky) |
 | 4 | vattulu | Ancient stone temple garden, twin pillars, violet dusk |
 | 5 | padalu | Festive village market street, colourful stalls and bunting |
 | 6 | matalu | Family courtyard: muggu rangoli, tulsi plant, veranda |
