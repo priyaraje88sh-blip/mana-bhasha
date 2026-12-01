@@ -676,3 +676,4 @@ canvas.cert{border-radius:16px;border:3px solid var(--gold);box-shadow:0 8px 0 #
 .wprog{position:relative;height:24px;margin:8px 6px 10px;border-radius:14px;background:#2a0f5ccc;border:2px solid var(--gold);overflow:hidden;box-shadow:0 3px 0 #b88a1d}
 .wprog i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#fff2a8,#ffb300);transition:width .6s}
 .wprog span{position:relative;display:block;text-align:center;font-size:12px;font-weight:800;line-height:20px;color:#fff;text-shadow:0 1px 2px #000a}
+body::before{background-image:var(--bgimg,url(../art/bg/bg_main.webp))!important;transition:opacity .4s}
