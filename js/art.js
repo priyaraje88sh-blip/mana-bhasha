@@ -5,7 +5,7 @@ const ART = {
   // Premium owl mascot (art/mascot/mascot_<pose>.webp). Poses listed in OWL are used when the file exists; others fall back to idle.
   OWL: { idle: 1, wave: 1, happy: 1, celebrate: 1, think: 1, encourage: 1, sad: 1, speak_a: 1, speak_b: 1 },
   // islands that have premium artwork: gem centre as % of the image (x,y) so the Telugu letter sits on the gem
-  WBG: { hallulu: true, gunintalu: true, patalu: true, jeevitam: true, vattulu: true, padalu: true, matalu: true, vakyalu: true, chaduvu: true },   // world id -> true when art/bg/world_<id>.webp exists
+  WBG: { hallulu: true, gunintalu: true, patalu: true, jeevitam: true, vattulu: true, padalu: true, matalu: true, vakyalu: true, chaduvu: true, vruttiparam: true },   // world id -> true when art/bg/world_<id>.webp exists
   ISLE: { achulu: [50, 44], hallulu: [52, 36], gunintalu: [51, 28], vattulu: [50, 38], padalu: [56, 31], matalu: [50, 31], vakyalu: [52, 31], jeevitam: [51, 30], chaduvu: [53, 28], patalu: [50, 31], vruttiparam: [52, 41], cert: [49, 30] },
   chitti(e, cls) {
     const pose = { happy: "happy", wave: "wave", cheer: "celebrate", oops: "encourage", think: "think", sad: "sad" }[e || "happy"];
