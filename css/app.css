@@ -621,3 +621,19 @@ body::before{background-position:30% top!important}
 .lstage .page{justify-content:space-evenly!important}
 .lstage .big{margin:0!important}
 .lstage .pic.art img{height:clamp(76px,22.5vw,94px)!important}.lstage .big{font-size:clamp(24px,7vw,31px)!important}
+
+/* ===== world page: nothing hides behind the owl; colourful title ===== */
+.whead{justify-content:center;text-align:center;margin:2px 0 0}
+.whead .orb{display:none}
+.whead h2{font-size:clamp(28px,8.4vw,36px);background:linear-gradient(90deg,#ffe27a,#ff9ad5 45%,#9fe6ff);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;
+  filter:drop-shadow(0 2px 0 #2a0f5c) drop-shadow(0 0 10px #2a0f5c99);font-weight:800}
+.whead .muted{display:inline-block;margin-top:2px;padding:2px 12px;border-radius:14px;background:#2a0f5c99;color:#ffe27a!important;border:1.5px solid #ffffff55;font-weight:700;font-size:13px;opacity:1}
+.whead + .guide{margin-top:34px}
+
+/* ===== readability sweep: titles colourful, small notes on dark glass (nothing white-on-grass) ===== */
+main>h2,.result h2{font-size:clamp(26px,7.6vw,32px);background:linear-gradient(90deg,#ffe27a,#ff9ad5 55%,#9fe6ff);-webkit-background-clip:text;background-clip:text;color:transparent!important;
+  text-shadow:none!important;filter:drop-shadow(0 2px 0 #2a0f5c) drop-shadow(0 0 10px #2a0f5c99);font-weight:800;text-align:center}
+.foot{display:block;width:fit-content;max-width:92%;margin:14px auto 6px!important;padding:6px 14px;border-radius:16px;background:#2a0f5ccc;color:#fff!important;border:1.5px solid #ffffff44;font-size:12px;line-height:1.4;opacity:1!important;text-shadow:none!important}
+.foot a{color:#ffe27a!important;text-shadow:none!important}
+.plan-note,.plans-note{background:#2a0f5ccc;color:#fff}
+canvas.cert{border-radius:16px;border:3px solid var(--gold);box-shadow:0 8px 0 #b88a1d,0 14px 24px #1b0a4a66}

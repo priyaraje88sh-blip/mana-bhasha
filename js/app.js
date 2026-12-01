@@ -534,14 +534,17 @@ function cert() {
   const cv = $("#cv"), g = cv.getContext("2d");
   function paint() {
     const name = $("#nm").value.trim() || "Your name";
-    g.fillStyle = "#fffdf7"; g.fillRect(0, 0, 1400, 1000);
-    g.strokeStyle = "#ff7a59"; g.lineWidth = 18; g.strokeRect(30, 30, 1340, 940);
-    g.strokeStyle = "#f2a900"; g.lineWidth = 4; g.strokeRect(62, 62, 1276, 876);
-    g.textAlign = "center"; g.fillStyle = "#2b2140";
+    const bgG = g.createLinearGradient(0, 0, 0, 1000); bgG.addColorStop(0, "#fffdf2"); bgG.addColorStop(1, "#ffefc2");
+    g.fillStyle = bgG; g.fillRect(0, 0, 1400, 1000);
+    const rim = g.createLinearGradient(0, 0, 1400, 0); rim.addColorStop(0, "#4b1f8f"); rim.addColorStop(.5, "#8d5bea"); rim.addColorStop(1, "#4b1f8f");
+    g.strokeStyle = rim; g.lineWidth = 22; g.strokeRect(30, 30, 1340, 940);
+    g.strokeStyle = "#ffb800"; g.lineWidth = 6; g.strokeRect(66, 66, 1268, 868);
+    g.fillStyle = "#ffb800"; [[66, 66], [1334, 66], [66, 934], [1334, 934]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 16, 0, 7); g.fill(); });
+    g.textAlign = "center"; g.fillStyle = "#4b1f8f";
     g.font = "700 72px 'Noto Sans Telugu'"; g.fillText("మన భాష", 700, 180);
     g.font = "700 44px 'Noto Sans Telugu'"; g.fillText("Certificate of Completion · తెలుగు", 700, 260);
     g.font = "400 34px 'Noto Sans Telugu'"; g.fillText("This certifies that", 700, 360);
-    g.font = "700 80px 'Noto Sans Telugu'"; g.fillStyle = "#ff7a59"; g.fillText(name, 700, 470);
+    g.font = "700 80px 'Noto Sans Telugu'"; g.fillStyle = "#6a35c4"; g.fillText(name, 700, 470);
     g.fillStyle = "#2b2140"; g.font = "400 34px 'Noto Sans Telugu'";
     g.fillText(`completed all ${C.worlds.length} worlds of the Mana Bhasha Telugu course:`, 700, 560);
     g.font = "400 28px 'Noto Sans Telugu'";
@@ -558,11 +561,11 @@ function cert() {
 
 function about() {
   app.innerHTML = `<h2>About Mana Bhasha</h2>
-    <p>Mana Bhasha helps children and grown-ups living abroad learn their mother tongue at home. Telugu first — more Indian languages coming.</p>
+    <p class="foot" style="font-size:14px">Mana Bhasha helps children and grown-ups living abroad learn their mother tongue at home. Telugu first — more Indian languages coming.</p>
     ${installBanner()}
     <div class="row"><button class="btn" data-who>🔁 Switch learner (child / grown-up)</button></div>
     <p class="foot">Privacy: no account, no tracking, no child data. Progress is saved only in this browser.</p>
-    <p class="foot">Credits: Telugu voice made with Piper (trained on AI4Bharat IndicVoices-R, CC BY 4.0). Font: Noto Sans Telugu (SIL Open Font License). Chitti, Teacher Amma and all artwork and sounds: Mana Bhasha.</p>`;
+    <p class="foot">Credits: Teacher voice generated with Google Gemini text-to-speech (until it is ready, your phone's voice is used). Font: Noto Sans Telugu (SIL Open Font License). Characters and artwork: created for Mana Bhasha with AI image tools; sounds made in-app.</p>`;
   wireInstall();
   $("[data-who]").onclick = () => { S.who = null; save(); go(""); };
 }
