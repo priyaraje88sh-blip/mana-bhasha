@@ -231,7 +231,7 @@ function welcome() {
       <div class="wl3">Next: <b class="te">${nextW.te}</b> · ${esc(nextL.title.replace(/^.*·\s*/, ""))}</div>
       <div class="wl4">${adult() ? "15 minutes a day builds real fluency." : "Parents: 10 minutes a day is enough!"}</div></div>
       ${teachTag(outfitFor(new Date().getDate() % 7), "wt", "wteach")}</div>
-    <div class="row"><button class="btn go big" id="wgo">${done ? "Continue ▶" : "Start ▶"}</button></div>`;
+    <div class="row"><span class="nxt big"><img class="frog" src="art/words/w017.webp" alt="" aria-hidden="true"><button class="btn go big" id="wgo">${done ? "Continue ▶" : "Start ▶"}</button></span></div>`;
   const my = tok, ring = $("#ring"), rp = $("#rp"); let t0 = null;
   const step = ts => { if (my !== tok) return; t0 = t0 || ts; const k = Math.min(1, (ts - t0) / 1400), e = 1 - Math.pow(1 - k, 3); const v = Math.round(pct * e);
     ring.style.setProperty("--p", v); rp.textContent = v + "%"; if (k < 1) requestAnimationFrame(step); };
@@ -329,7 +329,7 @@ function lesson(wid, lid) {
   const tv = ((C.worlds.indexOf(w) + w.lessons.indexOf(l)) % 2) ? "tvr" : "tvl";   // tvl: Amma left of the board (pointer toward the board) · tr: Amma right, mirrored
   app.innerHTML = `<div class="lstage ${tv}"><div class="bdwrap"><img class="bdimg" src="art/bg/board.webp" alt="" decoding="async"><div class="book" id="book"></div><img class="perchowl owl ch" data-talk data-lip="mascot" src="art/mascot/wave.webp" alt=""></div>
       ${teachTag(outfitFor(w.id), "teach")}<div class="spk" id="spk"></div></div><div class="bubble te" id="bub" hidden></div>
-    <div class="navrow"><button class="btn" id="prev" data-q>←</button><div class="dots" id="dots"></div><button class="btn go" id="next" data-q>→</button></div>
+    <div class="navrow"><button class="btn" id="prev" data-q>←</button><div class="dots" id="dots"></div><span class="nxt"><img class="frog" src="art/words/w017.webp" alt="" aria-hidden="true"><button class="btn go" id="next" data-q>→</button></span></div>
     <div class="gtip">💡 ${adult() ? "Repeat each one aloud 3 times." : "Listen first, then say it back together."}</div>`;
   const book = $("#book");
   function show(dir) {
@@ -366,7 +366,7 @@ function lesson(wid, lid) {
     app.innerHTML = `<div class="result"><div class="big-ch">${ART.chitti("cheer")}</div>
       ${first ? '<img class="prize" src="art/ui/chest_open.webp" alt="">' : ""}
       <div class="bubble" style="display:inline-block;margin:6px 0">${adult() ? "Lesson complete! " + (first ? "+3 ⭐" : "") : "బాగుంది! Super! " + (first ? "You earned 3 stars! ⭐⭐⭐" : "")}</div>
-      <div class="row"><button class="btn go big" id="play">🎯 Play the game</button><button class="btn" id="back2">Back</button></div></div>`;
+      <div class="row"><span class="nxt big"><img class="frog" src="art/words/w017.webp" alt="" aria-hidden="true"><button class="btn go big" id="play">🎯 Play the game</button></span><button class="btn" id="back2">Back</button></div></div>`;
     $("#play").onclick = () => go(`exam/${w.id}/${l.id}`);
     $("#back2").onclick = () => go("world/" + w.id);
   }

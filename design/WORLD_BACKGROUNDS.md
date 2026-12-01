@@ -14,3 +14,5 @@ Files: art/bg/world_<id>.webp  then set ART.WBG.<id> = true in js/art.js (I do i
 | 9 | chaduvu | Bright classroom with big windows to a garden |
 | 10 | patalu | Moonlit lotus lake, veena on a rock, fireflies |
 | 11 | vruttiparam | Golden palace gardens, fountains, grand arches |
+
+## RULE (owner, 2 Dec): SIMPLE foreground. From background 4 onward: NO pots, NO planters, NO clusters of flowers/rocks/decor along the bottom edge. Only a smooth clear ground and a calm scene in the distance. (Backgrounds 1–3 already have some; may be redone later.)

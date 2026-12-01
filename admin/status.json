@@ -93,6 +93,15 @@
    "n": "Next: Vattulu (double letters) — ancient temple garden"
   },
   {
+   "t": "Little hopping frog on every Next / Start button (done)",
+   "s": "done"
+  },
+  {
+   "t": "Premium button set from ChatGPT: speaker (silent/speaking), next, back, progress dots",
+   "s": "todo",
+   "n": "Prompt given; replaces coded buttons"
+  },
+  {
    "t": "Clear-sky header + bottom stats bar",
    "s": "done"
   },
