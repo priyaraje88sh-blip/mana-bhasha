@@ -143,3 +143,10 @@
 - Owner (native Telugu speaker) reviewed the review PDF and approved all 93 lessons as correct. Content gate cleared. Remaining launch gate: Razorpay international approval (email by Dec 2).
 - Google billing via UPI abandoned (kept charging Rs2). Audio = free quota, batch mode on gemini-3.8 only, owner must approve sample before daily job switches.
 - SEO basics + marketing/PLAN.md added (organic only, no spam).
+
+## 2026-12-01 — where we stopped (resume here)
+- Word art: 101 of ~259 done (sheets W1–W21, 6 per sheet now). NEXT SHEET = W22 (Ugadi, Deepavali, Dasara, Vinayaka Chavithi, shirt, pants) — prompt already given to owner, not yet generated. Remaining word list: python3 snippet in chat (art/words/map.json vs design/word_illustrations.csv). Tools: tools/add_words.py [--grid=3x2] [--key=magenta] [--multi] [--keepgreen].
+- Owner paused art to try: welcome/progress intro with Teacher Amma (beside the board, not full screen) + per-world progress. Then later per-world scenes/backgrounds (design/OTHER_WORLDS_PLAN.md).
+- Audio: sample batch needs free quota after 13:40 IST; owner must approve before daily job re-enabled (trigger trig_01EajH1ah1T1MaaEVdHtopcJ is disabled).
+- Pending: Razorpay international approval email; tests: tests/sweep.e2e.js, tests/rapid.e2e.js.
+- Owner preference: check every screen myself; glass widgets; no red for "off"; colourful text; one thing at a time on screen.

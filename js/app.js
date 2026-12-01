@@ -182,7 +182,8 @@ function route() {
   document.body.classList.toggle("inlesson", v === "lesson" || v === "exam");
   if (!S.who) return onboarding();
   touchStreak();
-  ({ world, lesson, exam, plans, cert, about, roadmap, parent, thanks, admin }[v] || home)(a, b);
+  if (!v && !sessionStorage.getItem("mb_welcomed")) { sessionStorage.setItem("mb_welcomed", "1"); return welcome(); }
+  ({ world, lesson, exam, plans, cert, about, roadmap, parent, thanks, admin, welcome }[v] || home)(a, b);
 }
 
 
@@ -203,6 +204,38 @@ function admin() {
     <div class="row"><button class="btn" id="home2">← Home</button></div>`;
   $("#own").onclick = () => { localStorage.setItem("mb_owner", on ? "0" : "1"); location.reload(); };
   $("#home2").onclick = () => go("");
+}
+
+
+// ---------- welcome: Teacher Amma tells how far the learner has come ----------
+function welcome() {
+  document.body.classList.add("inlesson");
+  const all = C.worlds.reduce((s, w) => s + w.lessons.length, 0), done = Object.keys(S.done).length;
+  const pct = all ? Math.round(100 * done / all) : 0, tests = Object.keys(S.exams).length;
+  const nextW = C.worlds.find(w => !S.exams[w.id] && unlocked(w)) || C.worlds[0];
+  const nextL = nextW.lessons.find(l => !S.done[l.id]) || nextW.lessons[0];
+  const left = all - done;
+  const hello = done ? (adult() ? "Welcome back" : "నమస్తే! Welcome back") : (adult() ? "Welcome" : "నమస్తే! Welcome");
+  const line = done
+    ? `You have finished ${done} of ${all} lessons and passed ${tests} of ${C.worlds.length} world tests. ${left} lessons to go!`
+    : `Together we will learn Telugu, step by step: ${all} lessons in ${C.worlds.length} worlds. Let's begin!`;
+  const orbs = C.worlds.map((w, i) => { const p = worldProgress(w); const st = !unlocked(w) && !p.d ? "lock" : p.pct >= 100 ? "full" : p.d ? "part" : "new";
+    return `<i class="${st}" style="--c:${w.color};animation-delay:${.6 + i * .12}s" title="${esc(w.en)}"><b>${i + 1}</b></i>`; }).join("");
+  app.innerHTML = `<div class="lstage wel"><div class="wpanel"><div class="wh te">${hello}</div>
+      <div class="ring" id="ring" style="--p:0"><span id="rp">0%</span></div>
+      <div class="wl1">${done} / ${all} lessons</div>
+      <div class="orbs">${orbs}</div>
+      <div class="wl2">${esc(line)}</div>
+      <div class="wl3">Next: <b class="te">${nextW.te}</b> · ${esc(nextL.title.replace(/^.*·\s*/, ""))}</div>
+      <div class="wl4">${adult() ? "15 minutes a day builds real fluency." : "Parents: 10 minutes a day is enough!"}</div></div>
+      <img class="teach wteach" id="wt" data-talk data-lip="teacher" src="art/teacher/idle.webp" alt=""></div>
+    <div class="row"><button class="btn go big" id="wgo">${done ? "Continue ▶" : "Start ▶"}</button></div>`;
+  const my = tok, ring = $("#ring"), rp = $("#rp"); let t0 = null;
+  const step = ts => { if (my !== tok) return; t0 = t0 || ts; const k = Math.min(1, (ts - t0) / 1400), e = 1 - Math.pow(1 - k, 3); const v = Math.round(pct * e);
+    ring.style.setProperty("--p", v); rp.textContent = v + "%"; if (k < 1) requestAnimationFrame(step); };
+  setTimeout(() => requestAnimationFrame(step), 350);
+  setTimeout(() => { if (my === tok) speak(PHRASES.welcome); }, 500);
+  $("#wgo").onclick = () => { FX.pop(); stopSpeech(); go(done ? `lesson/${nextW.id}/${nextL.id}` : ""); if (!done) route(); };
 }
 
 // ---------- views ----------
@@ -249,6 +282,7 @@ function world(id) {
   const allDone = w.lessons.every(l => S.done[l.id]);
   app.innerHTML = `<div class="whead"><span class="orb te">${w.icon}</span><div><h2 class="te" style="margin:0">${w.te}</h2><div class="muted">${w.en}</div></div></div>
     ${guide(w.intro, "think")}
+    <div class="wprog"><i style="width:${worldProgress(w).pct}%"></i><span>${worldProgress(w).d} / ${w.lessons.length} lessons${S.exams[w.id] ? " · test " + S.exams[w.id] + "%" : " · test not yet"}</span></div>
     <div class="lessons">${w.lessons.map((l, i) => `<button class="lesson ${S.done[l.id] ? "done" : ""} ${canLesson(w, l) ? "" : "lockd"}" data-l="${l.id}" style="animation-delay:${i * .05}s">
       <span class="n">${S.done[l.id] ? '<img class="ck" src="art/ui/check_green.webp" alt="">' : i + 1}</span><span class="lt te">${l.title}</span><span>${canLesson(w, l) ? "›" : '<img class="lk" src="art/ui/lock_gold.webp" alt="">'}</span></button>`).join("")}
       <button class="lesson exam" data-exam><span class="n" style="background:#f2a900">${S.exams[w.id] ? '<img class="mi" src="art/ui/medal_gold.webp" alt="">' : "📝"}</span><span class="lt">పరీక్ష · Test${S.exams[w.id] ? " — " + S.exams[w.id] + "% " + "⭐".repeat(starsFor(S.exams[w.id])) : allDone ? "" : "<br><small class='muted'>Finish the lessons first, or try anyway!</small>"}</span><span>›</span></button>

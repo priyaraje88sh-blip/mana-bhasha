@@ -55,6 +55,25 @@
    "s": "done"
   },
   {
+   "t": "Welcome screen: Teacher Amma shows progress (lessons done/left, worlds, next step)",
+   "s": "done",
+   "n": "v1 live; voice + more animation later"
+  },
+  {
+   "t": "Per-world progress strip on every world page",
+   "s": "done"
+  },
+  {
+   "t": "Per-world intro scenes/backgrounds (Teacher Amma explains each world)",
+   "s": "todo",
+   "n": "After word art is finished"
+  },
+  {
+   "t": "Parent summary on open (what the child learned)",
+   "s": "todo",
+   "n": "Next after welcome v1"
+  },
+  {
    "t": "Clear-sky header + bottom stats bar",
    "s": "done"
   },
