@@ -4,7 +4,7 @@ import sys, os, numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 KEYS = {"green": (0, 255, 0), "magenta": (255, 0, 255), "blue": (0, 0, 255)}
-def cut(path, keyname, outdir, maxside, names, thr_hard=70, thr_soft=140, cols=2, rows=2, multi=False):
+def cut(path, keyname, outdir, maxside, names, thr_hard=70, thr_soft=140, cols=2, rows=2, multi=False, keepgreen=False):
     key = KEYS[keyname]; im = Image.open(path).convert("RGB"); W, H = im.size
     arr = np.asarray(im).astype(np.float32); os.makedirs(outdir, exist_ok=True)
     for q, name in enumerate(names):
@@ -15,7 +15,8 @@ def cut(path, keyname, outdir, maxside, names, thr_hard=70, thr_soft=140, cols=2
         border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
         bg = np.isin(lab, list(border))
         a = np.where(bg, np.clip((d - thr_hard) / (thr_soft - thr_hard), 0, 1), 1.0)
-        if keyname == "green":   # owls contain no green: also remove enclosed green pockets (e.g. inside the tassel loop)
+        if keepgreen: a = np.clip((d - 45) / 55, 0, 1)   # sheet has intentional green art: key out only near-pure green, also enclosed pockets
+        if keyname == "green" and not keepgreen:   # owls contain no green: also remove enclosed green pockets (e.g. inside the tassel loop)
             dom = c[..., 1] - np.maximum(c[..., 0], c[..., 2])
             a = np.minimum(a, np.clip(1 - (dom - 30) / 60, 0, 1))
         if keyname == "magenta":   # sheets on magenta contain no magenta: remove enclosed pockets (e.g. between feet)
@@ -35,7 +36,8 @@ def cut(path, keyname, outdir, maxside, names, thr_hard=70, thr_soft=140, cols=2
         a = ndi.gaussian_filter(ndi.minimum_filter(a, size=3), 0.6)   # shave the 1-px chroma fringe
         rgb = c.copy(); soft = a < 1
         if keyname == "green":
-            rgb[..., 1] = np.minimum(rgb[..., 1], np.maximum(rgb[..., 0], rgb[..., 2]) + 12)   # despill green everywhere
+            g2 = np.minimum(rgb[..., 1], np.maximum(rgb[..., 0], rgb[..., 2]) + 12)   # despill green
+            rgb[..., 1] = g2 if not keepgreen else np.where(soft, g2, rgb[..., 1])   # keepgreen: only on edges
         elif keyname == "blue":
             rgb[..., 2] = np.where(soft, np.minimum(rgb[..., 2], np.maximum(rgb[..., 0], rgb[..., 1]) + 20), rgb[..., 2])
         else:
