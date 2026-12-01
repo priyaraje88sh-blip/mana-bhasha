@@ -637,3 +637,4 @@ main>h2,.result h2{font-size:clamp(26px,7.6vw,32px);background:linear-gradient(9
 .foot a{color:#ffe27a!important;text-shadow:none!important}
 .plan-note,.plans-note{background:#2a0f5ccc;color:#fff}
 canvas.cert{border-radius:16px;border:3px solid var(--gold);box-shadow:0 8px 0 #b88a1d,0 14px 24px #1b0a4a66}
+.node .t2{display:inline-block;padding:3px 12px;border-radius:12px;background:#2a0f5ccc;color:#ffe27a!important;font-weight:700;font-size:12.5px;border:1.5px solid #ffffff44;text-shadow:none!important;opacity:1!important}
