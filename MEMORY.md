@@ -150,3 +150,5 @@
 - Audio: sample batch needs free quota after 13:40 IST; owner must approve before daily job re-enabled (trigger trig_01EajH1ah1T1MaaEVdHtopcJ is disabled).
 - Pending: Razorpay international approval email; tests: tests/sweep.e2e.js, tests/rapid.e2e.js.
 - Owner preference: check every screen myself; glass widgets; no red for "off"; colourful text; one thing at a time on screen.
+- 2026-12-01 later: W22 (Ugadi, Deepavali, Dasara, Vinayaka Chavithi, shirt, pants) DONE. Art now 107/259. Next word sheet = W23 (Frock, Cap, Slippers, Shoes, Spectacles, Apple…) after worlds work.
+- Owner wishes recorded: (1) world backgrounds one per world, waterfall only for the Vowels world; separate backdrop for the all-worlds showcase on the welcome screen; (2) Teacher Amma changes outfit/hairstyle per scene (Telugu teacher styles: sarees, white churidar with floral design...); (3) welcome = animated showcase of all worlds, Amma in the middle doing namaste: "I came to teach your children — adults too — up to Masters level; AI teacher at the end", cost for AI teacher to be explained; (4) every scene must feel interesting to kids and parents.
