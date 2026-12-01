@@ -229,30 +229,25 @@ function welcome() {
   const badges = C.worlds.map((w, k) => { const p = worldProgress(w), lock = !unlocked(w) && !p.d, full = p.pct >= 100;
     return `<button class="ibadge ${full ? "full" : p.d ? "part" : "new"} ${lock ? "lock" : ""}" data-w="${w.id}" data-ax="${AN[k][0]}" data-ay="${AN[k][1]}" style="--p:${p.pct};--c:${w.color}" aria-label="${esc(w.en)}"><span>${full ? "✓" : k + 1}</span></button>`; }).join("");
   const badges2 = C.worlds.map((w, k) => { const p = worldProgress(w), lock = !unlocked(w) && !p.d, full = p.pct >= 100;
-    return `<button class="ibadge ${full ? "full" : p.d ? "part" : "new"} ${lock ? "lock" : ""}" data-w="${w.id}" style="left:${(AN[k][0] / 10.24).toFixed(2)}%;top:${(AN[k][1] / 15.36).toFixed(2)}%;--p:${p.pct};--c:${w.color}" aria-label="${esc(w.en)}"><span>${full ? "✓" : k + 1}</span></button>`; }).join("");
-  app.innerHTML = `<div class="wscene" id="wsc"><div class="wfit" id="wfit"><img class="wbgi" src="art/bg/bg_welcome.webp" alt="" decoding="async">${badges2}</div>
-    <div class="wcenter"><div class="wpanel"><div class="wh te">${hello}</div>
-      <div class="ring" id="ring" style="--p:0"><span id="rp">0%</span></div>
-      <div class="wl1">${done} / ${all} lessons · ${tests} / ${C.worlds.length} tests</div>
-      <div class="wcap" id="wcap">${esc(caps[0])}</div>
-      <div class="wl3">Next: <b class="te">${nextW.te}</b></div></div>
-      ${(() => { const o = outfitFor(1); return teachTag(o, "wt", "wteach").replace(`art/teacher/${o}.webp`, `art/teacher/${o}_namaste.webp`).replace('data-dir="R"', 'data-dir="N"'); })()}</div>
-    <div class="wstart"><span class="nxt big"><img class="frog" src="art/words/w017.webp" alt="" aria-hidden="true"><button class="btn go big" id="wgo">${done ? "Continue ▶" : "Start ▶"}</button></span>
+    const x = (AN[k][0] / 10.24).toFixed(2), y = (AN[k][1] / 15.36).toFixed(2);
+    return `<button class="ibadge ${full ? "full" : p.d ? "part" : "new"} ${lock ? "lock" : ""}" data-w="${w.id}" style="left:${x}%;top:${y}%;--p:${p.pct};--c:${w.color}" aria-label="${esc(w.en)}"><span>${full ? "✓" : k + 1}</span><em class="ilab">${p.d}/${p.n}${S.exams[w.id] ? " ★" : ""}</em></button>`; }).join("");
+  const amma = (() => { const o = outfitFor(1); return teachTag(o, "wt", "wamma").replace(`art/teacher/${o}.webp`, `art/teacher/${o}_namaste.webp`).replace('data-dir="R"', 'data-dir="N"'); })();
+  app.innerHTML = `<div class="wscene" id="wsc"><div class="wfit" id="wfit"><img class="wbgi" src="art/bg/bg_welcome.webp" alt="" decoding="async">${badges2}
+      <div class="wammabox">${amma}</div>
+      <div class="wcap" id="wcap">${esc(caps[0])}</div></div>
+    <div class="wstart"><div class="wsum"><b id="rp">0%</b> · ${done} / ${all} lessons · ${tests} / ${C.worlds.length} tests</div>
+      <span class="nxt big"><img class="frog" src="art/words/w017.webp" alt="" aria-hidden="true"><button class="btn go big" id="wgo">${done ? "Continue ▶" : "Start ▶"}</button></span>
       <div class="wlinks"><button data-plans>⭐ Unlock</button><button data-road>🗺️ Path</button><button data-parent>Parents</button><button data-about>About</button><button data-cert>🎓</button></div>
-      ${installBanner()}
       <p class="wlegal"><a href="legal/pricing.html">Pricing</a> · <a href="legal/terms.html">Terms</a> · <a href="legal/privacy.html">Privacy</a> · <a href="legal/refund.html">Refunds</a> · <a href="legal/shipping.html">Delivery</a> · <a href="legal/contact.html">Contact</a></p></div></div>`;
-  // fit the 2:3 artwork to the scene (cover-like, top aligned, 84% height rule); badges are percentages inside this box so they cannot drift
   const fit = () => { const sc = $("#wsc"); if (!sc) return; const W = sc.clientWidth, H = sc.clientHeight, s = Math.max(W / 1024, .84 * H / 1536);
-    const f = $("#wfit"); f.style.width = 1024 * s + "px"; f.style.height = 1536 * s + "px"; f.style.left = (W - 1024 * s) / 2 + "px"; f.style.top = "0px";
-    const wc = document.querySelector(".wcenter"); if (wc) { wc.style.top = Math.round(345 * s + 24) + "px"; const st = document.querySelector(".wstart"); wc.style.bottom = (st ? st.offsetHeight + 8 : 150) + "px"; wc.style.justifyContent = "flex-start"; } };
+    const f = $("#wfit"); f.style.width = 1024 * s + "px"; f.style.height = 1536 * s + "px"; f.style.left = (W - 1024 * s) / 2 + "px"; f.style.top = "0px"; };
   fit(); addEventListener("resize", fit); if (window.ResizeObserver) new ResizeObserver(fit).observe($("#wsc"));
-  wireInstall();
   document.querySelectorAll(".wlinks [data-plans]").forEach(b => b.onclick = () => go("plans"));
   $(".wlinks [data-road]").onclick = () => go("roadmap"); $(".wlinks [data-parent]").onclick = () => go("parent");
   $(".wlinks [data-about]").onclick = () => go("about"); $(".wlinks [data-cert]").onclick = () => go("cert");
-  const my = tok, ring = $("#ring"), rp = $("#rp"); let t0 = null;
+  const my = tok, rp = $("#rp"); let t0 = null;
   const step = ts => { if (my !== tok) return; t0 = t0 || ts; const k = Math.min(1, (ts - t0) / 1400), e = 1 - Math.pow(1 - k, 3); const v = Math.round(pct * e);
-    ring.style.setProperty("--p", v); rp.textContent = v + "%"; if (k < 1) requestAnimationFrame(step); };
+    rp.textContent = v + "%"; if (k < 1) requestAnimationFrame(step); };
   setTimeout(() => requestAnimationFrame(step), 350);
   let ci = 0; const capT = setInterval(() => { if (my !== tok || !$("#wcap")) { clearInterval(capT); return; } ci = (ci + 1) % caps.length; const c = $("#wcap"); c.classList.remove("in"); void c.offsetWidth; c.textContent = caps[ci]; c.classList.add("in"); }, 3600);
   if (!sessionStorage.getItem("mb_spoke")) { sessionStorage.setItem("mb_spoke", "1"); setTimeout(() => { if (my === tok) speak(PHRASES.welcome); }, 600); }
