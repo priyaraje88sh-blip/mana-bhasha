@@ -36,6 +36,8 @@ def load_map(): return json.load(open(MAP, encoding="utf-8")) if os.path.exists(
 def save_map(m): json.dump(m, open(MAP, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 
 def save_clip(pcm, key, m):
+    from clean_clip import clean_pcm16
+    pcm = clean_pcm16(pcm)   # removes stray crackle / intro bursts left by the model at clip edges
     fid = hashlib.sha1(key.encode()).hexdigest()[:12] + ".mp3"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", "-",
                     "-af", "highpass=f=60,loudnorm=I=-17:TP=-2,apad=pad_dur=0.12", "-b:a", "64k", os.path.join(OUT, fid)], input=pcm, check=True)
