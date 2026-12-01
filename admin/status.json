@@ -82,6 +82,15 @@
    "n": "Amma uses her teaching pose; a namaste pose + her voice lines come later"
   },
   {
+   "t": "Home = the island screen (Back from any world returns here; no more old map)",
+   "s": "done"
+  },
+  {
+   "t": "Teacher Amma namaste on welcome; clap/think/encourage poses saved (yellow saree) for test reactions",
+   "s": "done",
+   "n": "clap/think/encourage not yet wired into tests"
+  },
+  {
    "t": "Teacher Amma 7 outfits (saree, churidar, half-saree...) changing per world",
    "s": "done",
    "n": "outfits have no talking mouth frames yet (only the purple saree lip-syncs)"

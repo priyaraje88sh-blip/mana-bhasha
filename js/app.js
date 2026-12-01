@@ -180,13 +180,12 @@ function route() {
   $("#back").hidden = !v;
   window.scrollTo(0, 0);
   document.body.classList.toggle("inlesson", v === "lesson" || v === "exam");
-  document.body.classList.toggle("welcoming", v === "welcome");
+  document.body.classList.toggle("welcoming", !v || v === "welcome");
   const wbg = (v === "world" || v === "lesson" || v === "exam") && ART.WBG[a] ? `url(/art/bg/world_${a}.webp)` : (!v || v === "welcome") ? "url(/art/bg/bg_home.webp)" : "";   // home/welcome = sunrise meadow; Vowels world keeps the waterfall scene   // each world has its own scenery when the art exists
   if (wbg) document.documentElement.style.setProperty("--bgimg", wbg); else document.documentElement.style.removeProperty("--bgimg");
   if (!S.who) return onboarding();
   touchStreak();
-  if (!v && !sessionStorage.getItem("mb_welcomed")) { sessionStorage.setItem("mb_welcomed", "1"); return welcome(); }
-  ({ world, lesson, exam, plans, cert, about, roadmap, parent, thanks, admin, welcome }[v] || home)(a, b);
+  ({ world, lesson, exam, plans, cert, about, roadmap, parent, thanks, admin, welcome }[v] || welcome)(a, b);
 }
 
 
@@ -211,8 +210,8 @@ function admin() {
 
 
 // ---------- welcome: Teacher Amma tells how far the learner has come ----------
+function home() { return welcome(); }
 function welcome() {
-  document.body.classList.add("inlesson", "welcoming");
   const all = C.worlds.reduce((s, w) => s + w.lessons.length, 0), done = Object.keys(S.done).length;
   const pct = all ? Math.round(100 * done / all) : 0, tests = Object.keys(S.exams).length;
   const nextW = C.worlds.find(w => !S.exams[w.id] && unlocked(w)) || C.worlds[0];
@@ -229,25 +228,34 @@ function welcome() {
   const AN = [[195, 395], [405, 340], [645, 335], [865, 390], [140, 620], [875, 625], [140, 875], [880, 880], [160, 1115], [850, 1360], [200, 1365]];
   const badges = C.worlds.map((w, k) => { const p = worldProgress(w), lock = !unlocked(w) && !p.d, full = p.pct >= 100;
     return `<button class="ibadge ${full ? "full" : p.d ? "part" : "new"} ${lock ? "lock" : ""}" data-w="${w.id}" data-ax="${AN[k][0]}" data-ay="${AN[k][1]}" style="--p:${p.pct};--c:${w.color}" aria-label="${esc(w.en)}"><span>${full ? "✓" : k + 1}</span></button>`; }).join("");
-  app.innerHTML = `<div class="wscene" id="wsc"><img class="wbgi" id="wbgi" src="art/bg/bg_welcome.webp" alt="" decoding="async">${badges}
+  const badges2 = C.worlds.map((w, k) => { const p = worldProgress(w), lock = !unlocked(w) && !p.d, full = p.pct >= 100;
+    return `<button class="ibadge ${full ? "full" : p.d ? "part" : "new"} ${lock ? "lock" : ""}" data-w="${w.id}" style="left:${(AN[k][0] / 10.24).toFixed(2)}%;top:${(AN[k][1] / 15.36).toFixed(2)}%;--p:${p.pct};--c:${w.color}" aria-label="${esc(w.en)}"><span>${full ? "✓" : k + 1}</span></button>`; }).join("");
+  app.innerHTML = `<div class="wscene" id="wsc"><div class="wfit" id="wfit"><img class="wbgi" src="art/bg/bg_welcome.webp" alt="" decoding="async">${badges2}</div>
     <div class="wcenter"><div class="wpanel"><div class="wh te">${hello}</div>
       <div class="ring" id="ring" style="--p:0"><span id="rp">0%</span></div>
       <div class="wl1">${done} / ${all} lessons · ${tests} / ${C.worlds.length} tests</div>
       <div class="wcap" id="wcap">${esc(caps[0])}</div>
       <div class="wl3">Next: <b class="te">${nextW.te}</b></div></div>
-      ${teachTag(outfitFor(new Date().getDate() % 7), "wt", "wteach")}</div>
-    <div class="wstart"><span class="nxt big"><img class="frog" src="art/words/w017.webp" alt="" aria-hidden="true"><button class="btn go big" id="wgo">${done ? "Continue ▶" : "Start ▶"}</button></span></div></div>`;
-  // place badges on the artwork (image is "cover"-fitted, centred horizontally, anchored to the top)
-  const place = () => { const W = innerWidth, H = innerHeight, s = Math.max(W / 1024, .84 * H / 1536), ox = (W - 1024 * s) / 2, oy = 0;
-    const im = $("#wbgi"); if (im) { im.style.width = 1024 * s + "px"; im.style.height = 1536 * s + "px"; im.style.left = ox + "px"; im.style.top = oy + "px"; }
-    document.querySelectorAll(".ibadge").forEach(b => { b.style.left = ox + b.dataset.ax * s + "px"; b.style.top = oy + b.dataset.ay * s + "px"; }); };
-  place(); addEventListener("resize", place);
+      ${(() => { const o = outfitFor(1); return teachTag(o, "wt", "wteach").replace(`art/teacher/${o}.webp`, `art/teacher/${o}_namaste.webp`).replace('data-dir="R"', 'data-dir="N"'); })()}</div>
+    <div class="wstart"><span class="nxt big"><img class="frog" src="art/words/w017.webp" alt="" aria-hidden="true"><button class="btn go big" id="wgo">${done ? "Continue ▶" : "Start ▶"}</button></span>
+      <div class="wlinks"><button data-plans>⭐ Unlock</button><button data-road>🗺️ Path</button><button data-parent>Parents</button><button data-about>About</button><button data-cert>🎓</button></div>
+      ${installBanner()}
+      <p class="wlegal"><a href="legal/pricing.html">Pricing</a> · <a href="legal/terms.html">Terms</a> · <a href="legal/privacy.html">Privacy</a> · <a href="legal/refund.html">Refunds</a> · <a href="legal/shipping.html">Delivery</a> · <a href="legal/contact.html">Contact</a></p></div></div>`;
+  // fit the 2:3 artwork to the scene (cover-like, top aligned, 84% height rule); badges are percentages inside this box so they cannot drift
+  const fit = () => { const sc = $("#wsc"); if (!sc) return; const W = sc.clientWidth, H = sc.clientHeight, s = Math.max(W / 1024, .84 * H / 1536);
+    const f = $("#wfit"); f.style.width = 1024 * s + "px"; f.style.height = 1536 * s + "px"; f.style.left = (W - 1024 * s) / 2 + "px"; f.style.top = "0px";
+    const wc = document.querySelector(".wcenter"); if (wc) { wc.style.top = Math.round(345 * s + 24) + "px"; const st = document.querySelector(".wstart"); wc.style.bottom = (st ? st.offsetHeight + 8 : 150) + "px"; wc.style.justifyContent = "flex-start"; } };
+  fit(); addEventListener("resize", fit); if (window.ResizeObserver) new ResizeObserver(fit).observe($("#wsc"));
+  wireInstall();
+  document.querySelectorAll(".wlinks [data-plans]").forEach(b => b.onclick = () => go("plans"));
+  $(".wlinks [data-road]").onclick = () => go("roadmap"); $(".wlinks [data-parent]").onclick = () => go("parent");
+  $(".wlinks [data-about]").onclick = () => go("about"); $(".wlinks [data-cert]").onclick = () => go("cert");
   const my = tok, ring = $("#ring"), rp = $("#rp"); let t0 = null;
   const step = ts => { if (my !== tok) return; t0 = t0 || ts; const k = Math.min(1, (ts - t0) / 1400), e = 1 - Math.pow(1 - k, 3); const v = Math.round(pct * e);
     ring.style.setProperty("--p", v); rp.textContent = v + "%"; if (k < 1) requestAnimationFrame(step); };
   setTimeout(() => requestAnimationFrame(step), 350);
   let ci = 0; const capT = setInterval(() => { if (my !== tok || !$("#wcap")) { clearInterval(capT); return; } ci = (ci + 1) % caps.length; const c = $("#wcap"); c.classList.remove("in"); void c.offsetWidth; c.textContent = caps[ci]; c.classList.add("in"); }, 3600);
-  setTimeout(() => { if (my === tok) speak(PHRASES.welcome); }, 600);
+  if (!sessionStorage.getItem("mb_spoke")) { sessionStorage.setItem("mb_spoke", "1"); setTimeout(() => { if (my === tok) speak(PHRASES.welcome); }, 600); }
   document.querySelectorAll(".ibadge").forEach(b => b.onclick = () => { FX.pop(); stopSpeech(); go("world/" + b.dataset.w); });
   $("#wgo").onclick = () => { FX.pop(); stopSpeech(); go(done ? `lesson/${nextW.id}/${nextL.id}` : ""); if (!done) route(); };
 }
@@ -266,7 +274,7 @@ function onboarding() {
 
 function worldProgress(w) { const d = w.lessons.filter(l => S.done[l.id]).length; return { d, n: w.lessons.length, pct: Math.round(100 * d / w.lessons.length) }; }
 
-function home() {
+function homeMap() {
   document.body.classList.toggle("adult", adult());
   const nowW = C.worlds.find(w => !S.exams[w.id] && unlocked(w));
   const next = nowW || C.worlds[0];

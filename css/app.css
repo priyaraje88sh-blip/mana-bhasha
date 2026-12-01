@@ -782,7 +782,7 @@ body.welcoming main{padding:0!important;max-width:none}
 .ibadge.full{background:radial-gradient(circle at 35% 30%,#7bea8f,#1f9d55)}.ibadge.full span{background:none;color:#fff}
 .ibadge.lock{filter:grayscale(.8);opacity:.75}
 .ibadge:active{transform:translate(-50%,-48%) scale(.94)}
-.wcenter{position:absolute;left:0;right:0;top:20%;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.wcenter{position:absolute;left:0;right:0;top:20%;overflow:hidden;display:flex;flex-direction:column;align-items:center;pointer-events:none}
 .wcenter .wpanel{pointer-events:auto;width:min(54%,236px);margin:0;padding:10px 8px 8px}
 .wcenter .wh{font-size:17px}
 .wcenter .ring{width:88px;height:88px;margin:4px auto 0}.wcenter .ring span{width:66px;height:66px;font-size:22px}
@@ -808,3 +808,35 @@ body.welcoming main{padding:0!important;max-width:none}
 .wcenter{top:21.5%!important}
 .wcenter .teach.wteach{height:clamp(120px,23vh,190px)!important}
 .wstart{bottom:calc(30px + env(safe-area-inset-bottom))!important}
+
+/* ===== home = island screen; art + badges live in one fitted box ===== */
+.wfit{position:absolute}
+.wfit .wbgi{position:static;width:100%;height:100%;display:block}
+.wfit .ibadge{position:absolute;z-index:3}
+.wscene{z-index:1}
+.wstart{flex-direction:column;align-items:center;gap:6px;bottom:calc(10px + env(safe-area-inset-bottom))!important}
+.wlinks{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:0 8px}
+.wlinks button{padding:5px 12px;border-radius:16px;font-weight:700;font-size:12px;color:#fff;background:#2a0f5ccc;border:1.5px solid #ffffff66;backdrop-filter:blur(6px)}
+.wlegal{margin:0;font-size:10.5px;color:#fff;opacity:.9;text-shadow:0 1px 2px #000a}.wlegal a{color:#ffe27a}
+.wstart .install{margin:0 12px;padding:6px 10px;font-size:11px;max-width:340px}.wstart .install span:first-child{font-size:22px!important}
+body.welcoming #app{padding:0}
+
+.wfit .ibadge{z-index:6}
+.wcenter{top:auto}
+@media (max-height:700px){.wcenter .teach.wteach{height:clamp(90px,20vh,150px)!important}.wcenter .ring{width:60px!important;height:60px!important}.wcenter .ring span{width:44px!important;height:44px!important;font-size:15px!important}.wcap{min-height:24px}}
+/* short phones: hide the install card + legal on the island screen and keep Amma, panel and Start clear of each other */
+@media (max-height:760px){
+  .wstart .install,.wlegal{display:none}
+  .wlinks{gap:4px}.wlinks button{padding:4px 9px;font-size:11px}
+  .wcenter{top:auto}
+  .wcenter .wpanel{width:min(44%,170px)!important}
+  .wcenter .wcap{display:none}
+  .wcenter .teach.wteach{height:clamp(80px,17vh,130px)!important}
+  .wstart .nxt .frog{display:none}
+  .wstart .btn.big{padding:9px 20px;font-size:17px}
+}
+.wcenter .wcap{position:relative;z-index:1}
+.wstart .install{display:none}
+@media (min-height:880px){.wstart .install{display:flex}}
+.wcenter{overflow:hidden}
+.wel .teach[data-dir=N],.wcenter .teach[data-dir=N]{--fx:1}
