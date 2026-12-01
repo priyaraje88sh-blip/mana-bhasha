@@ -683,20 +683,21 @@ body::before{background-image:var(--bgimg,url(../art/bg/bg_main.webp))!important
 .lstage .page .mid.te{font-size:clamp(20px,6vw,26px)!important}
 .dots{max-width:70%;gap:4px}.dots i{width:8px;height:8px}
 
-/* ===== Teacher Amma always looks/points at the board; alternate sides for variety ===== */
+/* ===== Teacher Amma always points AT the board. data-dir = which way her pointer points in the artwork (L: purple saree, R: other outfits).
+   tvl = Amma left of the board (needs pointer right), tvr = Amma right of the board (needs pointer left). --fx flips the picture when needed. ===== */
+.teach{--fx:1;transform:scaleX(var(--fx));animation:teachswayX 4s ease-in-out infinite}
+@keyframes teachswayX{50%{transform:scaleX(var(--fx)) rotate(1.2deg)}}
+.teach.talk{animation:teachtalkX .3s ease-in-out infinite alternate}
+@keyframes teachtalkX{to{transform:scaleX(var(--fx)) translateY(-4px) scale(1.03,.98)}}
+.teach[data-nolip].talk{animation:teachtalkX .5s ease-in-out infinite alternate}
 .lstage.tvl .teach{left:-3%;right:auto}
-.lstage.tvr .teach{right:-3%;left:auto;transform:scaleX(-1)}
-.lstage.tvr .teach{animation:teachswayM 4s ease-in-out infinite}
-@keyframes teachswayM{50%{transform:scaleX(-1) rotate(1.2deg)}}
-.lstage.tvr .teach.talk{animation:teachtalkM .3s ease-in-out infinite alternate}
-@keyframes teachtalkM{to{transform:scaleX(-1) translateY(-4px) scale(1.03,.98)}}
-.lstage.tvr .teach[data-nolip].talk{animation:teachtalkM .5s ease-in-out infinite alternate}
+.lstage.tvr .teach{right:-3%;left:auto}
+.lstage.tvl .teach[data-dir=L]{--fx:-1}
+.lstage.tvr .teach[data-dir=R]{--fx:-1}
 /* owl takes the opposite corner of the board */
-.lstage.tvl .bdwrap img.perchowl.ch.owl{left:auto!important;right:4%!important}
-.lstage.tvl .bdwrap img.perchowl.ch.owl{animation-name:owllandR,owlbob2!important}
+.lstage.tvl .bdwrap img.perchowl.ch.owl{left:auto!important;right:4%!important;animation-name:owllandR,owlbob2!important}
 @keyframes owllandR{0%{transform:translate(-420%,-380%) rotate(-25deg) scale(.5);opacity:0}25%{opacity:1}60%{transform:translate(-60%,-60%) rotate(10deg) scale(1.1)}80%{transform:translate(0,10%) rotate(-4deg) scale(1)}100%{transform:none}}
 .lstage.tvl .bdwrap img.perchowl.ch.owl.talk{animation:owltalk .28s ease-in-out infinite alternate!important}
-/* welcome: panel on the left, Amma on the right mirrored so she points at it */
-.wel .teach{transform:scaleX(-1);animation:teachswayM 4s ease-in-out infinite}
-.wel .teach.talk,.wel .teach[data-nolip].talk{animation:teachtalkM .3s ease-in-out infinite alternate}
-@media (prefers-reduced-motion:reduce){.lstage .teach{animation:none!important}}
+/* welcome: panel on the left, Amma on the right, pointer must point left */
+.wel .teach[data-dir=R]{--fx:-1}.wel .teach[data-dir=L]{--fx:1}
+@media (prefers-reduced-motion:reduce){.teach{animation:none!important}}

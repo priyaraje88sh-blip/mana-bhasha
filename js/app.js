@@ -378,7 +378,7 @@ const qlisten = () => `<div class="qlisten">${SPK}</div><div class="say">Listen,
 const qbig = t => `<div class="qbig">${t}</div>`;
 const OUTFITS = ["idle", "o1", "o2", "o3", "o4", "o5", "o6"];   // idle = purple saree (talking frames exist)
 const outfitFor = key => { const i = typeof key === "number" ? key : Math.max(0, C.worlds.findIndex(w => w.id === key)); return OUTFITS[i % OUTFITS.length]; };
-const teachTag = (outfit, id, cls) => `<img class="teach ${cls || ""}" id="${id}" data-talk data-lip="teacher" ${outfit === "idle" ? "" : "data-nolip"} data-outfit="${outfit}" src="art/teacher/${outfit}.webp" alt="">`;
+const teachTag = (outfit, id, cls) => `<img class="teach ${cls || ""}" id="${id}" data-talk data-lip="teacher" ${outfit === "idle" ? "" : "data-nolip"} data-dir="${outfit === "idle" ? "L" : "R"}" data-outfit="${outfit}" src="art/teacher/${outfit}.webp" alt="">`;
 const qpic = word => `<div class="qpic"><img src="art/words/${WMAP[word]}" alt="" decoding="async"></div>`;
 function qPool(w, onlyLesson) {
   const out = [];
