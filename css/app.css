@@ -737,3 +737,6 @@ button.imgbtn:active{transform:translateY(4px) scale(.95)}
 #prev.imgbtn{background-image:url(../art/ui/btn_back.webp)!important}
 #next.imgbtn{background-image:url(../art/ui/btn_next.webp)!important;width:76px!important;height:76px!important}
 #next.imgbtn.fin{width:auto!important;height:auto!important;min-width:124px!important;padding:14px 22px!important;font-size:19px!important;color:#fff!important;font-weight:800;background-image:none!important;background:linear-gradient(#9cf58a,#2bb673)!important;border:3px solid #ffe27a!important;border-radius:26px!important;text-shadow:0 2px 0 #0003;box-shadow:0 6px 0 #178a53,0 10px 14px #1b0a4a55!important}
+
+.teach.cheerhop{animation:teachHop .6s ease-out 2!important}
+@keyframes teachHop{0%,100%{transform:scaleX(var(--fx)) translateY(0)}40%{transform:scaleX(var(--fx)) translateY(-22px) rotate(2deg)}}
