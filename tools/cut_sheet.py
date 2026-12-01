@@ -4,7 +4,7 @@ import sys, os, numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 KEYS = {"green": (0, 255, 0), "magenta": (255, 0, 255), "blue": (0, 0, 255)}
-def cut(path, keyname, outdir, maxside, names, thr_hard=70, thr_soft=140, cols=2, rows=2, multi=False, keepgreen=False):
+def cut(path, keyname, outdir, maxside, names, thr_hard=70, thr_soft=140, cols=2, rows=2, multi=False, keepgreen=False, pockets=True):
     key = KEYS[keyname]; im = Image.open(path).convert("RGB"); W, H = im.size
     arr = np.asarray(im).astype(np.float32); os.makedirs(outdir, exist_ok=True)
     for q, name in enumerate(names):
@@ -19,9 +19,10 @@ def cut(path, keyname, outdir, maxside, names, thr_hard=70, thr_soft=140, cols=2
         if keyname == "green" and not keepgreen:   # owls contain no green: also remove enclosed green pockets (e.g. inside the tassel loop)
             dom = c[..., 1] - np.maximum(c[..., 0], c[..., 2])
             a = np.minimum(a, np.clip(1 - (dom - 30) / 60, 0, 1))
-        if keyname == "magenta":   # sheets on magenta contain no magenta: remove enclosed pockets (e.g. between feet)
+        if keyname == "magenta" and pockets:   # sheets on magenta contain no magenta: remove enclosed pockets (e.g. between feet)
             mg = np.minimum(c[..., 0], c[..., 2]) - c[..., 1]
-            a = np.minimum(a, np.clip(1 - (mg - 110) / 60, 0, 1))
+            pure = (c[..., 0] > 190) & (c[..., 2] > 190) & (c[..., 1] < 110)   # only near-pure magenta (violet art is kept)
+            a = np.where(pure, np.minimum(a, np.clip(1 - (mg - 110) / 60, 0, 1)), a)
         l2, n2 = ndi.label(a > 0.5)
         if n2 > 1:
             sizes = ndi.sum(a > 0.5, l2, range(1, n2 + 1))

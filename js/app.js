@@ -97,7 +97,7 @@ function speak(text, btn, then) {
   if (then) then();
   return false;
 }
-const SPK = `<svg viewBox="0 0 100 100" aria-hidden="true"><path class="sp" d="M22 40h14l17-14v48L36 60H22z"/><path class="w w1" d="M63 40q8 10 0 20"/><path class="w w2" d="M72 31q15 19 0 38"/><path class="w w3" d="M81 23q22 27 0 54"/></svg>`;
+const SPK = `<img class="i1" src="art/ui/btn_spk_off.webp" alt=""><img class="i2" src="art/ui/btn_spk_on.webp" alt="">`;
 const audioBtn = text => text ? `<button class="audio" data-say="${esc(text)}" data-q aria-label="Listen / stop">${SPK}</button>` : "";
 function wireAudio(root) { root.querySelectorAll("[data-say]").forEach(b => b.onclick = e => { e.stopPropagation(); FX.pop(); if (document.body.classList.contains("speaking")) stopSpeech(); else speak(b.dataset.say, b); }); }
 const guide = (msg, e) => `<div class="guide"><span class="perch">${ART.chitti(e || "happy")}<img class="branch" src="art/bg/branch.webp" alt="" decoding="async"></span><div class="bubble">${msg}</div></div>`;
@@ -329,7 +329,7 @@ function lesson(wid, lid) {
   const tv = ((C.worlds.indexOf(w) + w.lessons.indexOf(l)) % 2) ? "tvr" : "tvl";   // tvl: Amma left of the board (pointer toward the board) · tr: Amma right, mirrored
   app.innerHTML = `<div class="lstage ${tv}"><div class="bdwrap"><img class="bdimg" src="art/bg/board.webp" alt="" decoding="async"><div class="book" id="book"></div><img class="perchowl owl ch" data-talk data-lip="mascot" src="art/mascot/wave.webp" alt=""></div>
       ${teachTag(outfitFor(w.id), "teach")}<div class="spk" id="spk"></div></div><div class="bubble te" id="bub" hidden></div>
-    <div class="navrow"><button class="btn" id="prev" data-q>←</button><div class="dots" id="dots"></div><span class="nxt"><img class="frog" src="art/words/w017.webp" alt="" aria-hidden="true"><button class="btn go" id="next" data-q>→</button></span></div>
+    <div class="navrow"><button class="btn imgbtn" id="prev" data-q aria-label="Back"></button><div class="dots" id="dots"></div><span class="nxt"><img class="frog" src="art/words/w017.webp" alt="" aria-hidden="true"><button class="btn go imgbtn" id="next" data-q aria-label="Next"></button></span></div>
     <div class="gtip">💡 ${adult() ? "Repeat each one aloud 3 times." : "Listen first, then say it back together."}</div>`;
   const book = $("#book");
   function show(dir) {
@@ -343,7 +343,7 @@ function lesson(wid, lid) {
     const ab = p.querySelector(".audio"); const spk = $("#spk"); spk.innerHTML = ab ? ab.outerHTML : ""; if (ab) ab.remove(); wireAudio(spk); wireAudio(p);
     const bub = $("#bub"); bub.textContent = pages[i].b || ""; bub.style.animation = "none"; void bub.offsetWidth; bub.style.animation = "";
     $("#dots").innerHTML = pages.map((_, k) => `<i class="${k <= i ? "on" : ""}"></i>`).join("");
-    $("#prev").disabled = i === 0; $("#next").textContent = i === pages.length - 1 ? "Done ⭐" : "→";
+    $("#prev").disabled = i === 0; const fin = i === pages.length - 1; $("#next").classList.toggle("fin", fin); $("#next").textContent = fin ? "Done ⭐" : "";
     if (dir) FX.flip();
     setTimeout(() => {
       if (my !== tok || !pages[i].say) return;

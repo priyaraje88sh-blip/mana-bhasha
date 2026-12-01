@@ -709,3 +709,31 @@ body::before{background-image:var(--bgimg,url(../art/bg/bg_main.webp))!important
 @keyframes frogHop{0%,100%{transform:translateY(0) scale(1.08,.9)}20%{transform:translateY(0) scale(.95,1.08)}45%{transform:translateY(-18px) rotate(-6deg) scale(.98,1.04)}70%{transform:translateY(0) scale(1.1,.88)}85%{transform:translateY(-3px) scale(1,1)}}
 .nxt button:disabled ~ .frog,.nxt:has(button:disabled) .frog{display:none}
 @media (prefers-reduced-motion:reduce){.nxt .frog{animation:none}}
+
+/* ===== premium button set (ChatGPT art): speaker, next, back, progress beads ===== */
+button.audio{width:78px!important;height:78px!important;background:none!important;border:0!important;box-shadow:none!important;animation:none!important;padding:0!important;font-size:0!important;filter:drop-shadow(0 6px 5px #1b0a4a66)}
+button.audio img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .08s;filter:none}
+button.audio .i2{opacity:0}
+body.speaking button.audio .i1{opacity:0}body.speaking button.audio .i2{opacity:1}
+body.speaking button.audio{animation:spkglow2 1.2s ease-in-out infinite!important}
+@keyframes spkglow2{50%{transform:scale(1.06)}}
+button.audio:active{transform:translateY(4px) scale(.96)}
+.qlisten{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;position:relative}
+.qlisten img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.qlisten .i2{opacity:0;animation:qlpulse 1.1s ease-in-out infinite}.qlisten .i1{opacity:1}
+@keyframes qlpulse{0%,100%{opacity:0}50%{opacity:1}}
+button.imgbtn{width:66px;height:66px;padding:0!important;font-size:0!important;background-color:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;
+  background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important;filter:drop-shadow(0 5px 4px #1b0a4a66);transition:transform .08s}
+#prev.imgbtn{background-image:url(../art/ui/btn_back.webp)!important}
+#next.imgbtn{background-image:url(../art/ui/btn_next.webp)!important;width:74px;height:74px}
+button.imgbtn:active{transform:translateY(4px) scale(.95)}
+#next.imgbtn.fin{width:auto;height:auto;min-width:124px;padding:14px 22px!important;font-size:19px!important;color:#fff;font-weight:800;background:linear-gradient(#9cf58a,#2bb673)!important;border:3px solid #ffe27a!important;border-radius:26px;text-shadow:0 2px 0 #0003;box-shadow:0 6px 0 #178a53,0 10px 14px #1b0a4a55!important}
+.nxt:has(#next.fin) .frog{right:20px}
+.dots i{width:15px!important;height:15px!important;background:url(../art/ui/bead_off.webp) center/contain no-repeat!important;box-shadow:none!important;border-radius:0!important;transition:transform .2s}
+.dots i.on{background-image:url(../art/ui/bead_on.webp)!important;transform:scale(1.08)}
+.dots{gap:3px!important;max-width:60%!important;justify-content:center}
+@media (prefers-reduced-motion:reduce){body.speaking button.audio,.qlisten .i2{animation:none!important}}
+#prev.imgbtn,#next.imgbtn{width:66px!important;height:66px!important;min-width:0!important;padding:0!important;font-size:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  background-color:transparent!important;background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important;filter:drop-shadow(0 5px 4px #1b0a4a66)}
+#prev.imgbtn{background-image:url(../art/ui/btn_back.webp)!important}
+#next.imgbtn{background-image:url(../art/ui/btn_next.webp)!important;width:76px!important;height:76px!important}
+#next.imgbtn.fin{width:auto!important;height:auto!important;min-width:124px!important;padding:14px 22px!important;font-size:19px!important;color:#fff!important;font-weight:800;background-image:none!important;background:linear-gradient(#9cf58a,#2bb673)!important;border:3px solid #ffe27a!important;border-radius:26px!important;text-shadow:0 2px 0 #0003;box-shadow:0 6px 0 #178a53,0 10px 14px #1b0a4a55!important}
