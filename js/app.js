@@ -59,7 +59,7 @@ const starsFor = pct => pct >= 95 ? 3 : pct >= 80 ? 2 : pct >= 50 ? 1 : 0;
 // ---------- voice ----------
 let AMAP = {}, WMAP = {}, player = null, TEV = null;
 fetch("art/words/map.json").then(r => r.ok ? r.json() : {}).then(m => WMAP = m).catch(() => {});
-fetch("audio/" + C.lang + "/map.json").then(r => r.ok ? r.json() : {}).then(m => AMAP = m).catch(() => {});
+fetch("audio/" + C.lang + "/map.json", { cache: "no-store" }).then(r => r.ok ? r.json() : {}).then(m => AMAP = m).catch(() => {});
 if ("speechSynthesis" in window) { const f = () => { TEV = speechSynthesis.getVoices().find(v => /^te/i.test(v.lang)) || null; }; f(); speechSynthesis.onvoiceschanged = f; }
 let lipT = null;
 function setTalk(on) {
