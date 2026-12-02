@@ -79,6 +79,7 @@ function stopSpeech() {
 }
 const pick = a => a[Math.random() * a.length | 0];
 function speak(text, btn, then) {
+  (window.__mbsay = window.__mbsay || []).push(String(text || "").slice(0, 14));   // tiny log used by tests/repeat.e2e.js
   stopSpeech(); if (FX.muted || !text) return false;
   const my = tok;
   const end = () => { setTalk(false); btn && btn.classList.remove("playing"); };
@@ -106,6 +107,18 @@ function whenSpoken(my, cb, fallback) {
   document.addEventListener("mb-talk-start", st); document.addEventListener("mb-talk-end", en);
   const tm = setTimeout(() => { if (!started) fin(); }, fallback);
   return () => { done = true; document.removeEventListener("mb-talk-start", st); document.removeEventListener("mb-talk-end", en); clearTimeout(tm); };
+}
+let lastTouch = Date.now(); addEventListener("pointerdown", () => { lastTouch = Date.now(); }, true);
+// repeat `fn` after the child has been idle: first after d1 ms, then once more after d2 ms (stops on any screen change)
+function idleRepeat(my, fn, d1 = 9000, d2 = 12000) {
+  let n = 0;
+  const tick = d => setTimeout(() => {
+    if (my !== tok) return;
+    if (document.body.classList.contains("speaking") || Date.now() - lastTouch < d - 1500) return tick(2500);   // still talking or the child just touched something
+    fn(); if (++n < 2) tick(d2);
+  }, d);
+  const stop = () => { n = 99; };
+  return tick(d1), stop;
 }
 const frogReady = () => { const n = document.querySelector(".nxt"); if (n && !n.classList.contains("ready")) { n.classList.add("ready"); FX.frog(); } };
 const SPK = `<img class="i1" src="art/ui/btn_spk_off.webp" alt=""><img class="i2" src="art/ui/btn_spk_on.webp" alt="">`;
@@ -368,7 +381,7 @@ function lesson(wid, lid) {
     p.innerHTML = pages[i].h + `<span class="pg-no">${i + 1} / ${pages.length}</span>`;
     if (old) { old.classList.add(dir > 0 ? "out-next" : "out-prev"); setTimeout(() => old.remove(), 300); }
     book.appendChild(p);
-    { const nx = document.querySelector(".nxt"); if (nx) nx.classList.remove("ready"); whenSpoken(my, frogReady, pages[i].say ? 4500 : 900); }
+    { const nx = document.querySelector(".nxt"); if (nx) nx.classList.remove("ready"); whenSpoken(my, () => { frogReady(); if (pages[i].say) idleRepeat(my, () => speak(pages[i].say), 9000, 12000); }, pages[i].say ? 4500 : 900); }
     const ab = p.querySelector(".audio"); const spk = $("#spk"); spk.innerHTML = ab ? ab.outerHTML : ""; if (ab) ab.remove(); wireAudio(spk); wireAudio(p);
     const bub = $("#bub"); bub.textContent = pages[i].b || ""; bub.style.animation = "none"; void bub.offsetWidth; bub.style.animation = "";
     $("#dots").innerHTML = pages.map((_, k) => `<i class="${k <= i ? "on" : ""}"></i>`).join("");
@@ -453,6 +466,7 @@ function exam(wid, onlyLesson) {
     const playQ = () => speak(q.pq, null, q.stim ? () => speak(q.stim) : null);
     $("#qplay").onclick = () => { FX.pop(); if (document.body.classList.contains("speaking")) stopSpeech(); else playQ(); };
     setTimeout(() => { if (myq === tok) playQ(); }, 500);
+    whenSpoken(myq, () => idleRepeat(myq, playQ, 10000, 12000), 5000);
     const pose = (el, f) => { if (el) { el.src = f; el.dataset.src0 = f; } };
     const mood = e => { const T = $("#qteach"); if (T && T.hasAttribute("data-nolip")) { T.classList.remove("cheerhop"); void T.offsetWidth; if (e === "cheer") { T.classList.add("cheerhop"); setTimeout(() => FX.boing(), 80); } } const o = { cheer: "celebrate", oops: "encourage" }[e] || "happy"; pose($("#qowl"), `art/mascot/${o}.webp`); if (!$("#qteach").hasAttribute("data-nolip")) pose($("#qteach"), `art/teacher/${e === "cheer" ? "happy" : "idle"}.webp`); setTimeout(() => { pose($("#qowl"), "art/mascot/happy.webp"); if (!$("#qteach").hasAttribute("data-nolip")) pose($("#qteach"), "art/teacher/idle.webp"); }, 1400); };
     let tried = false;
@@ -469,7 +483,7 @@ function exam(wid, onlyLesson) {
         mood("cheer"); const pr = pick(PHRASES.praise); if (q.say) speak(q.say, null, () => speak(pr)); else speak(pr);
         app.querySelectorAll(".choice").forEach(x => x.disabled = true);
         setTimeout(() => { k++; k < qs.length ? ask() : done(); }, 2200);
-      } else { tried = true; combo = 0; FX.bad(); b.classList.add("wrong"); mood("oops"); $("#cheer").className = "cheer no"; $("#cheer").textContent = isTest ? "Not this one…" : "Try again 🙂"; $("#combo").textContent = ""; speak(pick(PHRASES.warn)); }
+      } else { tried = true; combo = 0; FX.bad(); b.classList.add("wrong"); mood("oops"); $("#cheer").className = "cheer no"; $("#cheer").textContent = isTest ? "Not this one…" : "Try again 🙂"; $("#combo").textContent = ""; speak(pick(PHRASES.warn), null, () => setTimeout(() => { if (myq === tok) playQ(); }, 1200)); }
     });
   }
   async function done() {
