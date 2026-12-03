@@ -86,6 +86,10 @@
    "s": "done"
   },
   {
+   "t": "11 scene islands (ChatGPT) shown on each world page header",
+   "s": "done"
+  },
+  {
    "t": "Home v3: Amma centred, progress shown on each island (x/y + ring), frog on Continue, identical on all phones",
    "s": "done"
   },
@@ -102,9 +106,8 @@
    "s": "done"
   },
   {
-   "t": "Welcome islands: re-layout with equal spacing via separate island images (needs ChatGPT: 11 islands + empty sky)",
-   "s": "todo",
-   "n": "Thursday: prompts ready in chat; interim numbering fixed"
+   "t": "Home v4: ChatGPT letter-plaque design, jewelled Teacher Amma, sky background, fits every screen (tests on 6 sizes)",
+   "s": "done"
   },
   {
    "t": "Teacher name for Amma (not 'Chitti'): choose a name, e.g. Sharada Teacher",
@@ -163,7 +166,7 @@
   {
    "t": "Word illustrations (259 pictures)",
    "s": "todo",
-   "n": "120 of ~259 done (W1–W24); ~130 left"
+   "n": "139 of ~259 done (W1–W27); ~120 left"
   },
   {
    "t": "Teacher voice clips (Vindemiatrix): 18 of ~600 live, daily job running",

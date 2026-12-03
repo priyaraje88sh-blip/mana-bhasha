@@ -236,47 +236,50 @@ function admin() {
 // ---------- welcome: Teacher Amma tells how far the learner has come ----------
 function home() { return welcome(); }
 function welcome() {
+  document.body.classList.add("inlesson", "welcoming");
   const all = C.worlds.reduce((s, w) => s + w.lessons.length, 0), done = Object.keys(S.done).length;
   const pct = all ? Math.min(99, Math.round(100 * done / all)) : 0, tests = Object.keys(S.exams).length;
   const nextW = C.worlds.find(w => !S.exams[w.id] && unlocked(w)) || C.worlds[0];
   const nextL = nextW.lessons.find(l => !S.done[l.id]) || nextW.lessons[0];
-  const left = all - done;
-  const hello = done ? (adult() ? "Welcome back" : "నమస్కారం! Welcome back") : (adult() ? "Welcome" : "నమస్కారం! Welcome");
-  const caps = [
-    "I came to teach you Telugu, step by step.",
-    adult() ? "Grown-ups can learn too, from the first letter onward." : "Children and grown-ups can all learn here.",
-    "From your very first letter to a Master's level of Telugu.",
-    done ? `${done} lessons so far, there is always more to learn!` : `${all} lessons in ${C.worlds.length} worlds are waiting!`
-  ];
-  // island badge anchors (x, y in the 1024x1536 artwork), in the same order as the worlds
-  const AN = [[195, 215, 395], [410, 145, 345], [648, 140, 345], [868, 220, 395], [140, 400, 625], [880, 400, 630], [141, 645, 885], [885, 640, 885], [160, 900, 1120], [848, 1075, 1365], [200, 1110, 1370]];   // island: centre x, top y, bottom y in the 1024x1536 artwork
-  const badges = C.worlds.map((w, k) => { const p = worldProgress(w), lock = !unlocked(w) && !p.d, full = p.pct >= 100;
-    return `<button class="ibadge ${full ? "full" : p.d ? "part" : "new"} ${lock ? "lock" : ""}" data-w="${w.id}" data-ax="${AN[k][0]}" data-ay="${AN[k][1]}" style="--p:${p.pct};--c:${w.color}" aria-label="${esc(w.en)}"><span>${full ? "✓" : k + 1}</span></button>`; }).join("");
-  const badges2 = C.worlds.map((w, k) => { const p = worldProgress(w), lock = !unlocked(w) && !p.d, full = p.pct >= 100;
-    const x = (AN[k][0] / 10.24).toFixed(2), y = ((AN[k][1] + 34) / 15.36).toFixed(2), ly = 40;
-    return `<button class="ibadge ${full ? "full" : p.d ? "part" : "new"} ${lock ? "lock" : ""}" data-w="${w.id}" style="left:${x}%;top:${y}%;--p:${p.pct};--c:${w.color};--ly:${ly}" aria-label="${esc(w.en)}"><span>${k + 1}</span>${full ? '<i class="pip">★</i>' : ""}<em class="ilab">${p.d}/${p.n}${S.exams[w.id] ? " ★" : ""}</em></button>`; }).join("");
-  const amma = (() => { const o = outfitFor(1); return teachTag(o, "wt", "wamma").replace(`art/teacher/${o}.webp`, `art/teacher/${o}_namaste.webp`).replace('data-dir="R"', 'data-dir="N"'); })();
-  app.innerHTML = `<div class="wscene" id="wsc"><div class="wfit" id="wfit"><img class="wbgi" src="art/bg/bg_welcome.webp" alt="" decoding="async">${badges2}
-      <div class="wammabox">${amma}</div>
-      <div class="wcap" id="wcap">${esc(caps[0])}</div></div>
-    <div class="wstart"><div class="wsum"><b id="rp">0%</b> · ${done} / ${all} lessons · ${tests} / ${C.worlds.length} tests</div>
-      <span class="nxt big"><img class="frog" src="art/words/w017.webp" alt="" aria-hidden="true"><button class="btn go big" id="wgo">${done ? "Continue ▶" : "Start ▶"}</button></span>
-      <div class="wlinks"><button data-plans>⭐ Unlock</button><button data-road>🗺️ Path</button><button data-parent>Parents</button><button data-about>About</button></div>
-      <p class="wlegal"><a href="legal/pricing.html">Pricing</a> · <a href="legal/terms.html">Terms</a> · <a href="legal/privacy.html">Privacy</a> · <a href="legal/refund.html">Refunds</a> · <a href="legal/shipping.html">Delivery</a> · <a href="legal/contact.html">Contact</a></p></div></div>`;
-  const fit = () => { const sc = $("#wsc"); if (!sc) return; const W = sc.clientWidth, H = sc.clientHeight, s = Math.max(W / 1024, .84 * H / 1536);
-    const f = $("#wfit"); f.style.setProperty("--s", s); f.style.width = 1024 * s + "px"; f.style.height = 1536 * s + "px"; f.style.left = (W - 1024 * s) / 2 + "px"; f.style.top = "0px"; };
-  fit(); addEventListener("resize", fit); if (window.ResizeObserver) new ResizeObserver(fit).observe($("#wsc"));
-  whenSpoken(tok, frogReady, 2200); setTimeout(() => FX.chime(), 500);
-  document.querySelectorAll(".wlinks [data-plans]").forEach(b => b.onclick = () => go("plans"));
-  $(".wlinks [data-road]").onclick = () => go("roadmap"); $(".wlinks [data-parent]").onclick = () => go("parent");
-  $(".wlinks [data-about]").onclick = () => go("about");
+  // what each plaque shows: a few real letters / words of that world (so the child sees what is inside)
+  const FACE = { achulu: ["అ ఆ ఇ", "అచ్చులు"], hallulu: ["క ఖ గ", "హల్లులు"], gunintalu: ["కా కి కీ", "గుణింతాలు"], vattulu: ["క్క త్త", "ఒత్తులు"], padalu: ["అమ్మ ఆవు", "పదాలు"], matalu: ["నమస్తే", "మాటలు"],
+    vakyalu: ["నేను వెళ్తా", "వాక్యాలు"], jeevitam: ["ఎంత?", "నిజ జీవితం"], chaduvu: ["✍ ఆ", "చదువు-రాత"], patalu: ["చంద్ర మామా", "పాటలు"], vruttiparam: ["శుభో దయం", "ధారాళంగా"] };
+  const plaques = C.worlds.map((w, k) => { const p = worldProgress(w), mastered = !!S.exams[w.id], lock = !unlocked(w) && !p.d, f = FACE[w.id] || [w.te, w.en];
+    return `<button class="hp ${mastered ? "gold" : lock ? "lock" : ""}" data-w="${w.id}" data-k="${k}" aria-label="${esc(w.en)}">
+      <i class="bg"></i><b class="ft te">${f[0]}</b><span class="med">${k + 1}</span>${mastered ? '<span class="stb"></span>' : ""}
+      <span class="lab te">${f[1]}</span><span class="trk"><u style="width:${p.pct}%"></u></span></button>`; }).join("");
+  app.innerHTML = `<div class="hscene" id="hs"><div class="hcol" id="hc">
+      <div class="hgrid" id="hg">${plaques}</div>
+      <div class="hamma" id="ha"><img class="hteach" id="wt" data-talk data-nolip src="art/home/teacher.webp" alt=""></div>
+      <div class="hbot" id="hb"><div class="wsum"><b id="rp">0%</b> · ${done} / ${all} lessons · ${tests} / ${C.worlds.length} tests</div>
+        <span class="nxt big"><img class="frog" src="art/words/w017.webp" alt="" aria-hidden="true"><button class="btn go big" id="wgo">${done ? "Continue ▶" : "Start ▶"}</button></span>
+        <div class="wlinks"><button data-plans>⭐ Unlock</button><button data-road>🗺️ Path</button><button data-parent>Parents</button><button data-about>About</button></div>
+        <p class="wlegal"><a href="legal/pricing.html">Pricing</a> · <a href="legal/terms.html">Terms</a> · <a href="legal/privacy.html">Privacy</a> · <a href="legal/refund.html">Refunds</a> · <a href="legal/shipping.html">Delivery</a> · <a href="legal/contact.html">Contact</a></p></div>
+    </div></div>`;
+  // ---- layout from the REAL screen size: one column of width LW (phone-shaped even on tablets/desktops/TVs) ----
+  const fit = () => { const sc = $("#hs"); if (!sc) return; const W = sc.clientWidth, H = sc.clientHeight;
+    const LW = Math.min(W, H * 0.58), hc = $("#hc"); hc.style.width = LW + "px"; hc.style.left = (W - LW) / 2 + "px";
+    const top = Math.max(86, H * 0.095), hb0 = $("#hb"), bot = (hb0 ? hb0.offsetHeight : 160) + 16;
+    const avail = H - top - bot;
+    let pitch = Math.min(avail / 6, (LW * 0.335) * 0.8 + 10), ph = pitch - 10, pw = Math.min(LW * 0.335, ph / 0.8);
+    ph = pw * 0.8; pitch = Math.min(avail / 6, ph * 1.32); const y0 = top + (avail - 6 * pitch) / 2 + (pitch - ph) / 2 - 4;
+    const gx = LW * 0.025;
+    document.querySelectorAll(".hp").forEach(p => { const k = +p.dataset.k, row = k === 10 ? 5 : k >> 1, left = k % 2 === 0, cx = k === 10 ? LW / 2 - pw / 2 : left ? gx : LW - gx - pw;
+      p.style.cssText = `left:${cx}px;top:${y0 + row * pitch}px;width:${pw}px;height:${ph}px;--pw:${pw}px`; });
+    document.querySelectorAll(".hp .ft").forEach(f => { let z = pw * 0.21; f.style.fontSize = z + "px"; let n = 0; while (f.scrollWidth > f.clientWidth + 1 && n++ < 14) { z *= 0.93; f.style.fontSize = z + "px"; } });
+    document.querySelectorAll(".hp .lab").forEach(f => { let z = pw * 0.115; f.style.fontSize = z + "px"; let n = 0; while (f.scrollWidth > f.clientWidth + 1 && n++ < 14) { z *= 0.93; f.style.fontSize = z + "px"; } });
+    const cw = LW - 2 * (gx + pw) - 6, ah = Math.min(cw / 0.305, 5 * pitch - 6), ha = $("#ha");
+    ha.style.cssText = `left:${LW / 2}px;top:${y0 + 5 * pitch - ah - 4}px;height:${ah}px;width:${ah * 0.305}px`;
+    };
+  fit(); addEventListener("resize", fit); if (window.ResizeObserver) new ResizeObserver(fit).observe($("#hs"));
+  document.querySelectorAll(".hp").forEach(b => b.onclick = () => { FX.whoosh(); stopSpeech(); go("world/" + b.dataset.w); });
   const my = tok, rp = $("#rp"); let t0 = null;
-  const step = ts => { if (my !== tok) return; t0 = t0 || ts; const k = Math.min(1, (ts - t0) / 1400), e = 1 - Math.pow(1 - k, 3); const v = Math.round(pct * e);
-    rp.textContent = v + "%"; if (k < 1) requestAnimationFrame(step); };
+  const step = ts => { if (my !== tok) return; t0 = t0 || ts; const k = Math.min(1, (ts - t0) / 1400), e = 1 - Math.pow(1 - k, 3); rp.textContent = Math.round(pct * e) + "%"; if (k < 1) requestAnimationFrame(step); };
   setTimeout(() => requestAnimationFrame(step), 350);
-  let ci = 0; const capT = setInterval(() => { if (my !== tok || !$("#wcap")) { clearInterval(capT); return; } ci = (ci + 1) % caps.length; const c = $("#wcap"); c.classList.remove("in"); void c.offsetWidth; c.textContent = caps[ci]; c.classList.add("in"); }, 3600);
   if (!sessionStorage.getItem("mb_spoke")) { sessionStorage.setItem("mb_spoke", "1"); setTimeout(() => { if (my === tok) speak(PHRASES.welcome); }, 600); }
-  document.querySelectorAll(".ibadge").forEach(b => b.onclick = () => { FX.whoosh(); stopSpeech(); go("world/" + b.dataset.w); });
+  whenSpoken(tok, frogReady, 2200); setTimeout(() => FX.chime(), 500);
+  $(".wlinks [data-plans]").onclick = () => go("plans"); $(".wlinks [data-road]").onclick = () => go("roadmap");
+  $(".wlinks [data-parent]").onclick = () => go("parent"); $(".wlinks [data-about]").onclick = () => go("about");
   $("#wgo").onclick = () => { FX.pop(); stopSpeech(); go(done ? `lesson/${nextW.id}/${nextL.id}` : ""); if (!done) route(); };
 }
 
@@ -322,7 +325,7 @@ function world(id) {
   const w = C.worlds.find(x => x.id === id); if (!w) return home();
   document.documentElement.style.setProperty("--c", w.color);
   const allDone = w.lessons.every(l => S.done[l.id]);
-  app.innerHTML = `<div class="whead"><span class="orb te">${w.icon}</span><div><h2 class="te" style="margin:0">${w.te}</h2><div class="muted">${w.en}</div></div></div>
+  app.innerHTML = `<div class="whead"><img class="isl2" src="art/islands2/${w.id}.webp" alt="" decoding="async"><div><h2 class="te" style="margin:0">${w.te}</h2><div class="muted">${w.en}</div></div></div>
     ${guide(w.intro, "think")}
     <div class="wprog"><i style="width:${worldProgress(w).pct}%"></i><span>${worldProgress(w).d} / ${w.lessons.length} lessons${S.exams[w.id] ? " · test " + S.exams[w.id] + "%" : " · test not yet"}</span></div>
     <div class="lessons">${w.lessons.map((l, i) => `<button class="lesson ${S.done[l.id] ? "done" : ""} ${canLesson(w, l) ? "" : "lockd"}" data-l="${l.id}" style="animation-delay:${i * .05}s">
