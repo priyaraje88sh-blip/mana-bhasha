@@ -381,7 +381,7 @@ function lesson(wid, lid) {
     p.innerHTML = pages[i].h + `<span class="pg-no">${i + 1} / ${pages.length}</span>`;
     if (old) { old.classList.add(dir > 0 ? "out-next" : "out-prev"); setTimeout(() => old.remove(), 300); }
     book.appendChild(p);
-    { const nx = document.querySelector(".nxt"); if (nx) nx.classList.remove("ready"); whenSpoken(my, () => { frogReady(); if (pages[i].say) idleRepeat(my, () => speak(pages[i].say), 9000, 12000); }, pages[i].say ? 4500 : 900); }
+    { const nx = document.querySelector(".nxt"); if (nx) nx.classList.remove("ready"); whenSpoken(my, () => { frogReady(); if (pages[i].say) idleRepeat(my, () => speak(pages[i].say), 7000, 10000); }, pages[i].say ? 4500 : 900); }
     const ab = p.querySelector(".audio"); const spk = $("#spk"); spk.innerHTML = ab ? ab.outerHTML : ""; if (ab) ab.remove(); wireAudio(spk); wireAudio(p);
     const bub = $("#bub"); bub.textContent = pages[i].b || ""; bub.style.animation = "none"; void bub.offsetWidth; bub.style.animation = "";
     $("#dots").innerHTML = pages.map((_, k) => `<i class="${k <= i ? "on" : ""}"></i>`).join("");
@@ -466,7 +466,7 @@ function exam(wid, onlyLesson) {
     const playQ = () => speak(q.pq, null, q.stim ? () => speak(q.stim) : null);
     $("#qplay").onclick = () => { FX.pop(); if (document.body.classList.contains("speaking")) stopSpeech(); else playQ(); };
     setTimeout(() => { if (myq === tok) playQ(); }, 500);
-    whenSpoken(myq, () => idleRepeat(myq, playQ, 10000, 12000), 5000);
+    whenSpoken(myq, () => idleRepeat(myq, playQ, 8000, 10000), 5000);
     const pose = (el, f) => { if (el) { el.src = f; el.dataset.src0 = f; } };
     const mood = e => { const T = $("#qteach"); if (T && T.hasAttribute("data-nolip")) { T.classList.remove("cheerhop"); void T.offsetWidth; if (e === "cheer") { T.classList.add("cheerhop"); setTimeout(() => FX.boing(), 80); } } const o = { cheer: "celebrate", oops: "encourage" }[e] || "happy"; pose($("#qowl"), `art/mascot/${o}.webp`); if (!$("#qteach").hasAttribute("data-nolip")) pose($("#qteach"), `art/teacher/${e === "cheer" ? "happy" : "idle"}.webp`); setTimeout(() => { pose($("#qowl"), "art/mascot/happy.webp"); if (!$("#qteach").hasAttribute("data-nolip")) pose($("#qteach"), "art/teacher/idle.webp"); }, 1400); };
     let tried = false;
@@ -480,9 +480,14 @@ function exam(wid, onlyLesson) {
         if (!tried) { right++; combo++; } else combo = 0;
         const cb = $("#combo"); if (combo >= 2) { cb.textContent = `×${combo} 🔥`; cb.classList.remove("show"); void cb.offsetWidth; cb.classList.add("show"); }
         $("#cheer").className = "cheer"; $("#cheer").textContent = tried ? "Got it 👍" : ["బాగుంది! ⭐", "Super! 🎉", "భలే! 🌟", "Wow! 💖"][k % 4];
-        mood("cheer"); const pr = pick(PHRASES.praise); if (q.say) speak(q.say, null, () => speak(pr)); else speak(pr);
+        mood("cheer"); const pr = pick(PHRASES.praise);
         app.querySelectorAll(".choice").forEach(x => x.disabled = true);
-        setTimeout(() => { k++; k < qs.length ? ask() : done(); }, 2200);
+        // go on ONLY after the teacher has finished the word AND the praise (never cut off), with a calm minimum of 2 s and a 12 s safety net
+        const tAns = Date.now(); let adv = false;
+        const nextQ = () => { if (adv || myq !== tok) return; adv = true; k++; k < qs.length ? ask() : done(); };
+        const after = () => setTimeout(nextQ, Math.max(800, 2000 - (Date.now() - tAns)));
+        setTimeout(nextQ, 12000);
+        if (q.say) speak(q.say, null, () => speak(pr, null, after)); else speak(pr, null, after);
       } else { tried = true; combo = 0; FX.bad(); b.classList.add("wrong"); mood("oops"); $("#cheer").className = "cheer no"; $("#cheer").textContent = isTest ? "Not this one…" : "Try again 🙂"; $("#combo").textContent = ""; speak(pick(PHRASES.warn), null, () => setTimeout(() => { if (myq === tok) playQ(); }, 1200)); }
     });
   }
