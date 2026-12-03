@@ -61,6 +61,8 @@ fetch("data.json?" + Date.now()).then(r => r.json()).then(d => {
 
   <h2>Lessons in each world</h2>${d.worlds.map(w => `<details class="card"><summary><b class="te">${esc(w.te)}</b> — ${w.lessons} lessons</summary><ol class="te">${w.titles.map(t => `<li>${esc(t)}</li>`).join("")}</ol></details>`).join("")}
 
+  <h2>💰 డబ్బు · Money (last 90 days)</h2><div class="card" id="money"><input id="pin" type="password" placeholder="PIN" style="font-size:18px;padding:10px;width:100%;box-sizing:border-box;border-radius:10px;border:2px solid #ead9a8"><button class="btn go" id="mbtn" style="margin-top:8px">Show money</button><div id="mout"></div></div>
+
   <h2>What was done (latest first)</h2><div class="card"><table class="log">${d.log.map(l => `<tr><td>${esc(l.d)}</td><td>${esc(l.s)}</td></tr>`).join("")}</table></div>
 
   <h2>Open the app</h2>
@@ -68,6 +70,19 @@ fetch("data.json?" + Date.now()).then(r => r.json()).then(d => {
   <a class="btn" href="../?owner=0">Open the app as a customer sees it (locks ON)</a>
   <a class="btn" href="../#admin">Main-app owner page: unlock everything on this phone</a>
   <p class="foot">${d.status.notes.map(esc).join("<br>")}</p>`;
+  const rs = (a, c) => (c === "INR" ? "₹" : "$") + (a / 100).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+  const showMoney = async () => {
+    const pin = $("#pin").value || sessionStorage.getItem("mbpin") || ""; if (!pin) return;
+    $("#mout").innerHTML = "<p>Loading…</p>";
+    const r = await fetch("/api/money", { method: "POST", body: JSON.stringify({ pin }) }).catch(() => null);
+    const m = r && await r.json().catch(() => ({}));
+    if (!m || m.error) { $("#mout").innerHTML = "<p>⚠️ " + (!m ? "No internet" : m.error === "wrong_pin" ? "Wrong PIN" : m.error === "no_pin_set" ? "PIN not set yet in Cloudflare" : m.error) + "</p>"; return; }
+    sessionStorage.setItem("mbpin", pin); $("#pin").hidden = true;
+    const cs = Object.keys(m.totals);
+    $("#mout").innerHTML = (cs.length ? cs.map(c => { const t = m.totals[c]; return `<p style="font-size:20px"><b>${rs(t.paid - t.refunded, c)}</b> received (${t.count} payments)<br><small>Refunds: ${t.refunds} (${rs(t.refunded, c)}) · Failed tries: ${t.failed}</small></p>`; }).join("") : "<p>No payments yet.</p>")
+      + (m.list.length ? "<table>" + m.list.map(p => `<tr><td>${new Date(p.t * 1000).toLocaleDateString("en-GB")}</td><td>${rs(p.amt, p.cur)}</td><td>${p.st === "captured" ? "✅ paid" : p.st === "refunded" ? "↩️ refunded" : p.st === "failed" ? "❌ failed" : esc(p.st)}</td><td><small>${esc(p.who)}</small></td></tr>`).join("") + "</table>" : "");
+  };
+  $("#mbtn").onclick = showMoney; if (sessionStorage.getItem("mbpin")) showMoney();
   $("#inst").onclick = async () => { if (dip) { dip.prompt(); dip = null; } else alert("Chrome menu ⋮ → Install app"); };
   if (dip) $("#inst").hidden = false;
 }).catch(() => { $("#m").innerHTML = "<p>Could not load data. Check internet and reload.</p>"; });
