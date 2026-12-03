@@ -471,7 +471,8 @@ function exam(wid, onlyLesson) {
     setTimeout(() => { if (myq === tok) playQ(); }, 500);
     whenSpoken(myq, () => idleRepeat(myq, playQ, 8000, 10000), 5000);
     const pose = (el, f) => { if (el) { el.src = f; el.dataset.src0 = f; } };
-    const mood = e => { const T = $("#qteach"); if (T && T.hasAttribute("data-nolip")) { T.classList.remove("cheerhop"); void T.offsetWidth; if (e === "cheer") { T.classList.add("cheerhop"); setTimeout(() => FX.boing(), 80); } } const o = { cheer: "celebrate", oops: "encourage" }[e] || "happy"; pose($("#qowl"), `art/mascot/${o}.webp`); if (!$("#qteach").hasAttribute("data-nolip")) pose($("#qteach"), `art/teacher/${e === "cheer" ? "happy" : "idle"}.webp`); setTimeout(() => { pose($("#qowl"), "art/mascot/happy.webp"); if (!$("#qteach").hasAttribute("data-nolip")) pose($("#qteach"), "art/teacher/idle.webp"); }, 1400); };
+    const mood = e => { const T = $("#qteach"); if (T && T.hasAttribute("data-nolip")) { T.classList.remove("cheerhop"); void T.offsetWidth; if (e === "cheer") { T.classList.add("cheerhop"); setTimeout(() => FX.boing(), 80); }
+      if (T.dataset.outfit === "o1") { const jp = e === "cheer" ? "j_clap" : e === "oops" ? "j_encourage" : null; if (jp) { T.src = `art/teacher/${jp}.webp`; setTimeout(() => { if (T.dataset.outfit === "o1") T.src = "art/teacher/o1.webp"; }, 1500); } } } const o = { cheer: "celebrate", oops: "encourage" }[e] || "happy"; pose($("#qowl"), `art/mascot/${o}.webp`); if (!$("#qteach").hasAttribute("data-nolip")) pose($("#qteach"), `art/teacher/${e === "cheer" ? "happy" : "idle"}.webp`); setTimeout(() => { pose($("#qowl"), "art/mascot/happy.webp"); if (!$("#qteach").hasAttribute("data-nolip")) pose($("#qteach"), "art/teacher/idle.webp"); }, 1400); };
     let tried = false;
     let lockUntil = 0;
     app.querySelectorAll(".choice").forEach(b => b.onclick = () => {

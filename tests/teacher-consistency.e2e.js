@@ -21,7 +21,7 @@ const { chromium, devices } = require('playwright');
         await bt.click({ timeout: 600 }).catch(() => {}); await p.waitForTimeout(120);
         const src = await p.evaluate(() => { const t = document.querySelector('#qteach'); return t ? t.src : ''; });
         checked++; const file = src.split('/').pop().replace('.webp', '');
-        const ok = before === 'idle' ? /^(idle|happy|speak_a|speak_b)$/.test(file) : file === before;
+        const ok = before === 'idle' ? /^(idle|happy|speak_a|speak_b)$/.test(file) : (file === before || (before === 'o1' && /^(o1|j_)/.test(file)));
         if (!ok) { bad++; console.log('WRONG OUTFIT in', w, 'expected', before, 'got', file); }
         if (await p.evaluate(() => !!document.querySelector('.choice.right'))) break;
       }
