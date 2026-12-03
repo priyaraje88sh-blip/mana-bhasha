@@ -17,7 +17,7 @@ Daily audio job trig_01EajH1ah1T1MaaEVdHtopcJ keeps running (owner said don't st
 - Owner unlock: tap logo tiles "మ న భా ష" 5× (or ?owner=1). Admin app: /admin.
 - Teacher name in UI = "Sarada Teacher" (app.js strings) done.
 - SEO done by me 3 Dec: og tags + JSON-LD (Article, Breadcrumb, WebSite) on 4 SEO pages + home, sitemap lastmod. Search Console manabhasha.com verified + sitemap submitted (7 pages). Request-indexing optional (owner account click) — skipped.
-- Money page in /admin (functions/api/money.js, read-only, needs Cloudflare variable ADMIN_PIN set by owner). Sarada+SEO merged to main 3 Dec.
+- ADMIN_PIN set in Cloudflare 3 Dec (owner). Money page in /admin (functions/api/money.js, read-only, needs Cloudflare variable ADMIN_PIN set by owner). Sarada+SEO merged to main 3 Dec.
 - Fixed 3 Dec: first-run screen (onboarding) body classes.
 
 ## Pending (owner decisions/to do)
