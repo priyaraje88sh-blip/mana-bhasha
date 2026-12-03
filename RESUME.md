@@ -34,3 +34,7 @@ This chat reached 83% of 1M context (MCP tools ~70k fixed). Start a NEW chat for
 
 ## How to work (same as the old chat)
 I CAN do everything in this repo + tests + screenshots. Cloudflare/GoDaddy/Razorpay/Search Console are the owner's logged-in accounts: guide him with annotated screenshots (he clicks). Do NOT say 'I can't do SEO' — SEO/domain/Search Console are finished; only monitoring remains.
+
+## Word sheets plan (3 Dec, owner doing in ChatGPT, delivers 4 Dec)
+113 words (13 rare letters w008,016,021,025,026,028,030,031,033,047,050,051,052 skipped) = 19 sheets, 3x2, magenta key. Prompts: design/sheets/sheets.json (+ owner page, artifact "బొమ్మల ప్రాంప్ట్‌లు (19)"). Sheet N ids in order TL,TM,TR,BL,BM,BR. Cut: python3 tools/add_words.py --grid=3x2 --key=magenta SHEET.png "id:తెలుగు" ... (last sheet has 5, BR empty). LOOK at each cut (check counts for number groups, no magenta fringe).
+Owner's order after that: free marketing content by me first (SEO/ads prep), then develop the course.

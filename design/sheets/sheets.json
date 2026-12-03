@@ -1,0 +1,380 @@
+[
+ {
+  "n": 1,
+  "ids": [
+   "w066",
+   "w071",
+   "w079",
+   "w105",
+   "w106",
+   "w107"
+  ],
+  "words": [
+   "పెద్ద",
+   "కష్టం",
+   "తల",
+   "ఏడు",
+   "ఎనిమిది",
+   "తొమ్మిది"
+  ],
+  "prompt": "Create ONE image, 3072 x 2048 px, a grid of 3 columns x 2 rows = six equal cells (1024 x 1024 each). Put exactly ONE picture in each cell, as follows. top-left: one very big friendly elephant, huge and tall; top-middle: a cute child pulling a very heavy big rock with a tired but trying face; top-right: a cute smiling child's head and neck only, big friendly face, pointing a hand to the head; bottom-left: a neat group of exactly 7 shiny red apples; bottom-middle: a neat group of exactly 8 shiny yellow bananas; bottom-right: a neat group of exactly 9 colourful balloons. Style: glossy, bright, cute children's 3D-cartoon illustration, big friendly shiny eyes and gentle smiles for characters, rich saturated colours, soft highlights, kid-friendly, the same style and same camera angle for all six. STRICT RULES: each picture perfectly centered in its cell and using at most 65% of the cell width and height, with a wide empty gap between it and the cell edges and between neighbouring pictures. Nothing may touch, cross or overlap a cell edge or another picture. Background: completely flat pure solid magenta #FF00FF everywhere (chroma-key), no gradient, no texture, no floor, no cast shadow, no glow or sparkles, no border lines, no frame, no text, no letters, no numbers, no labels. Do not use magenta anywhere inside the pictures. Draw exactly the number of items asked for."
+ },
+ {
+  "n": 2,
+  "ids": [
+   "w108",
+   "w132",
+   "w146",
+   "w147",
+   "w148",
+   "w149"
+  ],
+  "words": [
+   "పది",
+   "క్యారెట్",
+   "తిను",
+   "తాగు",
+   "రా",
+   "వెళ్ళు"
+  ],
+  "prompt": "Create ONE image, 3072 x 2048 px, a grid of 3 columns x 2 rows = six equal cells (1024 x 1024 each). Put exactly ONE picture in each cell, as follows. top-left: a neat group of exactly 10 golden stars; top-middle: one big orange carrot with green leaves; top-right: a happy child eating a plate of rice with a spoon; bottom-left: a happy child drinking water from a glass; bottom-middle: a smiling child waving a hand to say 'come here', walking toward the viewer; bottom-right: a smiling child with a school bag walking away, side view, waving goodbye. Style: glossy, bright, cute children's 3D-cartoon illustration, big friendly shiny eyes and gentle smiles for characters, rich saturated colours, soft highlights, kid-friendly, the same style and same camera angle for all six. STRICT RULES: each picture perfectly centered in its cell and using at most 65% of the cell width and height, with a wide empty gap between it and the cell edges and between neighbouring pictures. Nothing may touch, cross or overlap a cell edge or another picture. Background: completely flat pure solid magenta #FF00FF everywhere (chroma-key), no gradient, no texture, no floor, no cast shadow, no glow or sparkles, no border lines, no frame, no text, no letters, no numbers, no labels. Do not use magenta anywhere inside the pictures. Draw exactly the number of items asked for."
+ },
+ {
+  "n": 3,
+  "ids": [
+   "w150",
+   "w151",
+   "w152",
+   "w153",
+   "w154",
+   "w155"
+  ],
+  "words": [
+   "చూడు",
+   "విను",
+   "చదువు",
+   "రాయి",
+   "ఆడు",
+   "కూర్చో"
+  ],
+  "prompt": "Create ONE image, 3072 x 2048 px, a grid of 3 columns x 2 rows = six equal cells (1024 x 1024 each). Put exactly ONE picture in each cell, as follows. top-left: a child looking with big wide eyes through a magnifying glass; top-middle: a child cupping a hand behind the ear, listening carefully, music notes near; top-right: a child sitting and reading an open picture book; bottom-left: a child writing in a notebook with a pencil; bottom-middle: a happy child kicking a colourful ball; bottom-right: a child sitting on a small chair. Style: glossy, bright, cute children's 3D-cartoon illustration, big friendly shiny eyes and gentle smiles for characters, rich saturated colours, soft highlights, kid-friendly, the same style and same camera angle for all six. STRICT RULES: each picture perfectly centered in its cell and using at most 65% of the cell width and height, with a wide empty gap between it and the cell edges and between neighbouring pictures. Nothing may touch, cross or overlap a cell edge or another picture. Background: completely flat pure solid magenta #FF00FF everywhere (chroma-key), no gradient, no texture, no floor, no cast shadow, no glow or sparkles, no border lines, no frame, no text, no letters, no numbers, no labels. Do not use magenta anywhere inside the pictures. Draw exactly the number of items asked for."
+ },
+ {
+  "n": 4,
+  "ids": [
+   "w156",
+   "w157",
+   "w158",
+   "w159",
+   "w160",
+   "w161"
+  ],
+  "words": [
+   "నిలబడు",
+   "పెద్ద – చిన్న",
+   "పొడవు – పొట్టి",
+   "వేడి – చల్లని",
+   "కొత్త – పాత",
+   "మంచి – చెడు"
+  ],
+  "prompt": "Create ONE image, 3072 x 2048 px, a grid of 3 columns x 2 rows = six equal cells (1024 x 1024 each). Put exactly ONE picture in each cell, as follows. top-left: a child standing straight, smiling, arms by the side; top-middle: a big elephant and a tiny mouse side by side in the same cell (the pair shows big and small); top-right: a very tall giraffe and a short little puppy side by side (long and short); bottom-left: a steaming cup of hot tea and a glass of ice-cold water with ice cubes side by side; bottom-middle: a shiny new red shoe and an old worn dusty shoe side by side; bottom-right: a smiling happy face and a sad frowning face side by side, two round emoji-style faces. Style: glossy, bright, cute children's 3D-cartoon illustration, big friendly shiny eyes and gentle smiles for characters, rich saturated colours, soft highlights, kid-friendly, the same style and same camera angle for all six. STRICT RULES: each picture perfectly centered in its cell and using at most 65% of the cell width and height, with a wide empty gap between it and the cell edges and between neighbouring pictures. Nothing may touch, cross or overlap a cell edge or another picture. Background: completely flat pure solid magenta #FF00FF everywhere (chroma-key), no gradient, no texture, no floor, no cast shadow, no glow or sparkles, no border lines, no frame, no text, no letters, no numbers, no labels. Do not use magenta anywhere inside the pictures. Draw exactly the number of items asked for."
+ },
+ {
+  "n": 5,
+  "ids": [
+   "w162",
+   "w163",
+   "w164",
+   "w165",
+   "w166",
+   "w167"
+  ],
+  "words": [
+   "ఎక్కువ – తక్కువ",
+   "ఆకాశం",
+   "చంద్రుడు",
+   "నక్షత్రం",
+   "మేఘం",
+   "గాలి"
+  ],
+  "prompt": "Create ONE image, 3072 x 2048 px, a grid of 3 columns x 2 rows = six equal cells (1024 x 1024 each). Put exactly ONE picture in each cell, as follows. top-left: a big pile of 8 apples and a small pile of 2 apples side by side; top-middle: a bright blue sky with a few white clouds and a rainbow, round scene; top-right: a big glowing smiling full moon with a few stars, night sky round scene; bottom-left: one big golden shining five-pointed star; bottom-middle: one fluffy white cloud with raindrops falling; bottom-right: a gentle wind scene: swirling wind lines blowing leaves and a kite. Style: glossy, bright, cute children's 3D-cartoon illustration, big friendly shiny eyes and gentle smiles for characters, rich saturated colours, soft highlights, kid-friendly, the same style and same camera angle for all six. STRICT RULES: each picture perfectly centered in its cell and using at most 65% of the cell width and height, with a wide empty gap between it and the cell edges and between neighbouring pictures. Nothing may touch, cross or overlap a cell edge or another picture. Background: completely flat pure solid magenta #FF00FF everywhere (chroma-key), no gradient, no texture, no floor, no cast shadow, no glow or sparkles, no border lines, no frame, no text, no letters, no numbers, no labels. Do not use magenta anywhere inside the pictures. Draw exactly the number of items asked for."
+ },
+ {
+  "n": 6,
+  "ids": [
+   "w168",
+   "w169",
+   "w170",
+   "w171",
+   "w172",
+   "w173"
+  ],
+  "words": [
+   "నది",
+   "కొండ",
+   "సముద్రం",
+   "కుందేలు",
+   "ఎలుగుబంటి",
+   "నక్క"
+  ],
+  "prompt": "Create ONE image, 3072 x 2048 px, a grid of 3 columns x 2 rows = six equal cells (1024 x 1024 each). Put exactly ONE picture in each cell, as follows. top-left: a calm blue river flowing between green banks, round scene; top-middle: a green hill with trees and a small path, round scene; top-right: blue sea waves with a small sailing boat and sun, round scene; bottom-left: a fluffy white rabbit with long ears; bottom-middle: a friendly brown bear sitting; bottom-right: an orange fox with a bushy tail. Style: glossy, bright, cute children's 3D-cartoon illustration, big friendly shiny eyes and gentle smiles for characters, rich saturated colours, soft highlights, kid-friendly, the same style and same camera angle for all six. STRICT RULES: each picture perfectly centered in its cell and using at most 65% of the cell width and height, with a wide empty gap between it and the cell edges and between neighbouring pictures. Nothing may touch, cross or overlap a cell edge or another picture. Background: completely flat pure solid magenta #FF00FF everywhere (chroma-key), no gradient, no texture, no floor, no cast shadow, no glow or sparkles, no border lines, no frame, no text, no letters, no numbers, no labels. Do not use magenta anywhere inside the pictures. Draw exactly the number of items asked for."
+ },
+ {
+  "n": 7,
+  "ids": [
+   "w174",
+   "w175",
+   "w176",
+   "w177",
+   "w178",
+   "w179"
+  ],
+  "words": [
+   "పాము",
+   "గాడిద",
+   "గొర్రె",
+   "పంది",
+   "ఎద్దు",
+   "గేదె"
+  ],
+  "prompt": "Create ONE image, 3072 x 2048 px, a grid of 3 columns x 2 rows = six equal cells (1024 x 1024 each). Put exactly ONE picture in each cell, as follows. top-left: a cute friendly green snake coiled up; top-middle: a grey donkey standing; top-right: a fluffy white sheep; bottom-left: a cute pink pig; bottom-middle: a strong brown ox with horns, standing; bottom-right: a black buffalo with curved horns, standing. Style: glossy, bright, cute children's 3D-cartoon illustration, big friendly shiny eyes and gentle smiles for characters, rich saturated colours, soft highlights, kid-friendly, the same style and same camera angle for all six. STRICT RULES: each picture perfectly centered in its cell and using at most 65% of the cell width and height, with a wide empty gap between it and the cell edges and between neighbouring pictures. Nothing may touch, cross or overlap a cell edge or another picture. Background: completely flat pure solid magenta #FF00FF everywhere (chroma-key), no gradient, no texture, no floor, no cast shadow, no glow or sparkles, no border lines, no frame, no text, no letters, no numbers, no labels. Do not use magenta anywhere inside the pictures. Draw exactly the number of items asked for."
+ },
+ {
+  "n": 8,
+  "ids": [
+   "w180",
+   "w181",
+   "w182",
+   "w183",
+   "w184",
+   "w185"
+  ],
+  "words": [
+   "చిలుక",
+   "గద్ద",
+   "పావురం",
+   "గుడ్లగూబ",
+   "బాతు",
+   "బస్సు"
+  ],
+  "prompt": "Create ONE image, 3072 x 2048 px, a grid of 3 columns x 2 rows = six equal cells (1024 x 1024 each). Put exactly ONE picture in each cell, as follows. top-left: a green parrot with a red beak sitting on a branch; top-middle: a brown eagle with spread wings, friendly face; top-right: a white pigeon (dove) standing; bottom-left: a cute brown owl with big eyes; bottom-middle: a yellow duck swimming; bottom-right: a colourful red city bus, side view, smiling friendly. Style: glossy, bright, cute children's 3D-cartoon illustration, big friendly shiny eyes and gentle smiles for characters, rich saturated colours, soft highlights, kid-friendly, the same style and same camera angle for all six. STRICT RULES: each picture perfectly centered in its cell and using at most 65% of the cell width and height, with a wide empty gap between it and the cell edges and between neighbouring pictures. Nothing may touch, cross or overlap a cell edge or another picture. Background: completely flat pure solid magenta #FF00FF everywhere (chroma-key), no gradient, no texture, no floor, no cast shadow, no glow or sparkles, no border lines, no frame, no text, no letters, no numbers, no labels. Do not use magenta anywhere inside the pictures. Draw exactly the number of items asked for."
+ },
+ {
+  "n": 9,
+  "ids": [
+   "w186",
+   "w187",
+   "w188",
+   "w189",
+   "w190",
+   "w191"
+  ],
+  "words": [
+   "కారు",
+   "విమానం",
+   "సైకిలు",
+   "పడవ",
+   "ఆటో",
+   "లారీ"
+  ],
+  "prompt": "Create ONE image, 3072 x 2048 px, a grid of 3 columns x 2 rows = six equal cells (1024 x 1024 each). Put exactly ONE picture in each cell, as follows. top-left: a small blue car, side view, friendly; top-middle: a white aeroplane flying, side view; top-right: a red bicycle, side view; bottom-left: a small wooden boat on gentle water; bottom-middle: a yellow-and-green Indian auto-rickshaw, side view; bottom-right: a colourful Indian lorry (truck), side view. Style: glossy, bright, cute children's 3D-cartoon illustration, big friendly shiny eyes and gentle smiles for characters, rich saturated colours, soft highlights, kid-friendly, the same style and same camera angle for all six. STRICT RULES: each picture perfectly centered in its cell and using at most 65% of the cell width and height, with a wide empty gap between it and the cell edges and between neighbouring pictures. Nothing may touch, cross or overlap a cell edge or another picture. Background: completely flat pure solid magenta #FF00FF everywhere (chroma-key), no gradient, no texture, no floor, no cast shadow, no glow or sparkles, no border lines, no frame, no text, no letters, no numbers, no labels. Do not use magenta anywhere inside the pictures. Draw exactly the number of items asked for."
+ },
+ {
+  "n": 10,
+  "ids": [
+   "w192",
+   "w193",
+   "w194",
+   "w195",
+   "w196",
+   "w197"
+  ],
+  "words": [
+   "డాక్టర్",
+   "టీచర్",
+   "రైతు",
+   "పోలీసు",
+   "ఇంజనీర్",
+   "డ్రైవర్"
+  ],
+  "prompt": "Create ONE image, 3072 x 2048 px, a grid of 3 columns x 2 rows = six equal cells (1024 x 1024 each). Put exactly ONE picture in each cell, as follows. top-left: a friendly doctor with a stethoscope and white coat, smiling; top-middle: a friendly lady teacher in a saree pointing at a small blackboard; top-right: a farmer in a turban holding a sickle, standing in front of crops; bottom-left: a friendly police officer in uniform and cap, smiling; bottom-middle: a friendly engineer in a yellow helmet holding rolled drawings; bottom-right: a friendly driver holding a big steering wheel, smiling. Style: glossy, bright, cute children's 3D-cartoon illustration, big friendly shiny eyes and gentle smiles for characters, rich saturated colours, soft highlights, kid-friendly, the same style and same camera angle for all six. STRICT RULES: each picture perfectly centered in its cell and using at most 65% of the cell width and height, with a wide empty gap between it and the cell edges and between neighbouring pictures. Nothing may touch, cross or overlap a cell edge or another picture. Background: completely flat pure solid magenta #FF00FF everywhere (chroma-key), no gradient, no texture, no floor, no cast shadow, no glow or sparkles, no border lines, no frame, no text, no letters, no numbers, no labels. Do not use magenta anywhere inside the pictures. Draw exactly the number of items asked for."
+ },
+ {
+  "n": 11,
+  "ids": [
+   "w198",
+   "w199",
+   "w204",
+   "w210",
+   "w211",
+   "w212"
+  ],
+  "words": [
+   "పైలట్",
+   "శాస్త్రవేత్త",
+   "స్కేలు",
+   "పదకొండు",
+   "పన్నెండు",
+   "పదమూడు"
+  ],
+  "prompt": "Create ONE image, 3072 x 2048 px, a grid of 3 columns x 2 rows = six equal cells (1024 x 1024 each). Put exactly ONE picture in each cell, as follows. top-left: a friendly pilot in uniform and cap, smiling; top-middle: a friendly scientist in a white coat holding a colourful flask; top-right: one long wooden school ruler with marks; bottom-left: a neat group of exactly 11 golden stars in two neat rows; bottom-middle: a neat group of exactly 12 red apples in two neat rows; bottom-right: a neat group of exactly 13 colourful balloons. Style: glossy, bright, cute children's 3D-cartoon illustration, big friendly shiny eyes and gentle smiles for characters, rich saturated colours, soft highlights, kid-friendly, the same style and same camera angle for all six. STRICT RULES: each picture perfectly centered in its cell and using at most 65% of the cell width and height, with a wide empty gap between it and the cell edges and between neighbouring pictures. Nothing may touch, cross or overlap a cell edge or another picture. Background: completely flat pure solid magenta #FF00FF everywhere (chroma-key), no gradient, no texture, no floor, no cast shadow, no glow or sparkles, no border lines, no frame, no text, no letters, no numbers, no labels. Do not use magenta anywhere inside the pictures. Draw exactly the number of items asked for."
+ },
+ {
+  "n": 12,
+  "ids": [
+   "w213",
+   "w214",
+   "w215",
+   "w216",
+   "w217",
+   "w218"
+  ],
+  "words": [
+   "పద్నాలుగు",
+   "పదిహేను",
+   "పదహారు",
+   "పదిహేడు",
+   "పద్దెనిమిది",
+   "పంతొమ్మిది"
+  ],
+  "prompt": "Create ONE image, 3072 x 2048 px, a grid of 3 columns x 2 rows = six equal cells (1024 x 1024 each). Put exactly ONE picture in each cell, as follows. top-left: a neat group of exactly 14 yellow bananas; top-middle: a neat group of exactly 15 green leaves; top-right: a neat group of exactly 16 colourful pencils; bottom-left: a neat group of exactly 17 pink flowers; bottom-middle: a neat group of exactly 18 blue marbles; bottom-right: a neat group of exactly 19 orange fruits. Style: glossy, bright, cute children's 3D-cartoon illustration, big friendly shiny eyes and gentle smiles for characters, rich saturated colours, soft highlights, kid-friendly, the same style and same camera angle for all six. STRICT RULES: each picture perfectly centered in its cell and using at most 65% of the cell width and height, with a wide empty gap between it and the cell edges and between neighbouring pictures. Nothing may touch, cross or overlap a cell edge or another picture. Background: completely flat pure solid magenta #FF00FF everywhere (chroma-key), no gradient, no texture, no floor, no cast shadow, no glow or sparkles, no border lines, no frame, no text, no letters, no numbers, no labels. Do not use magenta anywhere inside the pictures. Draw exactly the number of items asked for."
+ },
+ {
+  "n": 13,
+  "ids": [
+   "w219",
+   "w220",
+   "w221",
+   "w222",
+   "w223",
+   "w224"
+  ],
+  "words": [
+   "ఇరవై",
+   "ముప్పై",
+   "నలభై",
+   "యాభై",
+   "అరవై",
+   "డెబ్బై"
+  ],
+  "prompt": "Create ONE image, 3072 x 2048 px, a grid of 3 columns x 2 rows = six equal cells (1024 x 1024 each). Put exactly ONE picture in each cell, as follows. top-left: 2 bundles, each bundle tied with a ribbon holding exactly 10 colourful pencils (20 pencils); top-middle: 3 bundles, each tied with a ribbon holding exactly 10 colourful pencils (30 pencils); top-right: 4 bundles, each tied with a ribbon holding exactly 10 colourful pencils (40 pencils); bottom-left: 5 bundles, each tied with a ribbon holding exactly 10 colourful pencils (50 pencils); bottom-middle: 6 bundles, each tied with a ribbon holding exactly 10 colourful pencils (60 pencils); bottom-right: 7 bundles, each tied with a ribbon holding exactly 10 colourful pencils (70 pencils). Style: glossy, bright, cute children's 3D-cartoon illustration, big friendly shiny eyes and gentle smiles for characters, rich saturated colours, soft highlights, kid-friendly, the same style and same camera angle for all six. STRICT RULES: each picture perfectly centered in its cell and using at most 65% of the cell width and height, with a wide empty gap between it and the cell edges and between neighbouring pictures. Nothing may touch, cross or overlap a cell edge or another picture. Background: completely flat pure solid magenta #FF00FF everywhere (chroma-key), no gradient, no texture, no floor, no cast shadow, no glow or sparkles, no border lines, no frame, no text, no letters, no numbers, no labels. Do not use magenta anywhere inside the pictures. Draw exactly the number of items asked for."
+ },
+ {
+  "n": 14,
+  "ids": [
+   "w225",
+   "w226",
+   "w227",
+   "w228",
+   "w229",
+   "w230"
+  ],
+  "words": [
+   "ఎనభై",
+   "తొంభై",
+   "వంద",
+   "వేసవి",
+   "వర్షాకాలం",
+   "చలికాలం"
+  ],
+  "prompt": "Create ONE image, 3072 x 2048 px, a grid of 3 columns x 2 rows = six equal cells (1024 x 1024 each). Put exactly ONE picture in each cell, as follows. top-left: 8 bundles, each tied with a ribbon holding exactly 10 colourful pencils (80 pencils); top-middle: 9 bundles, each tied with a ribbon holding exactly 10 colourful pencils (90 pencils); top-right: 10 bundles, each tied with a ribbon holding exactly 10 colourful pencils (100 pencils), arranged neatly; bottom-left: summer: a bright hot sun, a watermelon slice and a glass of juice; bottom-middle: rainy season: a child with a colourful umbrella and yellow raincoat in rain, puddle; bottom-right: winter: a child in a woollen cap, sweater and scarf, with a little steam of breath. Style: glossy, bright, cute children's 3D-cartoon illustration, big friendly shiny eyes and gentle smiles for characters, rich saturated colours, soft highlights, kid-friendly, the same style and same camera angle for all six. STRICT RULES: each picture perfectly centered in its cell and using at most 65% of the cell width and height, with a wide empty gap between it and the cell edges and between neighbouring pictures. Nothing may touch, cross or overlap a cell edge or another picture. Background: completely flat pure solid magenta #FF00FF everywhere (chroma-key), no gradient, no texture, no floor, no cast shadow, no glow or sparkles, no border lines, no frame, no text, no letters, no numbers, no labels. Do not use magenta anywhere inside the pictures. Draw exactly the number of items asked for."
+ },
+ {
+  "n": 15,
+  "ids": [
+   "w231",
+   "w232",
+   "w233",
+   "w234",
+   "w235",
+   "w236"
+  ],
+  "words": [
+   "వసంతం",
+   "చైత్రం",
+   "వైశాఖం",
+   "జ్యేష్ఠం",
+   "ఆషాఢం",
+   "శ్రావణం"
+  ],
+  "prompt": "Create ONE image, 3072 x 2048 px, a grid of 3 columns x 2 rows = six equal cells (1024 x 1024 each). Put exactly ONE picture in each cell, as follows. top-left: spring: blooming flowers and mango blossoms with a butterfly; top-middle: a small bowl of neem flowers, mango leaves and jaggery (spring festival food); top-right: a basket of ripe golden mangoes; bottom-left: a very hot bright sun over dry land with a palm-leaf hand fan; bottom-middle: first monsoon clouds with rain, a dancing peacock and green leaves; bottom-right: a colourful rakhi thread bracelet with beads. Style: glossy, bright, cute children's 3D-cartoon illustration, big friendly shiny eyes and gentle smiles for characters, rich saturated colours, soft highlights, kid-friendly, the same style and same camera angle for all six. STRICT RULES: each picture perfectly centered in its cell and using at most 65% of the cell width and height, with a wide empty gap between it and the cell edges and between neighbouring pictures. Nothing may touch, cross or overlap a cell edge or another picture. Background: completely flat pure solid magenta #FF00FF everywhere (chroma-key), no gradient, no texture, no floor, no cast shadow, no glow or sparkles, no border lines, no frame, no text, no letters, no numbers, no labels. Do not use magenta anywhere inside the pictures. Draw exactly the number of items asked for."
+ },
+ {
+  "n": 16,
+  "ids": [
+   "w237",
+   "w238",
+   "w239",
+   "w240",
+   "w241",
+   "w242"
+  ],
+  "words": [
+   "భాద్రపదం",
+   "ఆశ్వయుజం",
+   "కార్తీకం",
+   "మార్గశిరం",
+   "పుష్యం",
+   "మాఘం"
+  ],
+  "prompt": "Create ONE image, 3072 x 2048 px, a grid of 3 columns x 2 rows = six equal cells (1024 x 1024 each). Put exactly ONE picture in each cell, as follows. top-left: a green paddy field with heavy rain clouds and a small hut; top-middle: a colourful step-arrangement of traditional dolls (bommala koluvu); top-right: a row of lit clay oil lamps (diyas) glowing in the evening; bottom-left: a colourful rangoli (muggu) pattern with dots and flowers; bottom-middle: colourful kites flying in a blue sky; bottom-right: a cold misty morning with a small warm bonfire and a blanket. Style: glossy, bright, cute children's 3D-cartoon illustration, big friendly shiny eyes and gentle smiles for characters, rich saturated colours, soft highlights, kid-friendly, the same style and same camera angle for all six. STRICT RULES: each picture perfectly centered in its cell and using at most 65% of the cell width and height, with a wide empty gap between it and the cell edges and between neighbouring pictures. Nothing may touch, cross or overlap a cell edge or another picture. Background: completely flat pure solid magenta #FF00FF everywhere (chroma-key), no gradient, no texture, no floor, no cast shadow, no glow or sparkles, no border lines, no frame, no text, no letters, no numbers, no labels. Do not use magenta anywhere inside the pictures. Draw exactly the number of items asked for."
+ },
+ {
+  "n": 17,
+  "ids": [
+   "w243",
+   "w244",
+   "w245",
+   "w246",
+   "w247",
+   "w248"
+  ],
+  "words": [
+   "ఫాల్గుణం",
+   "బాబాయి",
+   "పిన్ని",
+   "పెద్దనాన్న",
+   "పెద్దమ్మ",
+   "నాయనమ్మ"
+  ],
+  "prompt": "Create ONE image, 3072 x 2048 px, a grid of 3 columns x 2 rows = six equal cells (1024 x 1024 each). Put exactly ONE picture in each cell, as follows. top-left: bowls of colourful powders (red, yellow, green, blue) with a water-gun toy; top-middle: a friendly young uncle (father's younger brother) in shirt and trousers, smiling; top-right: a friendly young aunty (mother's younger sister) in a saree, smiling; bottom-left: a friendly middle-aged uncle (father's elder brother) with a moustache, smiling; bottom-middle: a friendly middle-aged aunty (mother's elder sister) in a saree with a bindi, smiling; bottom-right: a loving grandmother with white hair in a saree, smiling. Style: glossy, bright, cute children's 3D-cartoon illustration, big friendly shiny eyes and gentle smiles for characters, rich saturated colours, soft highlights, kid-friendly, the same style and same camera angle for all six. STRICT RULES: each picture perfectly centered in its cell and using at most 65% of the cell width and height, with a wide empty gap between it and the cell edges and between neighbouring pictures. Nothing may touch, cross or overlap a cell edge or another picture. Background: completely flat pure solid magenta #FF00FF everywhere (chroma-key), no gradient, no texture, no floor, no cast shadow, no glow or sparkles, no border lines, no frame, no text, no letters, no numbers, no labels. Do not use magenta anywhere inside the pictures. Draw exactly the number of items asked for."
+ },
+ {
+  "n": 18,
+  "ids": [
+   "w249",
+   "w250",
+   "w251",
+   "w252",
+   "w253",
+   "w254"
+  ],
+  "words": [
+   "మనవడు",
+   "మనవరాలు",
+   "వదిన",
+   "నేను",
+   "నువ్వు",
+   "మీరు"
+  ],
+  "prompt": "Create ONE image, 3072 x 2048 px, a grid of 3 columns x 2 rows = six equal cells (1024 x 1024 each). Put exactly ONE picture in each cell, as follows. top-left: a cute little grandson boy smiling, in shorts and T-shirt; top-middle: a cute little granddaughter girl smiling, in a frock with two pigtails; top-right: a friendly lady (elder brother's wife) in a saree with jasmine in her hair, smiling; bottom-left: a smiling child pointing a finger at its own chest; bottom-middle: a smiling child pointing a finger straight toward the viewer; bottom-right: two respectful adults with folded hands in namaste greeting. Style: glossy, bright, cute children's 3D-cartoon illustration, big friendly shiny eyes and gentle smiles for characters, rich saturated colours, soft highlights, kid-friendly, the same style and same camera angle for all six. STRICT RULES: each picture perfectly centered in its cell and using at most 65% of the cell width and height, with a wide empty gap between it and the cell edges and between neighbouring pictures. Nothing may touch, cross or overlap a cell edge or another picture. Background: completely flat pure solid magenta #FF00FF everywhere (chroma-key), no gradient, no texture, no floor, no cast shadow, no glow or sparkles, no border lines, no frame, no text, no letters, no numbers, no labels. Do not use magenta anywhere inside the pictures. Draw exactly the number of items asked for."
+ },
+ {
+  "n": 19,
+  "ids": [
+   "w255",
+   "w256",
+   "w257",
+   "w258",
+   "w259"
+  ],
+  "words": [
+   "అతను",
+   "ఆమె",
+   "మేము",
+   "మనం",
+   "వారు"
+  ],
+  "prompt": "Create ONE image, 3072 x 2048 px, a grid of 3 columns x 2 rows = six equal cells (1024 x 1024 each). Put exactly ONE picture in each cell, as follows. top-left: a smiling boy standing, shown as 'he'; top-middle: a smiling girl in a frock standing, shown as 'she'; top-right: a group of 3 children standing together, pointing to themselves (we, not including you); bottom-left: a group of 3 children with one hand stretched out toward the viewer inviting them to join (we, including you); bottom-middle: a group of 3 children standing and others pointing at them (they). Style: glossy, bright, cute children's 3D-cartoon illustration, big friendly shiny eyes and gentle smiles for characters, rich saturated colours, soft highlights, kid-friendly, the same style and same camera angle for all six. The bottom-right cell stays completely empty (flat magenta). STRICT RULES: each picture perfectly centered in its cell and using at most 65% of the cell width and height, with a wide empty gap between it and the cell edges and between neighbouring pictures. Nothing may touch, cross or overlap a cell edge or another picture. Background: completely flat pure solid magenta #FF00FF everywhere (chroma-key), no gradient, no texture, no floor, no cast shadow, no glow or sparkles, no border lines, no frame, no text, no letters, no numbers, no labels. Do not use magenta anywhere inside the pictures. Draw exactly the number of items asked for."
+ }
+]
