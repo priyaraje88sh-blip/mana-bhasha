@@ -306,6 +306,7 @@ function voice() {
 // ---------- views ----------
 function onboarding() {
   $("#back").hidden = true;
+  document.body.classList.remove("welcoming", "inlesson");   // first screen uses the normal page padding (the logo tiles must not cover the owl's words)
   app.innerHTML = `${guide("నమస్కారం! I'm <b>Chitti</b> the owl 🦉<br>Teacher Amma and I will help you learn Telugu. Who is learning today?")}
     <div class="who">
       <button data-w="kid"><span>🧒</span>A child<br><small class="muted">with Amma/Nanna nearby</small></button>
