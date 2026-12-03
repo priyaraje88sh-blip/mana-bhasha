@@ -9,17 +9,18 @@ Owner is non-technical. Replies: SHORT simple Telugu, ONE step at a time, red-ci
 Daily audio job trig_01EajH1ah1T1MaaEVdHtopcJ keeps running (owner said don't stop; clips unused for now since phone voice is primary; no repeated words).
 
 ## State (3 Dec 2026)
-- LIVE: https://manabhasha.com (bought GoDaddy ₹1,295 incl tax, 1 yr, auto-renew OFF, renewal ₹1,699; DNS on Cloudflare Free; Pages project mana-bhasha, acct priyaraje88sh@gmail.com). Old mana-bhasha.pages.dev still works. Repo URLs/canonical/sitemap/legal switched to manabhasha.com (sw VERSION mb-v147).
+- LIVE: https://manabhasha.com (bought GoDaddy ₹1,295 incl tax, 1 yr, auto-renew OFF, renewal ₹1,699; DNS on Cloudflare Free; Pages project mana-bhasha, acct priyaraje88sh@gmail.com). Old mana-bhasha.pages.dev still works. Repo URLs/canonical/sitemap/legal switched to manabhasha.com (sw VERSION mb-v148).
 - Razorpay: pages.dev Approved; manabhasha.com submitted 3 Dec ("scanning", 3-5 min). USD+INR plans in code; never press "Regenerate Key". Real USD payment never tested (accepted risk).
 - Search Console: old property (pages.dev) verified + sitemap sent. TODO NOW: add manabhasha.com (Domain property or URL-prefix) + submit https://manabhasha.com/sitemap.xml + request indexing for home & 4 SEO pages.
 - Course: 11 worlds, 93 lessons, 598 items (owner-approved). Word art 139/~259 done (next ChatGPT sheet after W27; W28 animals prompt given: rabbit, bear, fox, snake, donkey, sheep, magenta key, 3×2). Words left ≈108: birds, vehicles, jobs, school items, verbs, opposites, seasons/months.
 - Voice: phone Telugu voice (USE_CLIPS=false) + #voice help page; clips fallback exists. Parent corner done. Tests: tests/*.e2e.js (sweep, rapid, frog, frogpos, nav(6 sizes), trace, trace-check, teacher-consistency, repeat, fade-probe, voice, payments). After any layout change run sweep+rapid+nav+teacher-consistency+trace+fade-probe and LOOK at screenshots.
 - Owner unlock: tap logo tiles "మ న భా ష" 5× (or ?owner=1). Admin app: /admin.
 - Teacher name in UI = "Sarada Teacher" (app.js strings) done.
+- SEO done by me 3 Dec: og tags + JSON-LD (Article, Breadcrumb, WebSite) on 4 SEO pages + home, sitemap lastmod. Search Console manabhasha.com verified + sitemap submitted (7 pages). Request-indexing optional (owner account click) — skipped.
 - Fixed 3 Dec: first-run screen (onboarding) body classes.
 
 ## Pending (owner decisions/to do)
-1. Search Console new domain (above) — now.
+1. DONE: Search Console + sitemap.
 2. DONE: Sarada Teacher in UI strings.
 3. Word art sheets one by one (ChatGPT, magenta/green key, tools/cut_sheet.py / add_words.py).
 4. Native review by owner: js/explain-te.js, 4 SEO pages, any new content (rule 1).
