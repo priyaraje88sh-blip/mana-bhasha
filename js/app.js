@@ -496,7 +496,7 @@ function exam(wid, onlyLesson) {
     app.querySelectorAll(".choice").forEach(b => b.onclick = () => {
       if (Date.now() < lockUntil) return; lockUntil = Date.now() + 450;
       FX.unlock();
-      if (b.dataset.o === q.ans) {
+      if (b.dataset.o === q.ans) { { const st = (S.stat = S.stat || {}); const r = (st[w.id] = st[w.id] || { ok: 0, no: 0, miss: {} }); if (!tried) r.ok++; save(); }
         b.classList.add("right"); const r = b.getBoundingClientRect();
         FX.good(); FX.applause(1); FX.cheer(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, ["⭐", "✨", "🍬", "💖"], 14);
         if (!tried) { right++; combo++; } else combo = 0;
@@ -510,7 +510,7 @@ function exam(wid, onlyLesson) {
         const after = () => setTimeout(nextQ, Math.max(800, 2000 - (Date.now() - tAns)));
         setTimeout(nextQ, 12000);
         if (q.say) speak(q.say, null, () => speak(pr, null, after)); else speak(pr, null, after);
-      } else { tried = true; combo = 0; FX.bad(); b.classList.add("wrong"); mood("oops"); $("#cheer").className = "cheer no"; $("#cheer").textContent = isTest ? "Not this one…" : "Try again 🙂"; $("#combo").textContent = ""; speak(pick(PHRASES.warn), null, () => setTimeout(() => { if (myq === tok) playQ(); }, 1200)); }
+      } else { { const st = (S.stat = S.stat || {}); const r = (st[w.id] = st[w.id] || { ok: 0, no: 0, miss: {} }); r.no++; const key = String(q.ans).slice(0, 12); r.miss[key] = (r.miss[key] || 0) + 1; save(); } tried = true; combo = 0; FX.bad(); b.classList.add("wrong"); mood("oops"); $("#cheer").className = "cheer no"; $("#cheer").textContent = isTest ? "Not this one…" : "Try again 🙂"; $("#combo").textContent = ""; speak(pick(PHRASES.warn), null, () => setTimeout(() => { if (myq === tok) playQ(); }, 1200)); }
     });
   }
   async function done() {
@@ -622,6 +622,13 @@ function parent() {
     <div class="pstats"><div><b>${lessonsDone}/${totalLessons}</b><span>lessons done</span></div><div><b>${wordsLearned}</b><span>words &amp; phrases met</span></div><div><b>${Object.keys(S.exams).length}/${C.worlds.length}</b><span>world tests passed</span></div><div><b>🔥 ${S.streak}</b><span>day streak</span></div></div>
     <div class="qcard" style="text-align:left"><b>Minutes practised this week</b>
       <div class="wk">${days.map((d, i) => `<div><i style="height:${Math.max(4, 90 * mins[i] / mx)}px"></i><small>${mins[i]}</small><small>${d.l}</small></div>`).join("")}</div></div>
+    <div class="qcard" style="text-align:left"><b>World by world</b>
+      <table class="ptab">${C.worlds.map(w => { const p = worldProgress(w), st = (S.stat || {})[w.id], tot = st ? st.ok + st.no : 0, acc = tot ? Math.round(100 * st.ok / tot) : null;
+        return `<tr><td class="te">${w.te}</td><td>${p.d}/${p.n}</td><td>${acc === null ? "–" : acc + "%"}</td><td>${S.exams[w.id] ? S.exams[w.id] + "% ★" : "–"}</td></tr>`; }).join("")}
+      <tr class="h"><td>World</td><td>Lessons</td><td>Accuracy</td><td>Test</td></tr></table></div>
+    ${(() => { const miss = {}; Object.values(S.stat || {}).forEach(r => Object.entries(r.miss || {}).forEach(([k, n]) => miss[k] = (miss[k] || 0) + n));
+      const top = Object.entries(miss).sort((x, y) => y[1] - x[1]).slice(0, 8);
+      return top.length ? `<div class="qcard" style="text-align:left"><b>Worth practising again</b><div class="miss te">${top.map(([k, n]) => `<span>${esc(k)} <small>×${n}</small></span>`).join("")}</div></div>` : ""; })()}
     <aside class="tip"><b>Next step for your child</b>${esc(next.en)} → ${nl ? esc(nl.title) : "take the world test"}. <br>A short daily session beats a long weekly one: aim for <b>10–15 minutes every day</b>.</aside>
     <aside class="tip"><b>How you can help</b>1. Sit beside your child for the first minutes. 2. Say each word aloud together. 3. Use one new word at home today. 4. Praise effort, not just right answers.</aside>
     <p class="foot">All of this stays on this device. We never see it.</p>`;
