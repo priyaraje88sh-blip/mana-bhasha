@@ -235,7 +235,7 @@ function admin() {
 }
 
 
-// ---------- welcome: Teacher Amma tells how far the learner has come ----------
+// ---------- welcome: Sarada Teacher tells how far the learner has come ----------
 function home() { return welcome(); }
 function welcome() {
   document.body.classList.add("inlesson", "welcoming");
@@ -307,7 +307,7 @@ function voice() {
 function onboarding() {
   $("#back").hidden = true;
   document.body.classList.remove("welcoming", "inlesson");   // first screen uses the normal page padding (the logo tiles must not cover the owl's words)
-  app.innerHTML = `${guide("నమస్కారం! I'm <b>Chitti</b> the owl 🦉<br>Teacher Amma and I will help you learn Telugu. Who is learning today?")}
+  app.innerHTML = `${guide("నమస్కారం! I'm <b>Chitti</b> the owl 🦉<br>Sarada Teacher and I will help you learn Telugu. Who is learning today?")}
     <div class="who">
       <button data-w="kid"><span>🧒</span>A child<br><small class="muted">with Amma/Nanna nearby</small></button>
       <button data-w="adult"><span>🧑</span>A grown-up<br><small class="muted">learning for myself</small></button>
@@ -605,7 +605,7 @@ function roadmap() {
     return { tag: passed === st.worlds.length ? "Completed ✓" : "Available now", pct: Math.round(100 * passed / st.worlds.length), cls: passed === st.worlds.length ? "done" : "now" };
   };
   app.innerHTML = `<h2>Your path to fluent Telugu</h2>
-    ${guide("Follow the path one stage at a time. 15 minutes a day is enough. Every stage has a test, and Teacher Amma keeps guiding you further. 🌟", "happy")}
+    ${guide("Follow the path one stage at a time. 15 minutes a day is enough. Every stage has a test, and Sarada Teacher keeps guiding you further. 🌟", "happy")}
     <div class="road">${ROADMAP.map(st => { const x = stageStatus(st); return `<div class="stage ${x.cls}">
       <div class="sn">${st.icon}</div>
       <div class="sb"><div class="st1"><span class="te">${st.n}. ${st.te}</span> · ${st.en}</div>
@@ -648,10 +648,10 @@ function plans() {
     $("#home2").onclick = () => go(""); return;
   }
   const m = money[curr];
-  app.innerHTML = `${guide("Unlock every world — from your first letter to professional Telugu — with every test and Teacher Amma by your side! 🌟", "cheer")}
+  app.innerHTML = `${guide("Unlock every world — from your first letter to professional Telugu — with every test and Sarada Teacher by your side! 🌟", "cheer")}
     <div class="plans">
       <div class="plan best"><span class="ribbon">BEST VALUE</span><div class="price">${m.year} <small>/ year · family</small></div>
-        <ul><li>Every world and test, with Teacher Amma guiding you</li><li>Every child and grown-up in your home</li><li>Teacher voice, songs, games, works offline</li><li>New lessons added all year</li><li>7-day full refund, no questions</li></ul>
+        <ul><li>Every world and test, with Sarada Teacher guiding you</li><li>Every child and grown-up in your home</li><li>Teacher voice, songs, games, works offline</li><li>New lessons added all year</li><li>7-day full refund, no questions</li></ul>
         <div class="row"><button class="btn go big" data-buy="year" ${PAY.enabled ? "" : "disabled"}>Choose yearly</button></div></div>
       <div class="plan"><div class="price">${m.month} <small>/ month</small></div><ul><li>Everything, month to month</li><li>Cancel any time</li></ul>
         <div class="row"><button class="btn" data-buy="month" ${PAY.enabled ? "" : "disabled"}>Choose monthly</button></div></div>
@@ -681,8 +681,8 @@ function thanks() {
 }
 
 function cert() {
-  if (!PREVIEW) {   // locked: certificates come only from Teacher Amma's final check (not built yet)
-    app.innerHTML = `${guide("Your certificate comes at the very end of the journey, when Teacher Amma herself checks your Telugu. Keep learning, there is always more! 🌟", "happy")}
+  if (!PREVIEW) {   // locked: certificates come only from Sarada Teacher's final check (not built yet)
+    app.innerHTML = `${guide("Your certificate comes at the very end of the journey, when Sarada Teacher herself checks your Telugu. Keep learning, there is always more! 🌟", "happy")}
       <div class="row"><button class="btn go big" id="cgo">Keep learning ▶</button></div>`;
     $("#cgo").onclick = () => go("");
     return;
