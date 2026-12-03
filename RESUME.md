@@ -18,7 +18,7 @@ Daily audio job trig_01EajH1ah1T1MaaEVdHtopcJ keeps running (owner said don't st
 - Teacher name in UI = "Sarada Teacher" (app.js strings) done.
 - SEO done by me 3 Dec: og tags + JSON-LD (Article, Breadcrumb, WebSite) on 4 SEO pages + home, sitemap lastmod. Search Console manabhasha.com verified + sitemap submitted (7 pages). Request-indexing optional (owner account click) — skipped.
 - ADMIN_PIN set in Cloudflare 3 Dec (owner). Money page in /admin (functions/api/money.js, read-only, needs Cloudflare variable ADMIN_PIN set by owner). Sarada+SEO merged to main 3 Dec.
-- Word art 245/259 done (3 Dec): sheets 1-19 cut except sheet 8 (w180-185 birds+bus, owner will send single). 13 rare letters skipped on purpose. sw mb-v149. Note: bommala koluvu pic (w238) shows deity dolls — owner to confirm; a few purple balloons greyed by key.
+- Word art 245/259 done (3 Dec): ALL 19 sheets cut (sheet 8 added 4 Dec). 13 rare letters skipped on purpose. sw mb-v149. Note: bommala koluvu pic (w238) shows deity dolls — owner to confirm; a few purple balloons greyed by key.
 - Owner work order from 4 Dec: 1 Designing, 2 Developing (more languages: Hindi etc. for US kids), 3 Advertising (daily, I tell owner what to do), 4 Money (report from /admin money page daily), 5 Complaints, 6 Rules. Remind daily where each stands.
 - Fixed 3 Dec: first-run screen (onboarding) body classes.
 
@@ -40,3 +40,5 @@ I CAN do everything in this repo + tests + screenshots. Cloudflare/GoDaddy/Razor
 ## Word sheets plan (3 Dec, owner doing in ChatGPT, delivers 4 Dec)
 113 words (13 rare letters w008,016,021,025,026,028,030,031,033,047,050,051,052 skipped) = 19 sheets, 3x2, magenta key. Prompts: design/sheets/sheets.json (+ owner page, artifact "బొమ్మల ప్రాంప్ట్‌లు (19)"). Sheet N ids in order TL,TM,TR,BL,BM,BR. Cut: python3 tools/add_words.py --grid=3x2 --key=magenta SHEET.png "id:తెలుగు" ... (last sheet has 5, BR empty). LOOK at each cut (check counts for number groups, no magenta fringe).
 Owner's order after that: free marketing content by me first (SEO/ads prep), then develop the course.
+
+## Daily routine (owner's rule, 4 Dec): when owner says "హాయ్" -> give 9:17-style report + status of the 6 areas (1 Designing 2 Developing 3 Advertising 4 Money 5 Complaints 6 Rules) and pick ONE area for the day (alternate; do as much as possible myself).
