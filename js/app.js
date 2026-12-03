@@ -58,7 +58,7 @@ const adult = () => S.who === "adult";
 const starsFor = pct => pct >= 95 ? 3 : pct >= 80 ? 2 : pct >= 50 ? 1 : 0;
 
 // ---------- voice ----------
-const USE_CLIPS = false;   // owner decision 3 Dec: ONE voice for everyone = the phone's own Telugu voice (instant, offline, free)
+const USE_CLIPS = false;   // owner decision 3 Dec: phone Telugu voice for everyone; our clips only as the fallback when the phone has no Telugu voice
 let AMAP = {}, WMAP = {}, player = null, TEV = null;
 fetch("art/words/map.json").then(r => r.ok ? r.json() : {}).then(m => WMAP = m).catch(() => {});
 fetch("audio/" + C.lang + "/map.json", { cache: "no-store" }).then(r => r.ok ? r.json() : {}).then(m => AMAP = m).catch(() => {});
@@ -86,7 +86,7 @@ function speak(text, btn, then) {
   const my = tok;
   const end = () => { setTalk(false); btn && btn.classList.remove("playing"); };
   const done = () => { end(); if (then && my === tok) then(); };
-  const f = USE_CLIPS ? AMAP[text] : null;
+  const f = (USE_CLIPS || !TEV) ? AMAP[text] : null;   // phone Telugu voice first; if this phone has none, use our own teacher clips where they exist
   if (f) {
     player = new Audio("audio/" + C.lang + "/" + f);
     player.onplay = () => { setTalk(true); btn && btn.classList.add("playing"); };
