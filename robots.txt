@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://mana-bhasha.pages.dev/sitemap.xml
+Sitemap: https://manabhasha.com/sitemap.xml
