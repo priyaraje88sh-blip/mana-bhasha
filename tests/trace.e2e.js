@@ -13,7 +13,11 @@ const { chromium, devices } = require('playwright');
     const box = await p.$eval('#cv', e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; });
     await p.mouse.move(box[0] + box[2] * .3, box[1] + box[3] * .3); await p.mouse.down();
     for (let s = 0; s < 30; s++) await p.mouse.move(box[0] + box[2] * (.3 + s * .01), box[1] + box[3] * (.3 + s * .012));
-    await p.mouse.up(); await p.click('#ok'); await p.waitForTimeout(700); steps++;
+    await p.mouse.up();
+    await p.evaluate(() => { const cv = document.querySelector('#cv'), g = cv.getContext('2d'), dpr = devicePixelRatio || 1, ghost = document.querySelector('.ghost'), cs = getComputedStyle(ghost), cvr = cv.getBoundingClientRect(), r = document.createRange(); r.selectNodeContents(ghost); const gr = r.getBoundingClientRect();
+      g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.lineWidth = 14 * dpr; g.strokeStyle = '#e8452f'; g.font = `700 ${parseFloat(cs.fontSize) * dpr}px "Noto Sans Telugu"`; g.textAlign = 'center';
+      g.strokeText(ghost.textContent, (gr.left + gr.width / 2 - cvr.left) * dpr, (gr.top + gr.height / 2 - cvr.top) * dpr + parseFloat(cs.fontSize) * dpr * .28); g.restore(); });
+    await p.click('#ok'); await p.waitForTimeout(2400); steps++;
     if (k === 0) await p.screenshot({ path: '/tmp/trace1.png' });
   }
   console.log('letters traced', steps, 'of', n, '| back on world page:', await p.evaluate(() => location.hash.startsWith('#world/chaduvu')), '| errors', errs);

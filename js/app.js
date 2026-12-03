@@ -10,6 +10,7 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const today = () => new Date().toISOString().slice(0, 10);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const PASS = 0.8;
+try { const op = new URLSearchParams(location.search).get("owner"); if (op === "1") localStorage.setItem("mb_owner", "1"); if (op === "0") localStorage.removeItem("mb_owner"); } catch (e) {}
 const PREVIEW = new URLSearchParams(location.search).has("preview") || localStorage.getItem("mb_owner") === "1";   // owner preview: everything unlocked on THIS phone only
 
 // ---------- state ----------
@@ -57,10 +58,11 @@ const adult = () => S.who === "adult";
 const starsFor = pct => pct >= 95 ? 3 : pct >= 80 ? 2 : pct >= 50 ? 1 : 0;
 
 // ---------- voice ----------
+const USE_CLIPS = false;   // owner decision 3 Dec: ONE voice for everyone = the phone's own Telugu voice (instant, offline, free)
 let AMAP = {}, WMAP = {}, player = null, TEV = null;
 fetch("art/words/map.json").then(r => r.ok ? r.json() : {}).then(m => WMAP = m).catch(() => {});
 fetch("audio/" + C.lang + "/map.json", { cache: "no-store" }).then(r => r.ok ? r.json() : {}).then(m => AMAP = m).catch(() => {});
-if ("speechSynthesis" in window) { const f = () => { TEV = speechSynthesis.getVoices().find(v => /^te/i.test(v.lang)) || null; }; f(); speechSynthesis.onvoiceschanged = f; }
+if ("speechSynthesis" in window) { const f = () => { const vs = speechSynthesis.getVoices(); TEV = vs.find(v => /^te[-_]?IN/i.test(v.lang)) || vs.find(v => /^te/i.test(v.lang)) || null; }; f(); speechSynthesis.onvoiceschanged = f; }
 let lipT = null;
 function setTalk(on) {
   document.dispatchEvent(new Event(on ? "mb-talk-start" : "mb-talk-end"));
@@ -84,7 +86,7 @@ function speak(text, btn, then) {
   const my = tok;
   const end = () => { setTalk(false); btn && btn.classList.remove("playing"); };
   const done = () => { end(); if (then && my === tok) then(); };
-  const f = AMAP[text];
+  const f = USE_CLIPS ? AMAP[text] : null;
   if (f) {
     player = new Audio("audio/" + C.lang + "/" + f);
     player.onplay = () => { setTalk(true); btn && btn.classList.add("playing"); };
@@ -92,7 +94,7 @@ function speak(text, btn, then) {
     player.play().catch(done); return true;
   }
   if (TEV) {
-    const u = new SpeechSynthesisUtterance(text); u.voice = TEV; u.lang = TEV.lang; u.rate = .8;
+    const u = new SpeechSynthesisUtterance(text); u.voice = TEV; u.lang = TEV.lang; u.rate = .82; u.pitch = 1.05;
     u.onstart = () => { setTalk(true); btn && btn.classList.add("playing"); }; u.onend = u.onerror = done;
     speechSynthesis.speak(u); return true;
   }
@@ -209,7 +211,7 @@ function route() {
   if (wbg) document.documentElement.style.setProperty("--bgimg", wbg); else document.documentElement.style.removeProperty("--bgimg");
   if (!S.who) return onboarding();
   touchStreak();
-  ({ world, lesson, exam, plans, cert, about, roadmap, parent, thanks, admin, welcome }[v] || welcome)(a, b);
+  ({ world, lesson, exam, plans, cert, about, roadmap, parent, thanks, admin, welcome, voice }[v] || welcome)(a, b);
 }
 
 
@@ -250,10 +252,10 @@ function welcome() {
       <span class="lab te">${f[1]}</span><span class="trk"><u style="width:${p.pct}%"></u></span></button>`; }).join("");
   app.innerHTML = `<div class="hscene" id="hs"><div class="hcol" id="hc">
       <div class="hgrid" id="hg">${plaques}</div>
-      <div class="hamma" id="ha"><img class="hteach" id="wt" data-talk data-nolip src="art/home/teacher.webp" alt=""></div>
+      <div class="hamma" id="ha"><img class="hteach" id="wt" data-talk data-nolip src="art/teacher/j_namaste.webp" alt=""></div>
       <div class="hbot" id="hb"><div class="wsum"><b id="rp">0%</b> · ${done} / ${all} lessons · ${tests} / ${C.worlds.length} tests</div>
         <span class="nxt big"><img class="frog" src="art/words/w017.webp" alt="" aria-hidden="true"><button class="btn go big" id="wgo">${done ? "Continue ▶" : "Start ▶"}</button></span>
-        <div class="wlinks"><button data-plans>⭐ Unlock</button><button data-road>🗺️ Path</button><button data-parent>Parents</button><button data-about>About</button></div>
+        <div class="wlinks"><button data-plans>⭐ Unlock</button><button data-road>🗺️ Path</button><button data-voice>🔊 Voice</button><button data-parent>Parents</button><button data-about>About</button></div>
         <p class="wlegal"><a href="legal/pricing.html">Pricing</a> · <a href="legal/terms.html">Terms</a> · <a href="legal/privacy.html">Privacy</a> · <a href="legal/refund.html">Refunds</a> · <a href="legal/shipping.html">Delivery</a> · <a href="legal/contact.html">Contact</a></p></div>
     </div></div>`;
   // ---- layout from the REAL screen size: one column of width LW (phone-shaped even on tablets/desktops/TVs) ----
@@ -268,8 +270,8 @@ function welcome() {
       p.style.cssText = `left:${cx}px;top:${y0 + row * pitch}px;width:${pw}px;height:${ph}px;--pw:${pw}px`; });
     document.querySelectorAll(".hp .ft").forEach(f => { let z = pw * 0.21; f.style.fontSize = z + "px"; let n = 0; while (f.scrollWidth > f.clientWidth + 1 && n++ < 14) { z *= 0.93; f.style.fontSize = z + "px"; } });
     document.querySelectorAll(".hp .lab").forEach(f => { let z = pw * 0.115; f.style.fontSize = z + "px"; let n = 0; while (f.scrollWidth > f.clientWidth + 1 && n++ < 14) { z *= 0.93; f.style.fontSize = z + "px"; } });
-    const cw = LW - 2 * (gx + pw) - 6, ah = Math.min(cw / 0.305, 5 * pitch - 6), ha = $("#ha");
-    ha.style.cssText = `left:${LW / 2}px;top:${y0 + 5 * pitch - ah - 4}px;height:${ah}px;width:${ah * 0.305}px`;
+    const cw = LW - 2 * (gx + pw) - 6, ah = Math.min(cw / 0.30, 5 * pitch - 6), ha = $("#ha");
+    ha.style.cssText = `left:${LW / 2}px;top:${y0 + 5 * pitch - ah - 4}px;height:${ah}px;width:${ah * 0.30}px`;
     };
   fit(); addEventListener("resize", fit); if (window.ResizeObserver) new ResizeObserver(fit).observe($("#hs"));
   document.querySelectorAll(".hp").forEach(b => b.onclick = () => { FX.whoosh(); stopSpeech(); go("world/" + b.dataset.w); });
@@ -278,9 +280,24 @@ function welcome() {
   setTimeout(() => requestAnimationFrame(step), 350);
   if (!sessionStorage.getItem("mb_spoke")) { sessionStorage.setItem("mb_spoke", "1"); setTimeout(() => { if (my === tok) speak(PHRASES.welcome); }, 600); }
   whenSpoken(tok, frogReady, 2200); setTimeout(() => FX.chime(), 500);
+  setTimeout(() => { if (my === tok && "speechSynthesis" in window && !TEV) { const vb = $(".wlinks [data-voice]"); if (vb) { vb.classList.add("alert"); vb.textContent = "🔊 Turn on voice!"; } } }, 1800);
   $(".wlinks [data-plans]").onclick = () => go("plans"); $(".wlinks [data-road]").onclick = () => go("roadmap");
-  $(".wlinks [data-parent]").onclick = () => go("parent"); $(".wlinks [data-about]").onclick = () => go("about");
+  $(".wlinks [data-voice]").onclick = () => go("voice"); $(".wlinks [data-parent]").onclick = () => go("parent"); $(".wlinks [data-about]").onclick = () => go("about");
   $("#wgo").onclick = () => { FX.pop(); stopSpeech(); go(done ? `lesson/${nextW.id}/${nextL.id}` : ""); if (!done) route(); };
+}
+
+// ---------- voice help: one tap guide to enable the phone's Telugu voice ----------
+function voice() {
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), has = !!TEV;
+  const steps = ios ? ["Open <b>Settings</b> → <b>Accessibility</b> → <b>Spoken Content</b> → <b>Voices</b>", "Choose <b>Telugu</b> and download a voice", "Come back here and tap <b>Test voice</b>"]
+    : ["Tap <b>Open voice settings</b> below (or Settings → System → Languages → <b>Text-to-speech</b>)", "Choose <b>Speech Services by Google</b> → <b>Install voice data</b> → <b>Telugu (India)</b>", "Come back here and tap <b>Test voice</b>"];
+  app.innerHTML = `<h2>Teacher voice</h2>
+    <div class="glass vbox"><div class="vstat ${has ? "ok" : "no"}">${has ? "✅ Telugu voice found on this phone" : "⚠️ No Telugu voice found yet"}</div>
+      <button class="btn go big" id="vtest">🔊 Test voice</button>
+      <ol class="vsteps">${steps.map(s => `<li>${s}</li>`).join("")}</ol>
+      ${ios ? "" : `<a class="btn" id="vset" href="intent:#Intent;action=com.android.settings.TTS_SETTINGS;end">⚙️ Open voice settings</a><a class="btn" id="vplay" href="https://play.google.com/store/apps/details?id=com.google.android.tts" target="_blank" rel="noopener">Get “Speech Services by Google”</a>`}
+      <p class="foot" style="margin:6px 0 0">Ask a parent to help. The voice is made by your phone, nothing is recorded or sent anywhere.</p></div>`;
+  $("#vtest").onclick = () => { FX.pop(); const ok = speak("నమస్కారం! నేను మీ టీచరమ్మని. మనం కలిసి తెలుగు నేర్చుకుందాం!"); if (!ok) $(".vstat").textContent = "⚠️ Still no Telugu voice: please follow the steps below"; else setTimeout(() => { $(".vstat").className = "vstat ok"; $(".vstat").textContent = TEV ? "✅ Telugu voice found on this phone" : "🔊 If you heard Telugu, you are all set!"; }, 600); };
 }
 
 // ---------- views ----------
@@ -351,8 +368,9 @@ function pagesFor(l) {
         <div class="grid4">${row.map((r, i) => `<span class="cell te" style="animation-delay:${i * .04}s">${r.t}</span>`).join("")}</div>` },
       ...row.map(r => ({ b: r.t, say: r.t, h: `<div class="ltr"><div class="rays"></div><div class="big te">${r.t}</div></div><div class="say">${l.base} + "${r.s}"</div>${audioBtn(r.t)}` }))];
   }
-  if (l.type === "words") return l.items.map(it => ({ b: it.t, say: it.t,
-    h: `${wpic(it.k || it.t, it.pic, "font-size:84px")}<div class="mid te">${it.t}</div>${trLine(it.t)}<div class="en">${esc(it.en)}</div>${it.note ? `<div class="note te">${it.note}</div>` : ""}${audioBtn(it.t)}` }));
+  if (l.type === "words") return l.items.map(it => { const ex = (typeof EXPLAIN !== "undefined" && EXPLAIN[it.t]) || (typeof explainConjunct === "function" ? explainConjunct(it.note) : "");
+    return { b: it.t, say: it.t + (ex ? ". " + ex : ""), rep: it.t,
+    h: `${wpic(it.k || it.t, it.pic, "font-size:84px")}<div class="mid te">${it.t}</div>${trLine(it.t)}<div class="en">${esc(it.en)}</div>${it.note ? `<div class="note te">${it.note}</div>` : ""}${EXPLAIN && EXPLAIN[it.t] ? `<div class="note te ex">${EXPLAIN[it.t]}</div>` : ""}${audioBtn(it.t)}` }; });
   if (l.type === "sentences" || l.type === "story") return l.items.map(it => ({ b: it.t, say: it.t,
     h: `<div class="pic wig">${l.type === "story" ? "🦜" : "💬"}</div><div class="sent te">${it.t}</div>${trLine(it.t)}<div class="en">${esc(it.en)}</div>${it.note ? `<div class="note te">${it.note}</div>` : ""}${audioBtn(it.t)}` }));
   if (l.type === "poem") return [
@@ -384,7 +402,7 @@ function lesson(wid, lid) {
     p.innerHTML = pages[i].h + `<span class="pg-no">${i + 1} / ${pages.length}</span>`;
     if (old) { old.classList.add(dir > 0 ? "out-next" : "out-prev"); setTimeout(() => old.remove(), 300); }
     book.appendChild(p);
-    { const nx = document.querySelector(".nxt"); if (nx) nx.classList.remove("ready"); whenSpoken(my, () => { frogReady(); if (pages[i].say) idleRepeat(my, () => speak(pages[i].say), 7000, 10000); }, pages[i].say ? 4500 : 900); }
+    { const nx = document.querySelector(".nxt"); if (nx) nx.classList.remove("ready"); whenSpoken(my, () => { frogReady(); if (pages[i].say) idleRepeat(my, () => speak(pages[i].rep || pages[i].say), 7000, 10000); }, pages[i].say ? 4500 : 900); }
     const ab = p.querySelector(".audio"); const spk = $("#spk"); spk.innerHTML = ab ? ab.outerHTML : ""; if (ab) ab.remove(); wireAudio(spk); wireAudio(p);
     const bub = $("#bub"); bub.textContent = pages[i].b || ""; bub.style.animation = "none"; void bub.offsetWidth; bub.style.animation = "";
     $("#dots").innerHTML = pages.map((_, k) => `<i class="${k <= i ? "on" : ""}"></i>`).join("");
@@ -513,6 +531,28 @@ function exam(wid, onlyLesson) {
   qs.length ? ask() : home();
 }
 
+// how well did the finger follow the letter? coverage of the glyph + precision of the stroke (0..1), computed on a small grid
+function traceScore(cv, ghost) {
+  const S = 4, w = Math.max(8, Math.round(cv.width / S)), h = Math.max(8, Math.round(cv.height / S));
+  const cvr = cv.getBoundingClientRect(), gr = (() => { const r = document.createRange(); r.selectNodeContents(ghost); return r.getBoundingClientRect(); })();
+  const gc = document.createElement("canvas"); gc.width = w; gc.height = h; const g = gc.getContext("2d");
+  const cs = getComputedStyle(ghost), px = parseFloat(cs.fontSize) * (w / cvr.width);
+  g.font = `700 ${px}px "Noto Sans Telugu"`; g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillStyle = "#000";
+  const text = ghost.textContent, m = g.measureText(text), cx = (gr.left + gr.width / 2 - cvr.left) * (w / cvr.width), cy = (gr.top + gr.height / 2 - cvr.top) * (h / cvr.height);
+  const asc = m.actualBoundingBoxAscent || px * .7, desc = m.actualBoundingBoxDescent || 0;
+  g.fillText(text, cx, cy + (asc - desc) / 2);
+  const sc = document.createElement("canvas"); sc.width = w; sc.height = h; sc.getContext("2d").drawImage(cv, 0, 0, w, h);
+  const G = g.getImageData(0, 0, w, h).data, T = sc.getContext("2d").getImageData(0, 0, w, h).data;
+  const dil = (mask, r) => { const out = new Uint8Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (mask[y * w + x]) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { const yy = y + dy, xx = x + dx; if (yy >= 0 && yy < h && xx >= 0 && xx < w) out[yy * w + xx] = 1; } return out; };
+  const gm = new Uint8Array(w * h), tm = new Uint8Array(w * h); let gn = 0, tn = 0;
+  for (let k = 0; k < w * h; k++) { if (G[k * 4 + 3] > 100) { gm[k] = 1; gn++; } if (T[k * 4 + 3] > 100) { tm[k] = 1; tn++; } }
+  if (!gn || !tn) return { cov: 0, prec: 0, ok: false, gn, tn };
+  const tD = dil(tm, 3), gD = dil(gm, 4); let hit = 0, inside = 0;
+  for (let k = 0; k < w * h; k++) { if (gm[k] && tD[k]) hit++; if (tm[k] && gD[k]) inside++; }
+  const cov = hit / gn, prec = inside / tn, ratio = tn / gn; return { cov, prec, ratio, ok: cov >= 0.5 && prec >= 0.6 && ratio <= 2.6 };
+}
+
+window.traceScore = traceScore;   // exposed for tests/trace-check.e2e.js
 function trace(w, l) {
   let i = 0;
   const tv = ((C.worlds.indexOf(w) + 1) % 2) ? "tvl" : "tvr";
@@ -526,21 +566,28 @@ function trace(w, l) {
       <div class="navrow"><button class="btn imgbtn" id="clr" aria-label="Clear"></button><div class="dots">${l.items.map((_, k) => `<i class="${k <= i ? "on" : ""}"></i>`).join("")}</div>
         <span class="nxt"><img class="frog" src="art/words/w017.webp" alt="" aria-hidden="true"><button class="btn go imgbtn ${i < l.items.length - 1 ? "" : "fin"}" id="ok" aria-label="Next">${i < l.items.length - 1 ? "" : "Done ⭐"}</button></span></div>`;
     wireAudio(app); setTimeout(() => speak(i === 0 ? PHRASES.trace : null, null, () => speak(t)), 500);
-    const cv = $("#cv"), tb = $("#tb"); const r = tb.getBoundingClientRect(); const dpr = devicePixelRatio || 1;
-    cv.width = r.width * dpr; cv.height = r.height * dpr; const g = cv.getContext("2d"); g.scale(dpr, dpr);
-    g.lineCap = g.lineJoin = "round"; g.lineWidth = 14; g.strokeStyle = "#e8452f";
+    const cv = $("#cv"), tb = $("#tb"); const dpr = devicePixelRatio || 1; const g = cv.getContext("2d");
+    // the board picture decides the size of the writing area: size the canvas whenever it really has a size (and again after the picture loads)
+    const sizeCv = () => { const r = tb.getBoundingClientRect(); if (r.width < 40 || r.height < 40) return false; const W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.lineCap = g.lineJoin = "round"; g.lineWidth = 14; g.strokeStyle = "#e8452f"; } return true; };
+    sizeCv(); const bimg = document.querySelector(".bdimg"); if (bimg && !bimg.complete) bimg.addEventListener("load", () => { if (!inked) sizeCv(); }); requestAnimationFrame(() => { if (!inked) sizeCv(); }); setTimeout(() => { if (!inked) sizeCv(); }, 400);
     let down = false, inked = 0;
     const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
-    cv.onpointerdown = e => { down = true; cv.setPointerCapture(e.pointerId); g.beginPath(); g.moveTo(...pos(e)); };
+    cv.onpointerdown = e => { if (!inked) sizeCv(); down = true; cv.setPointerCapture(e.pointerId); g.beginPath(); g.moveTo(...pos(e)); };
     let lastS = 0;
     cv.onpointermove = e => { if (!down) return; g.lineTo(...pos(e)); g.stroke(); inked++; const n = performance.now(); if (n - lastS > 70) { lastS = n; FX.scribble(); } if (inked === 15) frogReady(); };
     cv.onpointerup = () => down = false;
     $("#clr").onclick = () => { g.clearRect(0, 0, cv.width, cv.height); inked = 0; };
+    let tries = 0;
     $("#ok").onclick = () => {
-      if (inked < 15) { $("#tmsg").textContent = "Trace it first! ✍️"; return; }
-      earn(1); FX.good(); const r2 = $("#ok").getBoundingClientRect(); FX.burst(r2.left + r2.width / 2, r2.top, ["⭐", "✨"], 10);
-      if (i < l.items.length - 1) { i++; setTimeout(draw, 350); }
-      else { if (!S.done[l.id]) { S.done[l.id] = 1; earn(3); } FX.win(); go("world/" + w.id); }
+      if (inked < 15) { $("#tmsg").textContent = "Trace it first! ✍️"; speak("ముందు అక్షరాన్ని దిద్దు!"); return; }
+      const sc = traceScore(cv, tb.querySelector(".ghost")); tries++;
+      if (sc.ok || tries >= 3) {
+        if (sc.ok) { FX.good(); FX.cheer(); $("#tmsg").textContent = "Correct! 🌟"; speak("కరెక్ట్‌గా రాశావు! " + pick(PHRASES.praise)); }
+        const adv = () => { earn(1); const r2 = $("#ok").getBoundingClientRect(); FX.burst(r2.left + r2.width / 2, r2.top, ["⭐", "✨"], 10);
+          if (i < l.items.length - 1) { i++; draw(); } else { if (!S.done[l.id]) { S.done[l.id] = 1; earn(3); } FX.win(); go("world/" + w.id); } };
+        if (sc.ok) setTimeout(adv, 1900); else { $("#tmsg").textContent = "Good try! Let's go on."; speak("పర్వాలేదు, ముందుకు వెళ్దాం.", null, adv); }
+      } else { FX.bad(); $("#tmsg").textContent = "Not quite, try again ✍️"; g.clearRect(0, 0, cv.width, cv.height); inked = 0; speak("కాదు, మళ్ళీ రాసి చూడు. అక్షరం మీద జాగ్రత్తగా దిద్దు."); }
     };
   }
   draw();

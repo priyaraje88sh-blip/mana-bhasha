@@ -38,6 +38,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;t
 <header><img src="icon-192.png" alt=""><div><b>Mana Bhasha · Admin</b><small id="built">loading…</small></div></header>
 <main id="m"><p>Loading…</p></main>
 <script>
+try { localStorage.setItem("mb_owner", "1"); } catch (e) {}   // owner phone: the customer app opens fully unlocked
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 let dip = null;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); dip = e; const b = $("#inst"); if (b) b.hidden = false; });
@@ -63,7 +64,8 @@ fetch("data.json?" + Date.now()).then(r => r.json()).then(d => {
   <h2>What was done (latest first)</h2><div class="card"><table class="log">${d.log.map(l => `<tr><td>${esc(l.d)}</td><td>${esc(l.s)}</td></tr>`).join("")}</table></div>
 
   <h2>Open the app</h2>
-  <a class="btn" href="../">Open Mana Bhasha (customer app)</a>
+  <a class="btn go" href="../?owner=1">Open the app — everything UNLOCKED (owner)</a>
+  <a class="btn" href="../?owner=0">Open the app as a customer sees it (locks ON)</a>
   <a class="btn" href="../#admin">Main-app owner page: unlock everything on this phone</a>
   <p class="foot">${d.status.notes.map(esc).join("<br>")}</p>`;
   $("#inst").onclick = async () => { if (dip) { dip.prompt(); dip = null; } else alert("Chrome menu ⋮ → Install app"); };
