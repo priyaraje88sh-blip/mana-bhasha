@@ -300,6 +300,9 @@ function voice() {
   $("#vtest").onclick = () => { FX.pop(); const ok = speak("నమస్కారం! నేను మీ టీచరమ్మని. మనం కలిసి తెలుగు నేర్చుకుందాం!"); if (!ok) $(".vstat").textContent = "⚠️ Still no Telugu voice: please follow the steps below"; else setTimeout(() => { $(".vstat").className = "vstat ok"; $(".vstat").textContent = TEV ? "✅ Telugu voice found on this phone" : "🔊 If you heard Telugu, you are all set!"; }, 600); };
 }
 
+// owner switch inside the customer app: tap the four "మ న భా ష" tiles 5 times quickly -> everything unlocked on THIS phone (tap 5 times again = customer view)
+(() => { let n = 0, t0 = 0; document.addEventListener("click", e => { if (!e.target.closest(".vine")) return; const now = Date.now(); n = now - t0 < 1800 ? n + 1 : 1; t0 = now;
+  if (n >= 5) { n = 0; const on = localStorage.getItem("mb_owner") === "1"; localStorage.setItem("mb_owner", on ? "0" : "1"); FX.chime(); alert(on ? "Customer view: locks ON" : "Owner view: everything UNLOCKED"); location.reload(); } }); })();
 // ---------- views ----------
 function onboarding() {
   $("#back").hidden = true;

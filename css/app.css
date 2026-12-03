@@ -946,3 +946,5 @@ body.welcoming::before{opacity:0!important}
 .ptab{display:flex;flex-direction:column}.ptab tr{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:4px;padding:4px 0;border-bottom:1px solid #ead9a8}
 .ptab tr.h{order:-1;font-weight:800;opacity:.7;font-size:11px}
 .miss{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.miss span{padding:3px 10px;border-radius:12px;background:#4b1f8f18;font-weight:800;font-size:15px}.miss small{opacity:.6}
+.top,.brand,.vine{pointer-events:auto!important}
+.brand{pointer-events:none}.vine{pointer-events:auto}
