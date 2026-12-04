@@ -66,8 +66,8 @@ fetch("data.json?" + Date.now()).then(r => r.json()).then(d => {
   <h2>What was done (latest first)</h2><div class="card"><table class="log">${d.log.map(l => `<tr><td>${esc(l.d)}</td><td>${esc(l.s)}</td></tr>`).join("")}</table></div>
 
   <h2>Open the app</h2>
-  <a class="btn go" href="../?owner=1">Open the app — everything UNLOCKED (owner)</a>
-  <a class="btn" href="../?owner=0">Open the app as a customer sees it (locks ON)</a>
+  <a class="btn go" href="../" onclick="try{localStorage.removeItem('mb_view')}catch(e){}">Open the app — everything UNLOCKED (owner)</a>
+  <a class="btn" href="../" onclick="try{localStorage.setItem('mb_view','customer')}catch(e){}">Open the app as a customer sees it (locks ON)</a>
   <a class="btn" href="../#admin">Main-app owner page: unlock everything on this phone</a>
   <p class="foot">${d.status.notes.map(esc).join("<br>")}</p>`;
   const rs = (a, c) => (c === "INR" ? "₹" : "$") + (a / 100).toLocaleString("en-IN", { maximumFractionDigits: 2 });

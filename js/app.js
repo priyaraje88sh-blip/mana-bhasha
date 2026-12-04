@@ -12,7 +12,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const PASS = 0.8;
 try { const op = new URLSearchParams(location.search).get("owner"); if (op === "1") localStorage.setItem("mb_owner", "1"); if (op === "0") localStorage.removeItem("mb_owner"); } catch (e) {}
 try { if (localStorage.getItem("mb_owner") === "1" && !localStorage.getItem("mb_mig2")) { localStorage.removeItem("mb_owner"); localStorage.setItem("mb_admin", "1"); } localStorage.setItem("mb_mig2", "1"); } catch (e) {}
-const PREVIEW = new URLSearchParams(location.search).has("preview") || localStorage.getItem("mb_owner") === "1";   // owner preview: everything unlocked on THIS phone only
+const PREVIEW = new URLSearchParams(location.search).has("preview") || localStorage.getItem("mb_owner") === "1" || (localStorage.getItem("mb_admin") === "1" && localStorage.getItem("mb_view") !== "customer");   // owner (Admin button ON): everything unlocked on THIS phone only, unless he picks customer view in /admin/
 
 // ---------- state ----------
 const KEY = "mb_" + C.lang;
@@ -303,7 +303,7 @@ function voice() {
 
 // owner switch inside the customer app: tap the four "మ న భా ష" tiles 5 times quickly -> everything unlocked on THIS phone (tap 5 times again = customer view)
 (() => { let n = 0, t0 = 0; document.addEventListener("click", e => { if (!e.target.closest(".vine")) return; const now = Date.now(); n = now - t0 < 1800 ? n + 1 : 1; t0 = now;
-  if (n >= 5) { n = 0; const on = localStorage.getItem("mb_admin") === "1"; localStorage.setItem("mb_admin", on ? "0" : "1"); FX.chime(); alert(on ? "Admin button hidden" : "Admin button ON (bottom row)"); location.reload(); } }); })();
+  if (n >= 5) { n = 0; const on = localStorage.getItem("mb_admin") === "1"; localStorage.setItem("mb_admin", on ? "0" : "1"); FX.chime(); alert(on ? "Admin OFF: customer view, locks ON" : "Admin ON: everything unlocked + ⚙ Admin button"); location.reload(); } }); })();
 // ---------- views ----------
 function onboarding() {
   $("#back").hidden = true;
