@@ -49,6 +49,8 @@ fetch("data.json?" + Date.now()).then(r => r.json()).then(d => {
   const pct = (a, b) => Math.min(100, Math.round(100 * a / b));
   $("#m").innerHTML = `
   <button class="btn go" id="inst" hidden>⬇ Install this Admin app</button>
+  <h2>💰 డబ్బు · Money (last 90 days)</h2><div class="card" id="money"><input id="pin" type="password" placeholder="PIN" style="font-size:18px;padding:10px;width:100%;box-sizing:border-box;border-radius:10px;border:2px solid #ead9a8"><button class="btn go" id="mbtn" style="margin-top:8px">Show money</button><div id="mout"></div></div>
+
   <div class="card"><div class="big"><div><b>${d.totals.worlds}</b><span>worlds</span></div><div><b>${d.totals.lessons}</b><span>lessons</span></div><div><b>${d.totals.items}</b><span>learning items</span></div></div>
   <p style="margin:10px 0 0"><b>Launch:</b> ${esc(d.status.launch)}</p></div>
 
@@ -60,8 +62,6 @@ fetch("data.json?" + Date.now()).then(r => r.json()).then(d => {
   ${d.worlds.map((w, i) => `<tr><td>${i + 1}</td><td><b class="te">${esc(w.te)}</b><br><small>${esc(w.en)} · ${w.free ? "free" : "1st lesson free"}</small></td><td>${w.lessons}</td><td>${w.items}</td></tr>`).join("")}</table></div>
 
   <h2>Lessons in each world</h2>${d.worlds.map(w => `<details class="card"><summary><b class="te">${esc(w.te)}</b> — ${w.lessons} lessons</summary><ol class="te">${w.titles.map(t => `<li>${esc(t)}</li>`).join("")}</ol></details>`).join("")}
-
-  <h2>💰 డబ్బు · Money (last 90 days)</h2><div class="card" id="money"><input id="pin" type="password" placeholder="PIN" style="font-size:18px;padding:10px;width:100%;box-sizing:border-box;border-radius:10px;border:2px solid #ead9a8"><button class="btn go" id="mbtn" style="margin-top:8px">Show money</button><div id="mout"></div></div>
 
   <h2>What was done (latest first)</h2><div class="card"><table class="log">${d.log.map(l => `<tr><td>${esc(l.d)}</td><td>${esc(l.s)}</td></tr>`).join("")}</table></div>
 
