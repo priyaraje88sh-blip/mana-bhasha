@@ -102,7 +102,7 @@ function speak(text, btn, then) {
     player.play().catch(done); return true;
   }
   if (TEV) {
-    const u = new SpeechSynthesisUtterance(fixSay(text)); u.voice = TEV; u.lang = TEV.lang; u.rate = .82; u.pitch = 1.05;
+    const u = new SpeechSynthesisUtterance(fixSay(text)); u.voice = TEV; u.lang = TEV.lang; u.rate = /\s/.test(String(text).trim()) ? .82 : .7; u.pitch = 1;
     u.onstart = () => { setTalk(true); btn && btn.classList.add("playing"); }; u.onend = u.onerror = done;
     speechSynthesis.speak(u); return true;
   }
