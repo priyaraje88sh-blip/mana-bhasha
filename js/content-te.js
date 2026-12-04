@@ -293,6 +293,6 @@ const ROADMAP = [
 
 // Build gunintham rows from Unicode vowel signs (always correct by construction).
 function gunintham(base) {
-  const names = ["a", "aa", "i", "ee", "u", "oo", "ru", "roo", "e", "ē", "ai", "o", "ō", "au", "am", "aha"];
+  const names = ["a", "aa", "i", "ee", "u", "oo", "ru (short, as in కృష్ణ)", "roo (long, as in కౄ)", "e", "ē", "ai", "o", "ō", "au", "am", "aha"];
   return VOWEL_SIGNS.map((sg, i) => ({ t: base + sg, s: names[i] }));
 }

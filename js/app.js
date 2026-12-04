@@ -102,11 +102,19 @@ function speak(text, btn, then) {
   if (then) then();
   return false;
 }
+// English explanation line (spoken with the phone's English voice) — always after the Telugu line
+function speakEn(text, then) {
+  if (!text || FX.muted || !("speechSynthesis" in window)) { then && then(); return; }
+  const my = tok, u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = .9; u.pitch = 1.05;
+  const fin = () => { setTalk(false); if (then && my === tok) then(); };
+  u.onstart = () => setTalk(true); u.onend = u.onerror = fin;
+  speechSynthesis.speak(u);
+}
 // calls cb once the teacher has FINISHED speaking on this screen (token `my`), or after `fallback` ms if no speech starts (muted / no voice)
 function whenSpoken(my, cb, fallback) {
   let started = false, done = false;
   const fin = () => { if (done) return; done = true; document.removeEventListener("mb-talk-start", st); document.removeEventListener("mb-talk-end", en); clearTimeout(tm); if (my === tok) cb(); };
-  const st = () => { started = true; }, en = () => { if (started) setTimeout(fin, 250); };
+  const st = () => { started = true; }, en = () => { if (started) setTimeout(() => { if (!document.body.classList.contains("speaking")) fin(); }, 250); };
   document.addEventListener("mb-talk-start", st); document.addEventListener("mb-talk-end", en);
   const tm = setTimeout(() => { if (!started) fin(); }, fallback);
   return () => { done = true; document.removeEventListener("mb-talk-start", st); document.removeEventListener("mb-talk-end", en); clearTimeout(tm); };
@@ -356,12 +364,14 @@ function world(id) {
     </div>`;
   app.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { const l = w.lessons.find(x => x.id === b.dataset.l); go(canLesson(w, l) ? `lesson/${w.id}/${l.id}` : "plans"); });
   $("[data-exam]").onclick = () => go(unlocked(w) ? "exam/" + w.id : "plans");
+  { const my = ++tok; setTimeout(() => { if (my === tok) speak(`ఇప్పుడు మనం ${w.te} నేర్చుకుందాం.`, null, () => speakEn(w.intro)); }, 600); }
 }
 
+const enLine = t => t ? "In English: " + String(t).replace(/\s*·.*$/, "") + "." : null;
 // Build "pages" for a lesson: h = html, say = audio text, b = what the teacher's speech bubble shows
 function pagesFor(l) {
   const L = it => ({
-    b: it.t + (it.w ? " … " + it.w : ""), say: it.w ? it.t + ". " + it.w : it.t,
+    b: it.t + (it.w ? " … " + it.w : ""), say: it.w ? it.t + ". " + it.w : it.t, en: enLine(it.en),
     h: `<div class="ltr"><div class="rays"></div><div class="big te">${it.t}</div></div>
       ${it.s ? `<div class="say">Say <b>"${esc(it.s)}"</b>${it.hint ? " — " + esc(it.hint) : ""}</div>` : ""}
       ${it.w ? wpic(it.w, it.pic) : `<div class="pic wig">${it.pic}</div>`}${it.w ? `<div class="word te">${it.w}</div>${trLine(it.w)}` : ""}<div class="en">${esc(it.en)}</div>${it.w ? "" : it.w2 ? `${wpic(it.w2, "")}<div class="word te">${it.w2}</div>${trLine(it.w2)}` : `<div class="say" style="font-size:15px;margin:6px 0">${esc(it.hint || "")}</div>`}${audioBtn(it.w ? it.t + ". " + it.w : it.w2 ? it.t + ". " + it.w2 : it.t)}` });
@@ -374,9 +384,9 @@ function pagesFor(l) {
       ...row.map(r => ({ b: r.t, say: r.t, h: `<div class="ltr"><div class="rays"></div><div class="big te">${r.t}</div></div><div class="say">${l.base} + "${r.s}"</div>${audioBtn(r.t)}` }))];
   }
   if (l.type === "words") return l.items.map(it => { const ex = (typeof EXPLAIN !== "undefined" && EXPLAIN[it.t]) || (typeof explainConjunct === "function" ? explainConjunct(it.note) : "");
-    return { b: it.t, say: it.t + (ex ? ". " + ex : ""), rep: it.t,
+    return { b: it.t, say: it.t + (ex ? ". " + ex : ""), rep: it.t, en: enLine(it.en),
     h: `${wpic(it.k || it.t, it.pic, "font-size:84px")}<div class="mid te">${it.t}</div>${trLine(it.t)}<div class="en">${esc(it.en)}</div>${it.note ? `<div class="note te">${it.note}</div>` : ""}${EXPLAIN && EXPLAIN[it.t] ? `<div class="note te ex">${EXPLAIN[it.t]}</div>` : ""}${audioBtn(it.t)}` }; });
-  if (l.type === "sentences" || l.type === "story") return l.items.map(it => ({ b: it.t, say: it.t,
+  if (l.type === "sentences" || l.type === "story") return l.items.map(it => ({ b: it.t, say: it.t, en: enLine(it.en),
     h: `<div class="pic wig">${l.type === "story" ? "🦜" : "💬"}</div><div class="sent te">${it.t}</div>${trLine(it.t)}<div class="en">${esc(it.en)}</div>${it.note ? `<div class="note te">${it.note}</div>` : ""}${audioBtn(it.t)}` }));
   if (l.type === "poem") return [
     { b: l.title, say: null, h: `<div class="pic wig">🎵</div><div class="mid te" style="font-size:40px">${l.title}</div><div class="en">${esc(l.kind)}</div>` },
@@ -392,6 +402,9 @@ function lesson(wid, lid) {
   document.documentElement.style.setProperty("--c", w.color);
   if (l.type === "trace") return trace(w, l);
   const pages = pagesFor(l); let i = 0;
+  { const [tt, te2] = String(l.title).split(/\s*·\s*/); const nm = te2 ? tt : l.title, enn = te2 || "";
+    pages.unshift({ b: nm, say: `ఇప్పుడు మనం ${nm} నేర్చుకుందాం.`, en: enn ? `Now we will learn: ${enn}.` : null,
+      h: `<div class="pic wig">📖</div><div class="mid te" style="font-size:34px">${nm}</div>${enn ? `<div class="en" style="font-size:20px">${esc(enn)}</div>` : ""}<div class="say" style="font-size:16px;margin-top:10px">Today's lesson · ${pages.length} pages</div>` }); }
   setTimeout(() => FX.whoosh(), 350);
   const tv = ((C.worlds.indexOf(w) + w.lessons.indexOf(l)) % 2) ? "tvr" : "tvl";   // tvl: Amma left of the board (pointer toward the board) · tr: Amma right, mirrored
   app.innerHTML = `<div class="lstage ${tv}"><div class="bdwrap"><img class="bdimg" src="art/bg/board.webp" alt="" decoding="async"><div class="book" id="book"></div><img class="perchowl owl ch" data-talk data-lip="mascot" src="art/mascot/wave.webp" alt=""></div>
@@ -415,7 +428,7 @@ function lesson(wid, lid) {
     if (dir) FX.flip();
     setTimeout(() => {
       if (my !== tok || !pages[i].say) return;
-      speak(pages[i].say);
+      speak(pages[i].say, null, pages[i].en ? () => speakEn(pages[i].en) : null);
       if (pages[i].poem && player) { const pl = player; pl.ontimeupdate = () => { const ls = document.querySelectorAll(".poem div"); if (!ls.length || !pl.duration) return; const idx = Math.min(ls.length - 1, Math.floor(pl.currentTime / pl.duration * ls.length)); ls.forEach((d, k) => d.classList.toggle("hl", k === idx)); }; }
     }, dir ? 420 : 700);
   }
