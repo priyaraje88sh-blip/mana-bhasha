@@ -134,8 +134,9 @@ function teacherVideo(img) {
     if (!v.ended) requestAnimationFrame(draw);
   };
   v.onplaying = () => { img.style.visibility = "hidden"; img.parentNode.appendChild(cv); setTalk(true); requestAnimationFrame(draw); };
-  v.onended = v.onerror = back; v.onpause = () => { if (!v.ended && cv.isConnected && !document.hidden) back(); };
-  v.play().catch(back);
+  let saidOnce = false; const said = () => { if (saidOnce) return; saidOnce = true; try { speak(PHRASES.welcome); } catch (e) {} };   // video could not play (blocked / unsupported on this phone): the teacher still says her greeting in her voice
+  v.onended = back; v.onerror = () => { back(); said(); }; v.onpause = () => { if (!v.ended && cv.isConnected && !document.hidden) back(); };
+  const pr = v.play(); if (pr && pr.catch) pr.catch(() => { back(); said(); });
 }
 // calls cb once the teacher has FINISHED speaking on this screen (token `my`), or after `fallback` ms if no speech starts (muted / no voice)
 function whenSpoken(my, cb, fallback) {
