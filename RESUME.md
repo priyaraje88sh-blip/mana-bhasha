@@ -20,6 +20,7 @@ Daily audio job trig_01EajH1ah1T1MaaEVdHtopcJ keeps running (owner said don't st
 - ADMIN_PIN set in Cloudflare 3 Dec (owner). Money page in /admin (functions/api/money.js, read-only, needs Cloudflare variable ADMIN_PIN set by owner). Sarada+SEO merged to main 3 Dec.
 - Word art 245/259 done (3 Dec): ALL 19 sheets cut (sheet 8 added 4 Dec). 13 rare letters skipped on purpose. sw mb-v149. Note: bommala koluvu pic (w238) shows deity dolls — owner to confirm; a few purple balloons greyed by key.
 - Owner work order from 4 Dec: 1 Designing, 2 Developing (more languages: Hindi etc. for US kids), 3 Advertising (daily, I tell owner what to do), 4 Money (report from /admin money page daily), 5 Complaints, 6 Rules. Remind daily where each stands.
+- Teacher video (Flow, with her Telugu voice) = art/video/sarada_intro.mp4, tap teacher on home plays it (canvas magenta key, works on iPhone). 4 Dec.
 - Fixed 3 Dec: first-run screen (onboarding) body classes.
 
 ## Pending (owner decisions/to do)

@@ -110,6 +110,26 @@ function speakEn(text, then) {
   u.onstart = () => setTalk(true); u.onend = u.onerror = fin;
   speechSynthesis.speak(u);
 }
+// Tap the teacher on the home screen: she greets in her own voice (video with a magenta background, keyed out live so it works on every phone incl. iPhone)
+function teacherVideo(img) {
+  if (!img || img.dataset.vid) return; img.dataset.vid = "1"; stopSpeech(); ++tok;
+  const v = document.createElement("video"); v.src = "art/video/sarada_intro.mp4"; v.playsInline = true; v.setAttribute("playsinline", ""); v.muted = !!FX.muted; v.preload = "auto";
+  const cv = document.createElement("canvas"); cv.width = 300; cv.height = 786; cv.className = "hteach"; cv.style.cssText = "animation:none;pointer-events:none;position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;width:auto;";
+  const cx = cv.getContext("2d", { willReadFrequently: true });
+  const back = () => { v.pause(); v.removeAttribute("src"); v.load(); cv.remove(); img.style.visibility = ""; delete img.dataset.vid; setTalk(false); };
+  let last = 0;
+  const draw = t => {
+    if (!cv.isConnected) { v.pause(); return; }
+    if (t - last > 40 && v.readyState >= 2) { last = t; cx.drawImage(v, 0, 0, 300, 786); const im = cx.getImageData(0, 0, 300, 786), d = im.data;
+      for (let i = 0; i < d.length; i += 4) { const dr = d[i] - 241, dg = d[i + 1] - 25, db = d[i + 2] - 228, dist = Math.sqrt(dr * dr + dg * dg + db * db);
+        if (dist < 70) d[i + 3] = 0; else if (dist < 130) { const a = (dist - 70) / 60; d[i + 3] = a * 255; const lim = d[i + 1] + 20; if (d[i] > lim) d[i] = lim; if (d[i + 2] > lim) d[i + 2] = lim; } }
+      cx.putImageData(im, 0, 0); }
+    if (!v.ended) requestAnimationFrame(draw);
+  };
+  v.onplaying = () => { img.style.visibility = "hidden"; img.parentNode.appendChild(cv); setTalk(true); requestAnimationFrame(draw); };
+  v.onended = v.onerror = back; v.onpause = () => { if (!v.ended && cv.isConnected && !document.hidden) back(); };
+  v.play().catch(back);
+}
 // calls cb once the teacher has FINISHED speaking on this screen (token `my`), or after `fallback` ms if no speech starts (muted / no voice)
 function whenSpoken(my, cb, fallback) {
   let started = false, done = false;
@@ -291,7 +311,8 @@ function welcome() {
   whenSpoken(tok, frogReady, 2200); setTimeout(() => FX.chime(), 500);
   setTimeout(() => { if (my === tok && "speechSynthesis" in window && !TEV) { const vb = $(".wlinks [data-voice]"); if (vb) { vb.classList.add("alert"); vb.textContent = "🔊 Turn on voice!"; } } }, 1800);
   $(".wlinks [data-plans]").onclick = () => go("plans"); $(".wlinks [data-road]").onclick = () => go("roadmap");
-  $(".wlinks [data-voice]").onclick = () => go("voice"); $(".wlinks [data-parent]").onclick = () => go("parent"); $(".wlinks [data-about]").onclick = () => go("about"); { const ab = $(".wlinks [data-adm]"); if (ab) ab.onclick = () => { location.href = "/admin/"; }; }
+  $(".wlinks [data-voice]").onclick = () => go("voice"); $(".wlinks [data-parent]").onclick = () => go("parent"); $(".wlinks [data-about]").onclick = () => go("about"); { const tw = $("#wt"); if (tw) { tw.style.pointerEvents = "auto"; tw.style.cursor = "pointer"; tw.onclick = () => teacherVideo(tw); } }
+  { const ab = $(".wlinks [data-adm]"); if (ab) ab.onclick = () => { location.href = "/admin/"; }; }
   $("#wgo").onclick = () => { FX.pop(); stopSpeech(); go(done ? `lesson/${nextW.id}/${nextL.id}` : ""); if (!done) route(); };
 }
 
