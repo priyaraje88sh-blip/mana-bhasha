@@ -296,3 +296,15 @@ function gunintham(base) {
   const names = ["a", "aa", "i", "ee", "u", "oo", "ru (short, as in కృష్ణ)", "roo (long, as in కౄ)", "e", "ē", "ai", "o", "ō", "au", "am", "aha"];
   return VOWEL_SIGNS.map((sg, i) => ({ t: base + sg, s: names[i] }));
 }
+
+// What the teacher says before each lesson (Telugu line + English line + what the page shows). Pure function, also used by tools/check_course.js
+function introFor(w, l) {
+  const parts = String(l.title).split(/\s*·\s*/), idx = w.lessons.indexOf(l) + 1;
+  if (l.type === "letters" && w.id === "achulu") return { shown: "అచ్చులు", say: "ఇప్పుడు మనం అచ్చులు నేర్చుకుందాం.", en: `Now we will learn the Telugu vowels, part ${idx}.`, sub: `Telugu vowels · part ${idx}` };
+  if (l.type === "letters" && w.id === "hallulu") return { shown: "హల్లులు", say: "ఇప్పుడు మనం హల్లులు నేర్చుకుందాం.", en: `Now we will learn the Telugu consonants, part ${idx}.`, sub: `Telugu consonants · part ${idx}` };
+  if (l.type === "gunintham") return { shown: l.title, say: "ఇప్పుడు మనం గుణింతం నేర్చుకుందాం.", en: "Now we will learn how each vowel sound joins with one letter.", sub: "Vowel signs (guṇintham)" };
+  if (l.type === "poem") { const song = /song|lullaby|rhyme/i.test(l.kind || ""); return { shown: parts[0], say: `ఇప్పుడు మనం ఒక ${song ? "పాట" : "పద్యం"} నేర్చుకుందాం. ${parts[0]}.`, en: `Now we will learn a Telugu ${song ? "song" : "poem"}.`, sub: song ? "Song" : "Poem" }; }
+  if (w.id === "vattulu") return { shown: "ఒత్తులు", say: "ఇప్పుడు మనం ఒత్తులు నేర్చుకుందాం.", en: "Now we will learn conjunct letters, called vattulu.", sub: "Conjunct letters (vattulu)" };
+  const te = parts.length > 1 ? parts[0] : l.title, en = parts[1] || "";
+  return { shown: te, say: `ఇప్పుడు మనం ${te} గురించి నేర్చుకుందాం.`, en: en ? `Now we will learn: ${en}.` : null, sub: en };
+}

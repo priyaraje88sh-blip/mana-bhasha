@@ -449,9 +449,9 @@ function lesson(wid, lid) {
   document.documentElement.style.setProperty("--c", w.color);
   if (l.type === "trace") return trace(w, l);
   const pages = pagesFor(l); let i = 0;
-  { const [tt, te2] = String(l.title).split(/\s*·\s*/); const nm = te2 ? tt : l.title, enn = te2 || "";
-    pages.unshift({ b: nm, say: `ఇప్పుడు మనం ${nm} నేర్చుకుందాం.`, en: enn ? `Now we will learn: ${enn}.` : null,
-      h: `<div class="pic wig">📖</div><div class="mid te" style="font-size:34px">${nm}</div>${enn ? `<div class="en" style="font-size:20px">${esc(enn)}</div>` : ""}<div class="say" style="font-size:16px;margin-top:10px">Today's lesson · ${pages.length} pages</div>` }); }
+  { const it = introFor(w, l);
+    pages.unshift({ b: it.shown, say: it.say, en: it.en,
+      h: `<div class="pic wig">📖</div><div class="mid te" style="font-size:34px">${it.shown}</div>${it.sub ? `<div class="en" style="font-size:20px">${esc(it.sub)}</div>` : ""}<div class="say" style="font-size:16px;margin-top:10px">Today's lesson · ${pages.length} pages</div>` }); }
   setTimeout(() => FX.whoosh(), 350);
   const tv = ((C.worlds.indexOf(w) + w.lessons.indexOf(l)) % 2) ? "tvr" : "tvl";   // tvl: Amma left of the board (pointer toward the board) · tr: Amma right, mirrored
   app.innerHTML = `<div class="lstage ${tv}"><div class="bdwrap"><img class="bdimg" src="art/bg/board.webp" alt="" decoding="async"><div class="book" id="book"></div><img class="perchowl owl ch" data-talk data-lip="mascot" src="art/mascot/wave.webp" alt=""></div>
