@@ -11,6 +11,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const PASS = 0.8;
 try { const op = new URLSearchParams(location.search).get("owner"); if (op === "1") localStorage.setItem("mb_owner", "1"); if (op === "0") localStorage.removeItem("mb_owner"); } catch (e) {}
+try { if (localStorage.getItem("mb_owner") === "1" && !localStorage.getItem("mb_mig2")) { localStorage.removeItem("mb_owner"); localStorage.setItem("mb_admin", "1"); } localStorage.setItem("mb_mig2", "1"); } catch (e) {}
 const PREVIEW = new URLSearchParams(location.search).has("preview") || localStorage.getItem("mb_owner") === "1";   // owner preview: everything unlocked on THIS phone only
 
 // ---------- state ----------
@@ -255,7 +256,7 @@ function welcome() {
       <div class="hamma" id="ha"><img class="hteach" id="wt" data-talk data-nolip src="art/teacher/j_namaste.webp" alt=""></div>
       <div class="hbot" id="hb"><div class="wsum"><b id="rp">0%</b> · ${done} / ${all} lessons · ${tests} / ${C.worlds.length} tests</div>
         <span class="nxt big"><img class="frog" src="art/words/w017.webp" alt="" aria-hidden="true"><button class="btn go big" id="wgo">${done ? "Continue ▶" : "Start ▶"}</button></span>
-        <div class="wlinks"><button data-plans>⭐ Unlock</button><button data-road>🗺️ Path</button><button data-voice>🔊 Voice</button><button data-parent>Parents</button><button data-about>About</button></div>
+        <div class="wlinks"><button data-plans>⭐ Unlock</button><button data-road>🗺️ Path</button><button data-voice>🔊 Voice</button><button data-parent>Parents</button><button data-about>About</button>${localStorage.getItem("mb_admin") === "1" ? "<button data-adm>⚙ Admin</button>" : ""}</div>
         <p class="wlegal"><a href="legal/pricing.html">Pricing</a> · <a href="legal/terms.html">Terms</a> · <a href="legal/privacy.html">Privacy</a> · <a href="legal/refund.html">Refunds</a> · <a href="legal/shipping.html">Delivery</a> · <a href="legal/contact.html">Contact</a></p></div>
     </div></div>`;
   // ---- layout from the REAL screen size: one column of width LW (phone-shaped even on tablets/desktops/TVs) ----
@@ -282,7 +283,7 @@ function welcome() {
   whenSpoken(tok, frogReady, 2200); setTimeout(() => FX.chime(), 500);
   setTimeout(() => { if (my === tok && "speechSynthesis" in window && !TEV) { const vb = $(".wlinks [data-voice]"); if (vb) { vb.classList.add("alert"); vb.textContent = "🔊 Turn on voice!"; } } }, 1800);
   $(".wlinks [data-plans]").onclick = () => go("plans"); $(".wlinks [data-road]").onclick = () => go("roadmap");
-  $(".wlinks [data-voice]").onclick = () => go("voice"); $(".wlinks [data-parent]").onclick = () => go("parent"); $(".wlinks [data-about]").onclick = () => go("about");
+  $(".wlinks [data-voice]").onclick = () => go("voice"); $(".wlinks [data-parent]").onclick = () => go("parent"); $(".wlinks [data-about]").onclick = () => go("about"); { const ab = $(".wlinks [data-adm]"); if (ab) ab.onclick = () => { location.href = "/admin/"; }; }
   $("#wgo").onclick = () => { FX.pop(); stopSpeech(); go(done ? `lesson/${nextW.id}/${nextL.id}` : ""); if (!done) route(); };
 }
 
@@ -302,7 +303,7 @@ function voice() {
 
 // owner switch inside the customer app: tap the four "మ న భా ష" tiles 5 times quickly -> everything unlocked on THIS phone (tap 5 times again = customer view)
 (() => { let n = 0, t0 = 0; document.addEventListener("click", e => { if (!e.target.closest(".vine")) return; const now = Date.now(); n = now - t0 < 1800 ? n + 1 : 1; t0 = now;
-  if (n >= 5) { n = 0; const on = localStorage.getItem("mb_owner") === "1"; localStorage.setItem("mb_owner", on ? "0" : "1"); FX.chime(); alert(on ? "Customer view: locks ON" : "Owner view: everything UNLOCKED"); location.reload(); } }); })();
+  if (n >= 5) { n = 0; const on = localStorage.getItem("mb_admin") === "1"; localStorage.setItem("mb_admin", on ? "0" : "1"); FX.chime(); alert(on ? "Admin button hidden" : "Admin button ON (bottom row)"); location.reload(); } }); })();
 // ---------- views ----------
 function onboarding() {
   $("#back").hidden = true;

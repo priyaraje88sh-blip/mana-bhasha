@@ -38,7 +38,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;t
 <header><img src="icon-192.png" alt=""><div><b>Mana Bhasha · Admin</b><small id="built">loading…</small></div></header>
 <main id="m"><p>Loading…</p></main>
 <script>
-try { localStorage.setItem("mb_owner", "1"); } catch (e) {}   // owner phone: the customer app opens fully unlocked
+try { localStorage.setItem("mb_admin", "1"); } catch (e) {}   // owner phone: the customer app shows the ⚙ Admin button (app itself stays in customer view)
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 let dip = null;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); dip = e; const b = $("#inst"); if (b) b.hidden = false; });

@@ -42,3 +42,12 @@ I CAN do everything in this repo + tests + screenshots. Cloudflare/GoDaddy/Razor
 Owner's order after that: free marketing content by me first (SEO/ads prep), then develop the course.
 
 ## Daily routine (owner's rule, 4 Dec): when owner says "హాయ్" -> give 9:17-style report + status of the 6 areas (1 Designing 2 Developing 3 Advertising 4 Money 5 Complaints 6 Rules) and pick ONE area for the day (alternate; do as much as possible myself).
+
+## OWNER RULES (4 Dec, learn these)
+- Talk SIMPLE Telugu, no official/formal words. Per area give ONE line: YES/NO (done / not done). No long lists of what I did. "Suriya movie rule": one question -> complete answer at once (counts, status, what's left, all in one message).
+- Owner app = SAME as customer app (clean, locks ON). Owner only taps 5x on logo tiles -> "⚙ Admin" button appears (details + 💰 money page at /admin/). No separate confusing app; no auto-unlock (unlock only via ?owner=1 link on admin page). Done 4 Dec (sw v151, mb_admin flag).
+- I must CHECK EVERYTHING myself with tools (voice timing per word length, guṇintham sounds like క్రూ, 93 lessons top-to-bottom, repeats) and FIX what I find; never hand checking back to owner. Slow is OK, neat matters.
+- Every lesson/world: Teacher gives intro ("now we learn letters/vowels"), then explanation. Words are explained in English too (నమస్కారం = greeting) — the frog must not just say "press the button".
+- Voice: no instructions to customers. After subscribing, phone voice used automatically; if phone has no Telugu voice -> our own clips (generate FULL course clips, 10-15 days fine, daily job). Free intro = our clips. Browsers cannot open phone settings/install voices; so clips are the fix.
+- Teacher image (home, namaste) is low-res -> owner makes new one in ChatGPT with my text prompt (magenta key), later Flow video (no dialogue).
+- Order: Designing, Developing (more languages for US kids), Advertising, Money, Complaints, Rules. Money/complaints: skip until income exists.
