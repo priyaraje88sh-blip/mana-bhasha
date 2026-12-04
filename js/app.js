@@ -118,7 +118,9 @@ function speakEn(text, then) {
   speechSynthesis.speak(u);
 }
 // Tap the teacher on the home screen: she greets in her own voice (video with a magenta background, keyed out live so it works on every phone incl. iPhone)
+const USE_VIDEO = false;   // 4 Dec owner: video played silently on some phones -> teacher image + her voice (reliable everywhere); set true only if the video is proven to carry sound on every phone
 function teacherVideo(img) {
+  if (!USE_VIDEO) { stopSpeech(); ++tok; speak(PHRASES.welcome); return; }
   if (!img || img.dataset.vid) return; img.dataset.vid = "1"; stopSpeech(); ++tok;
   const v = document.createElement("video"); v.src = "art/video/sarada_intro.mp4"; v.playsInline = true; v.setAttribute("playsinline", ""); v.muted = !!FX.muted; v.preload = "auto";
   const cv = document.createElement("canvas"); cv.width = 400; cv.height = 1048; cv.className = "hteach"; cv.style.cssText = "animation:none;pointer-events:none;position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;width:auto;";
@@ -321,7 +323,7 @@ function welcome() {
   setTimeout(() => { if (my === tok && "speechSynthesis" in window && !TEV) { const vb = $(".wlinks [data-voice]"); if (vb) { vb.classList.add("alert"); vb.textContent = "🔊 Turn on voice!"; } } }, 1800);
   $(".wlinks [data-plans]").onclick = () => go("plans"); $(".wlinks [data-road]").onclick = () => go("roadmap");
   $(".wlinks [data-voice]").onclick = () => go("voice"); $(".wlinks [data-parent]").onclick = () => go("parent"); $(".wlinks [data-about]").onclick = () => go("about"); { const tw = $("#wt"); if (tw) { tw.style.pointerEvents = "auto"; tw.style.cursor = "pointer"; tw.onclick = () => teacherVideo(tw);
-    try { if (navigator.userActivation && navigator.userActivation.hasBeenActive && !sessionStorage.getItem("mb_greeted")) { sessionStorage.setItem("mb_greeted", "1"); setTimeout(() => { if (document.body.contains(tw)) teacherVideo(tw); }, 700); } } catch (e) {} } }
+    try { if (navigator.userActivation && navigator.userActivation.hasBeenActive && USE_VIDEO && !sessionStorage.getItem("mb_greeted")) { sessionStorage.setItem("mb_greeted", "1"); setTimeout(() => { if (document.body.contains(tw)) teacherVideo(tw); }, 700); } } catch (e) {} } }
   { const ab = $(".wlinks [data-adm]"); if (ab) ab.onclick = () => { location.href = "/admin/"; }; }
   $("#wgo").onclick = () => { FX.pop(); stopSpeech(); go(done ? `lesson/${nextW.id}/${nextL.id}` : ""); if (!done) route(); };
 }
