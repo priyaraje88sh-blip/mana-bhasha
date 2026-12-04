@@ -49,6 +49,8 @@ fetch("data.json?" + Date.now()).then(r => r.json()).then(d => {
   const pct = (a, b) => Math.min(100, Math.round(100 * a / b));
   $("#m").innerHTML = `
   <button class="btn go" id="inst" hidden>⬇ Install this Admin app</button>
+  <a class="btn go" href="../#voicelab" style="display:block;margin:10px 0">🔊 Voice lab — నెలల పలుకు ఎంచుకో (tap here)</a>
+
   <h2>💰 డబ్బు · Money (last 90 days)</h2><div class="card" id="money"><input id="pin" type="password" placeholder="PIN" style="font-size:18px;padding:10px;width:100%;box-sizing:border-box;border-radius:10px;border:2px solid #ead9a8"><button class="btn go" id="mbtn" style="margin-top:8px">Show money</button><div id="mout"></div></div>
 
   <div class="card"><div class="big"><div><b>${d.totals.worlds}</b><span>worlds</span></div><div><b>${d.totals.lessons}</b><span>lessons</span></div><div><b>${d.totals.items}</b><span>learning items</span></div></div>
