@@ -275,56 +275,37 @@ function admin() {
 }
 
 
-// ---------- welcome: Sarada Teacher tells how far the learner has come ----------
+// ---------- home: the owner's picture (art/home/home_main.webp, 941x1672) with invisible buttons laid over each tile ----------
 function home() { return welcome(); }
+const HOME_W = 941, HOME_H = 1672;
+// world id -> its tile on the picture [x1,y1,x2,y2] and the centre of the baked-in padlock [x,y]
+const HOME_TILES = { achulu: [[18, 372, 265, 540]], hallulu: [[665, 375, 920, 540], [885, 503]], gunintalu: [[10, 550, 245, 722], [205, 678]], vattulu: [[695, 562, 930, 722], [897, 687]],
+  padalu: [[10, 740, 245, 905], [207, 862]], matalu: [[700, 742, 932, 905], [894, 861]], vakyalu: [[12, 915, 255, 1068], [216, 1035]], jeevitam: [[672, 918, 930, 1068], [894, 1035]],
+  chaduvu: [[10, 1085, 258, 1245], [216, 1208]], patalu: [[672, 1085, 930, 1245], [894, 1208]], vruttiparam: [[300, 1100, 628, 1275], [590, 1235]] };
 function welcome() {
   document.body.classList.add("inlesson", "welcoming");
   const all = C.worlds.reduce((s, w) => s + w.lessons.length, 0), done = Object.keys(S.done).length;
   const pct = all ? Math.min(99, Math.round(100 * done / all)) : 0, tests = Object.keys(S.exams).length;
   const nextW = C.worlds.find(w => !S.exams[w.id] && unlocked(w)) || C.worlds[0];
   const nextL = nextW.lessons.find(l => !S.done[l.id]) || nextW.lessons[0];
-  // what each plaque shows: a few real letters / words of that world (so the child sees what is inside)
-  const FACE = { achulu: ["అ ఆ ఇ", "అచ్చులు"], hallulu: ["క ఖ గ", "హల్లులు"], gunintalu: ["కా కి కీ", "గుణింతాలు"], vattulu: ["క్క త్త", "ఒత్తులు"], padalu: ["అమ్మ ఆవు", "పదాలు"], matalu: ["నమస్తే", "మాటలు"],
-    vakyalu: ["నేను వెళ్తా", "వాక్యాలు"], jeevitam: ["ఎంత?", "నిజ జీవితం"], chaduvu: ["✍ ఆ", "చదువు-రాత"], patalu: ["చంద్ర మామా", "పాటలు"], vruttiparam: ["శుభో దయం", "ధారాళంగా"] };
-  const plaques = C.worlds.map((w, k) => { const p = worldProgress(w), mastered = !!S.exams[w.id], lock = !unlocked(w) && !p.d, f = FACE[w.id] || [w.te, w.en];
-    return `<button class="hp ${mastered ? "gold" : lock ? "lock" : ""}" data-w="${w.id}" data-k="${k}" aria-label="${esc(w.en)}">
-      <i class="bg"></i><b class="ft te">${f[0]}</b><span class="med">${k + 1}</span>${mastered ? '<span class="stb"></span>' : ""}
-      <span class="lab te">${f[1]}</span><span class="trk"><u style="width:${p.pct}%"></u></span></button>`; }).join("");
-  app.innerHTML = `<div class="hscene" id="hs"><div class="hcol" id="hc">
-      <div class="hgrid" id="hg">${plaques}</div>
-      <div class="hamma" id="ha"><img class="hteach" id="wt" data-talk data-nolip src="art/teacher/j_namaste.webp" alt=""></div>
-      <div class="hbot" id="hb"><div class="wsum"><b id="rp">0%</b> · ${done} / ${all} lessons · ${tests} / ${C.worlds.length} tests</div>
-        <span class="nxt big"><img class="frog" src="art/words/w017.webp" alt="" aria-hidden="true"><button class="btn go big" id="wgo">${done ? "Continue ▶" : "Start ▶"}</button></span>
-        <div class="wlinks"><button data-plans>⭐ Unlock</button><button data-road>🗺️ Path</button><button data-voice>🔊 Voice</button><button data-parent>Parents</button><button data-about>About</button>${localStorage.getItem("mb_admin") === "1" ? "<button data-adm>⚙ Admin</button>" : ""}</div>
-        <p class="wlegal"><a href="legal/pricing.html">Pricing</a> · <a href="legal/terms.html">Terms</a> · <a href="legal/privacy.html">Privacy</a> · <a href="legal/refund.html">Refunds</a> · <a href="legal/shipping.html">Delivery</a> · <a href="legal/contact.html">Contact</a></p></div>
-    </div></div>`;
-  // ---- layout from the REAL screen size: one column of width LW (phone-shaped even on tablets/desktops/TVs) ----
-  const fit = () => { const sc = $("#hs"); if (!sc) return; const W = sc.clientWidth, H = sc.clientHeight;
-    const LW = Math.min(W, H * 0.58), hc = $("#hc"); hc.style.width = LW + "px"; hc.style.left = (W - LW) / 2 + "px";
-    const top = Math.max(86, H * 0.095), hb0 = $("#hb"), bot = (hb0 ? hb0.offsetHeight : 160) + 16;
-    const avail = H - top - bot;
-    let pitch = Math.min(avail / 6, (LW * 0.335) * 0.8 + 10), ph = pitch - 10, pw = Math.min(LW * 0.335, ph / 0.8);
-    ph = pw * 0.8; pitch = Math.min(avail / 6, ph * 1.32); const y0 = top + (avail - 6 * pitch) / 2 + (pitch - ph) / 2 - 4;
-    const gx = LW * 0.025;
-    document.querySelectorAll(".hp").forEach(p => { const k = +p.dataset.k, row = k === 10 ? 5 : k >> 1, left = k % 2 === 0, cx = k === 10 ? LW / 2 - pw / 2 : left ? gx : LW - gx - pw;
-      p.style.cssText = `left:${cx}px;top:${y0 + row * pitch}px;width:${pw}px;height:${ph}px;--pw:${pw}px`; });
-    document.querySelectorAll(".hp .ft").forEach(f => { let z = pw * 0.21; f.style.fontSize = z + "px"; let n = 0; while (f.scrollWidth > f.clientWidth + 1 && n++ < 14) { z *= 0.93; f.style.fontSize = z + "px"; } });
-    document.querySelectorAll(".hp .lab").forEach(f => { let z = pw * 0.115; f.style.fontSize = z + "px"; let n = 0; while (f.scrollWidth > f.clientWidth + 1 && n++ < 14) { z *= 0.93; f.style.fontSize = z + "px"; } });
-    const cw = LW - 2 * (gx + pw) - 6, ah = Math.min(cw / 0.30, 5 * pitch - 6), ha = $("#ha");
-    ha.style.cssText = `left:${LW / 2}px;top:${y0 + 5 * pitch - ah - 4}px;height:${ah}px;width:${ah * 0.30}px`;
-    };
-  fit(); addEventListener("resize", fit); if (window.ResizeObserver) new ResizeObserver(fit).observe($("#hs"));
-  document.querySelectorAll(".hp").forEach(b => b.onclick = () => { FX.whoosh(); stopSpeech(); go("world/" + b.dataset.w); });
-  const my = tok, rp = $("#rp"); let t0 = null;
-  const step = ts => { if (my !== tok) return; t0 = t0 || ts; const k = Math.min(1, (ts - t0) / 1400), e = 1 - Math.pow(1 - k, 3); rp.textContent = Math.round(pct * e) + "%"; if (k < 1) requestAnimationFrame(step); };
-  setTimeout(() => requestAnimationFrame(step), 350);
-  if (!sessionStorage.getItem("mb_spoke")) { sessionStorage.setItem("mb_spoke", "1"); setTimeout(() => { if (my === tok) speak(PHRASES.welcome); }, 600); }
-  whenSpoken(tok, frogReady, 2200); setTimeout(() => FX.chime(), 500);
-  setTimeout(() => { if (my === tok && "speechSynthesis" in window && !TEV) { const vb = $(".wlinks [data-voice]"); if (vb) { vb.classList.add("alert"); vb.textContent = "🔊 Turn on voice!"; } } }, 1800);
-  $(".wlinks [data-plans]").onclick = () => go("plans"); $(".wlinks [data-road]").onclick = () => go("roadmap");
-  $(".wlinks [data-voice]").onclick = () => go("voice"); $(".wlinks [data-parent]").onclick = () => go("parent"); $(".wlinks [data-about]").onclick = () => go("about"); { const tw = $("#wt"); if (tw) { tw.style.pointerEvents = "auto"; tw.style.cursor = "pointer"; tw.onclick = () => teacherVideo(tw);
-    try { if (navigator.userActivation && navigator.userActivation.hasBeenActive && USE_VIDEO && !sessionStorage.getItem("mb_greeted")) { sessionStorage.setItem("mb_greeted", "1"); setTimeout(() => { if (document.body.contains(tw)) teacherVideo(tw); }, 700); } } catch (e) {} } }
-  { const ab = $(".wlinks [data-adm]"); if (ab) ab.onclick = () => { location.href = "/admin/"; }; }
+  const box = (x1, y1, x2, y2) => `left:${(100 * x1 / HOME_W).toFixed(3)}%;top:${(100 * y1 / HOME_H).toFixed(3)}%;width:${(100 * (x2 - x1) / HOME_W).toFixed(3)}%;height:${(100 * (y2 - y1) / HOME_H).toFixed(3)}%`;
+  const tiles = C.worlds.map((w, k) => { const t = HOME_TILES[w.id]; if (!t) return ""; const p = worldProgress(w), mastered = !!S.exams[w.id], lock = !unlocked(w) && !p.d;
+    const badge = t[1] && !lock ? `<i class="hbadge ${mastered ? "star" : "open"}" style="${box(t[1][0] - 38, t[1][1] - 40, t[1][0] + 38, t[1][1] + 40)}">${mastered ? "⭐" : "▶"}</i>` : "";
+    return badge + `<button class="hhot" data-w="${w.id}" aria-label="${esc(w.en)}${lock ? " (locked)" : ""}" style="${box(...t[0])}"></button>`; }).join("");
+  const nav = [["plans", "Unlock", 120], ["roadmap", "Path", 300], ["voice", "Voice", 470], ["parent", "Parents", 640], ["about", "About", 815]]
+    .map(([r, n, x]) => `<button class="hhot hnav ${r === "voice" && "speechSynthesis" in window && !TEV ? "alert" : ""}" data-go="${r}" aria-label="${n}" style="${box(x - 80, 1525, x + 80, 1650)}"></button>`).join("");
+  app.innerHTML = `<div class="hscene2"><div class="hblur"></div><div class="hwrap" id="hwrap">
+      <img class="hpic" src="art/home/home_main.webp" alt="Mana Bhasha: learn Telugu" decoding="async" draggable="false">
+      <div class="vine hlogo" style="${box(205, 70, 740, 260)}"></div>
+      ${tiles}
+      <div class="hprog" style="${box(268, 1306, 714, 1345)}">${pct}% • ${done} / ${all} lessons • ${tests} / ${C.worlds.length} tests</div>
+      <button class="hhot hgo" id="wgo" aria-label="${done ? "Continue" : "Start"}" style="${box(218, 1370, 722, 1490)}"></button>
+      ${nav}
+      ${localStorage.getItem("mb_admin") === "1" ? '<button class="hadm" data-adm>⚙ Admin</button>' : ""}
+    </div><p class="wlegal"><a href="legal/pricing.html">Pricing</a> · <a href="legal/terms.html">Terms</a> · <a href="legal/privacy.html">Privacy</a> · <a href="legal/refund.html">Refunds</a> · <a href="legal/shipping.html">Delivery</a> · <a href="legal/contact.html">Contact</a></p></div>`;
+  app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { FX.whoosh(); stopSpeech(); go("world/" + b.dataset.w); });
+  app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { FX.pop(); stopSpeech(); go(b.dataset.go); });
+  { const ab = $("[data-adm]"); if (ab) ab.onclick = () => { location.href = "/admin/"; }; }
   $("#wgo").onclick = () => { FX.pop(); stopSpeech(); go(done ? `lesson/${nextW.id}/${nextL.id}` : ""); if (!done) route(); };
 }
 
