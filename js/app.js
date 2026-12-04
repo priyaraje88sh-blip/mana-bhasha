@@ -289,7 +289,7 @@ function welcome() {
   const nextW = C.worlds.find(w => !S.exams[w.id] && unlocked(w)) || C.worlds[0];
   const nextL = nextW.lessons.find(l => !S.done[l.id]) || nextW.lessons[0];
   const box = (x1, y1, x2, y2) => `left:${(100 * x1 / HOME_W).toFixed(3)}%;top:${(100 * y1 / HOME_H).toFixed(3)}%;width:${(100 * (x2 - x1) / HOME_W).toFixed(3)}%;height:${(100 * (y2 - y1) / HOME_H).toFixed(3)}%`;
-  const tiles = C.worlds.map((w, k) => { const t = HOME_TILES[w.id]; if (!t) return ""; const p = worldProgress(w), mastered = !!S.exams[w.id], lock = !unlocked(w) && !p.d;
+  const tiles = C.worlds.map((w, k) => { const t = HOME_TILES[w.id]; if (!t) return ""; const p = worldProgress(w), mastered = !!S.exams[w.id], lock = !unlocked(w);
     const badge = t[1] && !lock ? `<i class="hbadge ${mastered ? "star" : "open"}" style="${box(t[1][0] - 38, t[1][1] - 40, t[1][0] + 38, t[1][1] + 40)}">${mastered ? "⭐" : "▶"}</i>` : "";
     return badge + `<button class="hhot" data-w="${w.id}" aria-label="${esc(w.en)}${lock ? " (locked)" : ""}" style="${box(...t[0])}"></button>`; }).join("");
   const nav = [["plans", "Unlock", 120], ["roadmap", "Path", 300], ["voice", "Voice", 470], ["parent", "Parents", 640], ["about", "About", 815]]
