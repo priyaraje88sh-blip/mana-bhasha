@@ -263,7 +263,7 @@ const TE = {
 
 // Spoken phrases for the app itself (quiz questions, praise…). The key used to look up audio is the text itself.
 const PHRASES = {
-  welcome: "నమస్కారం! నేను మీ టీచరమ్మని. మనం కలిసి తెలుగు నేర్చుకుందాం!",
+  welcome: "నమస్కారం! నేను మీ శారద టీచర్‌ని. మనం కలిసి తెలుగు నేర్చుకుందాం!",
   q_letter: "ఈ బొమ్మ ఏ అక్షరంతో మొదలవుతుంది?",
   q_find: "ఈ అక్షరాన్ని కనుక్కో!",
   q_sound: "విను! ఇది ఏ అక్షరం?",

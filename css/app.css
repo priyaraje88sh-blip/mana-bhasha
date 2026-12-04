@@ -948,3 +948,9 @@ body.welcoming::before{opacity:0!important}
 .miss{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.miss span{padding:3px 10px;border-radius:12px;background:#4b1f8f18;font-weight:800;font-size:15px}.miss small{opacity:.6}
 .top,.brand,.vine{pointer-events:auto!important}
 .brand{pointer-events:none}.vine{pointer-events:auto}
+
+/* owner voice lab: plain readable page */
+body.labpage::before,body.labpage::after{display:none!important}
+body.labpage{background:#fff8ec!important}
+body.labpage #app{color:#1d1a2e}
+body.labpage .card{background:#fff;border:1px solid #e6d9bd;box-shadow:none}

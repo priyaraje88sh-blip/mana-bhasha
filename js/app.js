@@ -65,7 +65,7 @@ fetch("art/words/map.json").then(r => r.ok ? r.json() : {}).then(m => WMAP = m).
 fetch("audio/" + C.lang + "/map.json", { cache: "no-store" }).then(r => r.ok ? r.json() : {}).then(m => AMAP = m).catch(() => {});
 if ("speechSynthesis" in window) { const f = () => { const vs = speechSynthesis.getVoices(); TEV = vs.find(v => /^te[-_]?IN/i.test(v.lang)) || vs.find(v => /^te/i.test(v.lang)) || null; }; f(); speechSynthesis.onvoiceschanged = f; }
 // words the phone voice reads wrongly: spoken spelling (screen text is unchanged). Owner listens and tells me which still sound wrong.
-const SAYFIX = { "చైత్రం": "చయిత్రం", "భాద్రపదం": "భాద్రపదమ్", "ఆశ్వయుజం": "ఆశ్వీజం", "కార్తీకం": "కార్తీకమ్" };
+const SAYFIX = { "ఆశ్వయుజం": "ఆశ్వీజం" };
 const fixSay = t => Object.keys(SAYFIX).reduce((a, k) => a.split(k).join(SAYFIX[k]), String(t));
 const MON = { Jan: "January", Feb: "February", Mar: "March", Apr: "April", Jun: "June", Jul: "July", Aug: "August", Sep: "September", Sept: "September", Oct: "October", Nov: "November", Dec: "December" };
 const cleanEn = t => String(t).replace(/\b(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)\b/g, m => MON[m]).replace(/\s*[–-]\s*(?=[A-Z])/g, " to ").replace(/\(([^)]*)\)/g, ", $1,").replace(/[·|]/g, ". ").replace(/\s+/g, " ");
@@ -243,6 +243,7 @@ function route() {
   window.scrollTo(0, 0);
   document.body.classList.toggle("inlesson", v === "lesson" || v === "exam");
   document.body.classList.toggle("welcoming", !v || v === "welcome");
+  document.body.classList.toggle("labpage", v === "voicelab");
   const wbg = (v === "world" || v === "lesson" || v === "exam") && ART.WBG[a] ? `url(/art/bg/world_${a}.webp)` : (!v || v === "welcome") ? "url(/art/bg/bg_home.webp)" : "";   // home/welcome = sunrise meadow; Vowels world keeps the waterfall scene   // each world has its own scenery when the art exists
   if (wbg) document.documentElement.style.setProperty("--bgimg", wbg); else document.documentElement.style.removeProperty("--bgimg");
   if (!S.who) return onboarding();
@@ -353,7 +354,7 @@ function voice() {
   { const vs = $("#vset"); if (vs) vs.onclick = e => { e.preventDefault(); FX.pop();
       const tries = ["intent:#Intent;action=com.android.settings.TTS_SETTINGS;end", "intent:#Intent;action=android.speech.tts.engine.INSTALL_TTS_DATA;package=com.google.android.tts;end", "intent:#Intent;action=android.settings.SETTINGS;end"];
       let k = 0; const go1 = () => { if (document.hidden || k >= tries.length) return; location.href = tries[k++]; setTimeout(go1, 1000); }; go1(); }; }
-  $("#vtest").onclick = () => { FX.pop(); const ok = speak("నమస్కారం! నేను మీ టీచరమ్మని. మనం కలిసి తెలుగు నేర్చుకుందాం!"); if (!ok) $(".vstat").textContent = "⚠️ Still no Telugu voice: please follow the steps below"; else setTimeout(() => { $(".vstat").className = "vstat ok"; $(".vstat").textContent = TEV ? "✅ Telugu voice found on this phone" : "🔊 If you heard Telugu, you are all set!"; }, 600); };
+  $("#vtest").onclick = () => { FX.pop(); const ok = speak("నమస్కారం! నేను మీ శారద టీచర్‌ని. మనం కలిసి తెలుగు నేర్చుకుందాం!"); if (!ok) $(".vstat").textContent = "⚠️ Still no Telugu voice: please follow the steps below"; else setTimeout(() => { $(".vstat").className = "vstat ok"; $(".vstat").textContent = TEV ? "✅ Telugu voice found on this phone" : "🔊 If you heard Telugu, you are all set!"; }, 600); };
 }
 
 // owner switch inside the customer app: tap the four "మ న భా ష" tiles 5 times quickly -> everything unlocked on THIS phone (tap 5 times again = customer view)
