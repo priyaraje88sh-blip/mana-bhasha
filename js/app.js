@@ -247,7 +247,7 @@ function route() {
   if (wbg) document.documentElement.style.setProperty("--bgimg", wbg); else document.documentElement.style.removeProperty("--bgimg");
   if (!S.who) return onboarding();
   touchStreak();
-  ({ world, lesson, exam, plans, cert, about, roadmap, parent, thanks, admin, welcome, voice }[v] || welcome)(a, b);
+  ({ world, lesson, exam, plans, cert, about, roadmap, parent, thanks, admin, welcome, voice, voicelab }[v] || welcome)(a, b);
 }
 
 
@@ -324,6 +324,21 @@ function welcome() {
   $("#wgo").onclick = () => { FX.pop(); stopSpeech(); go(done ? `lesson/${nextW.id}/${nextL.id}` : ""); if (!done) route(); };
 }
 
+// ---------- owner-only voice lab: hear each Telugu month in several spellings, tap the best one ----------
+const LABV = { "చైత్రం": ["చైత్రం", "చైత్రమ్", "చైతరం", "చయిత్రం", "చైత్ త్రం"], "వైశాఖం": ["వైశాఖం", "వైశాఖమ్", "వైషాఖం", "వైశాఖ౦"], "జ్యేష్ఠం": ["జ్యేష్ఠం", "జ్యేష్ఠమ్", "జ్యేష్టం", "జ్యేష్ట్టం"],
+  "ఆషాఢం": ["ఆషాఢం", "ఆషాఢమ్", "ఆషాడం", "ఆషాఢ౦"], "శ్రావణం": ["శ్రావణం", "శ్రావణమ్", "శ్రావణ౦", "శ్రావనం"], "భాద్రపదం": ["భాద్రపదం", "భాద్రపదమ్", "భాద్ర పదం", "భాదరపదం", "బాద్రపదం"],
+  "ఆశ్వయుజం": ["ఆశ్వయుజం", "ఆశ్వీజం", "ఆశ్వయుజమ్", "ఆశ్వ యుజం"], "కార్తీకం": ["కార్తీకం", "కార్తీకమ్", "కార్తీ కం", "కార్తిక్కం", "కార్తీక౦"], "మార్గశిరం": ["మార్గశిరం", "మార్గశిరమ్", "మార్గశిర౦", "మార్గ శిరం"],
+  "పుష్యం": ["పుష్యం", "పుష్యమ్", "పుష్షం", "పుష్య్యం", "పుషయం", "పుష్ యం"], "మాఘం": ["మాఘం", "మాఘమ్", "మాఘ౦", "మాగం"], "ఫాల్గుణం": ["ఫాల్గుణం", "ఫాల్గుణమ్", "ఫాల్గున౦", "ఫాల్గునం"] };
+function voicelab() {
+  const pick1 = JSON.parse(localStorage.getItem("mb_lab") || "{}");
+  const raw = t => { stopSpeech(); if (!TEV) { alert("No Telugu voice on this phone"); return; } const u = new SpeechSynthesisUtterance(t); u.voice = TEV; u.lang = TEV.lang; u.rate = .82; speechSynthesis.speak(u); };
+  const draw = () => { app.innerHTML = `<h2>🔊 Voice lab (owner)</h2><div class="tip">Each month has several spellings. Tap ▶ to hear. Tap ✅ on the one that sounds CLEAREST. Then send me a screenshot of the list at the bottom.</div>
+    ${Object.keys(LABV).map((m, mi) => `<div class="card" style="margin:10px 0"><b class="te" style="font-size:20px">${m}</b>${LABV[m].map((v, vi) => `<div class="row" style="display:flex;gap:8px;align-items:center;margin:6px 0"><button class="btn" data-p="${mi}.${vi}">▶ ${vi + 1}</button><span class="te" style="flex:1;font-size:18px">${v}</span><button class="btn ${pick1[m] === v ? "go" : ""}" data-c="${mi}.${vi}">✅</button></div>`).join("")}</div>`).join("")}
+    <div class="card"><b>Chosen</b><div class="te" style="font-size:18px;line-height:1.8">${Object.keys(LABV).map(m => `${m} → <b>${pick1[m] || "—"}</b>`).join("<br>")}</div></div>`;
+    app.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { const [a, c] = b.dataset.p.split("."); raw(LABV[Object.keys(LABV)[a]][c]); });
+    app.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { const [a, c] = b.dataset.c.split("."), m = Object.keys(LABV)[a]; pick1[m] = LABV[m][c]; localStorage.setItem("mb_lab", JSON.stringify(pick1)); const y = scrollY; draw(); scrollTo(0, y); }); };
+  draw();
+}
 // ---------- voice help: one tap guide to enable the phone's Telugu voice ----------
 function voice() {
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), has = !!TEV;
