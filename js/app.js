@@ -64,6 +64,13 @@ let AMAP = {}, WMAP = {}, player = null, TEV = null;
 fetch("art/words/map.json").then(r => r.ok ? r.json() : {}).then(m => WMAP = m).catch(() => {});
 fetch("audio/" + C.lang + "/map.json", { cache: "no-store" }).then(r => r.ok ? r.json() : {}).then(m => AMAP = m).catch(() => {});
 if ("speechSynthesis" in window) { const f = () => { const vs = speechSynthesis.getVoices(); TEV = vs.find(v => /^te[-_]?IN/i.test(v.lang)) || vs.find(v => /^te/i.test(v.lang)) || null; }; f(); speechSynthesis.onvoiceschanged = f; }
+// words the phone voice reads wrongly: spoken spelling (screen text is unchanged). Owner listens and tells me which still sound wrong.
+const SAYFIX = { "చైత్రం": "చయిత్రం", "భాద్రపదం": "భాద్రపదమ్", "ఆశ్వయుజం": "ఆశ్వీజం", "కార్తీకం": "కార్తీకమ్" };
+const fixSay = t => Object.keys(SAYFIX).reduce((a, k) => a.split(k).join(SAYFIX[k]), String(t));
+const MON = { Jan: "January", Feb: "February", Mar: "March", Apr: "April", Jun: "June", Jul: "July", Aug: "August", Sep: "September", Sept: "September", Oct: "October", Nov: "November", Dec: "December" };
+const cleanEn = t => String(t).replace(/\b(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)\b/g, m => MON[m]).replace(/\s*[–-]\s*(?=[A-Z])/g, " to ").replace(/\(([^)]*)\)/g, ", $1,").replace(/[·|]/g, ". ").replace(/\s+/g, " ");
+let ENV = null;
+if ("speechSynthesis" in window) { const g = () => { const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); ENV = vs.find(v => /^en[-_]US/i.test(v.lang) && /google|natural|enhanced|premium/i.test(v.name)) || vs.find(v => /^en[-_]US/i.test(v.lang)) || vs.find(v => /^en[-_]IN/i.test(v.lang)) || vs[0] || null; }; g(); speechSynthesis.addEventListener("voiceschanged", g); }
 let lipT = null;
 function setTalk(on) {
   document.dispatchEvent(new Event(on ? "mb-talk-start" : "mb-talk-end"));
@@ -95,7 +102,7 @@ function speak(text, btn, then) {
     player.play().catch(done); return true;
   }
   if (TEV) {
-    const u = new SpeechSynthesisUtterance(text); u.voice = TEV; u.lang = TEV.lang; u.rate = .82; u.pitch = 1.05;
+    const u = new SpeechSynthesisUtterance(fixSay(text)); u.voice = TEV; u.lang = TEV.lang; u.rate = .82; u.pitch = 1.05;
     u.onstart = () => { setTalk(true); btn && btn.classList.add("playing"); }; u.onend = u.onerror = done;
     speechSynthesis.speak(u); return true;
   }
@@ -105,7 +112,7 @@ function speak(text, btn, then) {
 // English explanation line (spoken with the phone's English voice) — always after the Telugu line
 function speakEn(text, then) {
   if (!text || FX.muted || !("speechSynthesis" in window)) { then && then(); return; }
-  const my = tok, u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = .9; u.pitch = 1.05;
+  const my = tok, u = new SpeechSynthesisUtterance(cleanEn(text)); if (ENV) { u.voice = ENV; u.lang = ENV.lang; } else u.lang = "en-US"; u.rate = .88; u.pitch = 1;
   const fin = () => { setTalk(false); if (then && my === tok) then(); };
   u.onstart = () => setTalk(true); u.onend = u.onerror = fin;
   speechSynthesis.speak(u);
@@ -114,13 +121,13 @@ function speakEn(text, then) {
 function teacherVideo(img) {
   if (!img || img.dataset.vid) return; img.dataset.vid = "1"; stopSpeech(); ++tok;
   const v = document.createElement("video"); v.src = "art/video/sarada_intro.mp4"; v.playsInline = true; v.setAttribute("playsinline", ""); v.muted = !!FX.muted; v.preload = "auto";
-  const cv = document.createElement("canvas"); cv.width = 300; cv.height = 786; cv.className = "hteach"; cv.style.cssText = "animation:none;pointer-events:none;position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;width:auto;";
+  const cv = document.createElement("canvas"); cv.width = 400; cv.height = 1048; cv.className = "hteach"; cv.style.cssText = "animation:none;pointer-events:none;position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;width:auto;";
   const cx = cv.getContext("2d", { willReadFrequently: true });
-  const back = () => { v.pause(); v.removeAttribute("src"); v.load(); cv.remove(); img.style.visibility = ""; delete img.dataset.vid; setTalk(false); };
+  const back = () => { v.pause(); v.removeAttribute("src"); v.load(); cv.remove(); img.style.visibility = ""; delete img.dataset.vid; setTalk(false); try { frogReady(); } catch (e) {} };
   let last = 0;
   const draw = t => {
     if (!cv.isConnected) { v.pause(); return; }
-    if (t - last > 40 && v.readyState >= 2) { last = t; cx.drawImage(v, 0, 0, 300, 786); const im = cx.getImageData(0, 0, 300, 786), d = im.data;
+    if (t - last > 42 && v.readyState >= 2) { last = t; cx.drawImage(v, 0, 0, 400, 1048); const im = cx.getImageData(0, 0, 400, 1048), d = im.data;
       for (let i = 0; i < d.length; i += 4) { const dr = d[i] - 241, dg = d[i + 1] - 25, db = d[i + 2] - 228, dist = Math.sqrt(dr * dr + dg * dg + db * db);
         if (dist < 70) d[i + 3] = 0; else if (dist < 130) { const a = (dist - 70) / 60; d[i + 3] = a * 255; const lim = d[i + 1] + 20; if (d[i] > lim) d[i] = lim; if (d[i + 2] > lim) d[i + 2] = lim; } }
       cx.putImageData(im, 0, 0); }
@@ -311,7 +318,8 @@ function welcome() {
   whenSpoken(tok, frogReady, 2200); setTimeout(() => FX.chime(), 500);
   setTimeout(() => { if (my === tok && "speechSynthesis" in window && !TEV) { const vb = $(".wlinks [data-voice]"); if (vb) { vb.classList.add("alert"); vb.textContent = "🔊 Turn on voice!"; } } }, 1800);
   $(".wlinks [data-plans]").onclick = () => go("plans"); $(".wlinks [data-road]").onclick = () => go("roadmap");
-  $(".wlinks [data-voice]").onclick = () => go("voice"); $(".wlinks [data-parent]").onclick = () => go("parent"); $(".wlinks [data-about]").onclick = () => go("about"); { const tw = $("#wt"); if (tw) { tw.style.pointerEvents = "auto"; tw.style.cursor = "pointer"; tw.onclick = () => teacherVideo(tw); } }
+  $(".wlinks [data-voice]").onclick = () => go("voice"); $(".wlinks [data-parent]").onclick = () => go("parent"); $(".wlinks [data-about]").onclick = () => go("about"); { const tw = $("#wt"); if (tw) { tw.style.pointerEvents = "auto"; tw.style.cursor = "pointer"; tw.onclick = () => teacherVideo(tw);
+    try { if (navigator.userActivation && navigator.userActivation.hasBeenActive && !sessionStorage.getItem("mb_greeted")) { sessionStorage.setItem("mb_greeted", "1"); setTimeout(() => { if (document.body.contains(tw)) teacherVideo(tw); }, 700); } } catch (e) {} } }
   { const ab = $(".wlinks [data-adm]"); if (ab) ab.onclick = () => { location.href = "/admin/"; }; }
   $("#wgo").onclick = () => { FX.pop(); stopSpeech(); go(done ? `lesson/${nextW.id}/${nextL.id}` : ""); if (!done) route(); };
 }
@@ -327,6 +335,9 @@ function voice() {
       <ol class="vsteps">${steps.map(s => `<li>${s}</li>`).join("")}</ol>
       ${ios ? "" : `<a class="btn" id="vset" href="intent:#Intent;action=com.android.settings.TTS_SETTINGS;end">⚙️ Open voice settings</a><a class="btn" id="vplay" href="https://play.google.com/store/apps/details?id=com.google.android.tts" target="_blank" rel="noopener">Get “Speech Services by Google”</a>`}
       <p class="foot" style="margin:6px 0 0">Ask a parent to help. The voice is made by your phone, nothing is recorded or sent anywhere.</p></div>`;
+  { const vs = $("#vset"); if (vs) vs.onclick = e => { e.preventDefault(); FX.pop();
+      const tries = ["intent:#Intent;action=com.android.settings.TTS_SETTINGS;end", "intent:#Intent;action=android.speech.tts.engine.INSTALL_TTS_DATA;package=com.google.android.tts;end", "intent:#Intent;action=android.settings.SETTINGS;end"];
+      let k = 0; const go1 = () => { if (document.hidden || k >= tries.length) return; location.href = tries[k++]; setTimeout(go1, 1000); }; go1(); }; }
   $("#vtest").onclick = () => { FX.pop(); const ok = speak("నమస్కారం! నేను మీ టీచరమ్మని. మనం కలిసి తెలుగు నేర్చుకుందాం!"); if (!ok) $(".vstat").textContent = "⚠️ Still no Telugu voice: please follow the steps below"; else setTimeout(() => { $(".vstat").className = "vstat ok"; $(".vstat").textContent = TEV ? "✅ Telugu voice found on this phone" : "🔊 If you heard Telugu, you are all set!"; }, 600); };
 }
 
@@ -494,6 +505,7 @@ function qPool(w, onlyLesson) {
     });
     if (l.type === "gunintham") gunintham(l.base).slice(0, 14).forEach(r => out.push({ ans: r.t, prompt: `Which one is ${l.base} + "${r.s}"?`, art: false, kind: "listen", show: qlisten(), pool: gunintham(l.base).map(x => x.t), say: r.t, pq: PHRASES.q_sound, stim: r.t }));
     if (l.type === "words") l.items.forEach(it => out.push({ ans: it.t, prompt: WMAP[it.k || it.t] ? "Which word is this?" : "Which word means this?", art: !!WMAP[it.k || it.t], show: WMAP[it.k || it.t] ? qpic(it.k || it.t) : qbig(`“${esc(it.en)}”`), pool: l.items.map(x => x.t), small: true, say: it.t, pq: PHRASES.q_word }));
+    if (l.id === "p24") out.slice(-l.items.length).forEach(o => { o.pq = "ఈ బొమ్మలో ఉన్న నెల ఏది?"; o.prompt = "Which month is in this picture?"; });
     if (l.type === "sentences" || l.type === "story") l.items.forEach(it => out.push({ ans: it.t, prompt: "Which one means:", show: `<div class="word" style="font-size:24px">"${esc(it.en)}"</div>`, pool: l.items.map(x => x.t), small: true, two: true, say: it.t, pq: PHRASES.q_mean }));
     if (l.type === "poem") out.push({ ans: l.lines[1], prompt: "What comes next?", show: `<div class="te" style="font-size:20px;font-weight:700">${l.lines[0]}</div>`, pool: w.lessons.filter(x => x.type === "poem").flatMap(x => x.lines.slice(1)), small: true, two: true, pq: PHRASES.q_next });
     if (l.type === "trace") l.items.forEach(t => out.push({ ans: t, prompt: "Find this letter", art: false, kind: "listen", show: qlisten(), pool: l.items, say: t, pq: PHRASES.q_find, stim: t }));
