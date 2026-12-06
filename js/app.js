@@ -149,22 +149,29 @@ function whenSpoken(my, cb, fallback) {
   const tm = setTimeout(() => { if (!started) fin(); }, fallback);
   return () => { done = true; document.removeEventListener("mb-talk-start", st); document.removeEventListener("mb-talk-end", en); clearTimeout(tm); };
 }
-let lastTouch = Date.now(); addEventListener("pointerdown", () => { lastTouch = Date.now(); }, true);
-// repeat `fn` after the child has been idle: first after d1 ms, then once more after d2 ms (stops on any screen change)
-function idleRepeat(my, fn, d1 = 9000, d2 = 12000) {
-  let n = 0;
-  const tick = d => setTimeout(() => {
-    if (my !== tok) return;
-    if (document.body.classList.contains("speaking") || Date.now() - lastTouch < d - 1500) return tick(2500);   // still talking or the child just touched something
-    fn(); if (++n < 2) tick(d2);
-  }, d);
-  const stop = () => { n = 99; };
-  return tick(d1), stop;
+let lastTouch = Date.now(), idleStop = null, idleBlock = -1;
+addEventListener("pointerdown", () => { lastTouch = Date.now(); }, true);
+// Say it again ONLY when the child has really been quiet: first after d1 ms of silence, and at most ONE repeat (never a loop).
+// The clock restarts after anything is spoken/played or touched; any tap on a play button cancels the repeat for this screen (4 Dec: a finished song was followed by the question again, in the background).
+function idleRepeat(my, fn, d1 = 12000) {
+  if (idleBlock === my) return () => {};   // the child already used a play button on this screen: no automatic repeat
+  let done = false, quietSince = Date.now();
+  const stop = () => { done = true; if (idleStop === stop) idleStop = null; };
+  const tick = () => setTimeout(() => {
+    if (done || my !== tok) return;
+    if (document.body.classList.contains("speaking")) { quietSince = Date.now(); return tick(); }       // still talking / a song is playing: wait for the silence after it
+    const quiet = Date.now() - Math.max(lastTouch, quietSince);
+    if (quiet < d1 - 300) return tick();
+    stop(); fn();                                                                                        // one repeat, then silence
+  }, 1500);
+  if (idleStop) idleStop(); idleStop = stop; tick();
+  return stop;
 }
+const cancelIdle = () => { idleBlock = tok; if (idleStop) idleStop(); };
 const frogReady = () => { const n = document.querySelector(".nxt"); if (n && !n.classList.contains("ready")) { n.classList.add("ready"); FX.frog(); } };
 const SPK = `<img class="i1" src="art/ui/btn_spk_off.webp" alt=""><img class="i2" src="art/ui/btn_spk_on.webp" alt="">`;
 const audioBtn = text => text ? `<button class="audio" data-say="${esc(text)}" data-q aria-label="Listen / stop">${SPK}</button>` : "";
-function wireAudio(root) { root.querySelectorAll("[data-say]").forEach(b => b.onclick = e => { e.stopPropagation(); FX.pop(); if (document.body.classList.contains("speaking")) stopSpeech(); else speak(b.dataset.say, b); }); }
+function wireAudio(root) { root.querySelectorAll("[data-say]").forEach(b => b.onclick = e => { e.stopPropagation(); FX.pop(); cancelIdle(); if (document.body.classList.contains("speaking")) stopSpeech(); else speak(b.dataset.say, b); }); }
 const guide = (msg, e) => `<div class="guide"><span class="perch">${ART.chitti(e || "happy")}<img class="branch" src="art/bg/branch.webp" alt="" decoding="async"></span><div class="bubble">${msg}</div></div>`;
 
 // ---------- install (so it feels like an app) ----------
@@ -452,7 +459,7 @@ function lesson(wid, lid) {
     p.innerHTML = pages[i].h + `<span class="pg-no">${i + 1} / ${pages.length}</span>`;
     if (old) { old.classList.add(dir > 0 ? "out-next" : "out-prev"); setTimeout(() => old.remove(), 300); }
     book.appendChild(p);
-    { const nx = document.querySelector(".nxt"); if (nx) nx.classList.remove("ready"); whenSpoken(my, () => { frogReady(); if (pages[i].say) idleRepeat(my, () => speak(pages[i].rep || pages[i].say), 7000, 10000); }, pages[i].say ? 4500 : 900); }
+    { const nx = document.querySelector(".nxt"); if (nx) nx.classList.remove("ready"); whenSpoken(my, () => { frogReady(); if (pages[i].say && !pages[i].poem && String(pages[i].say).length < 70) idleRepeat(my, () => speak(pages[i].rep || pages[i].say), 12000); }, pages[i].say ? 4500 : 900); }
     const ab = p.querySelector(".audio"); const spk = $("#spk"); spk.innerHTML = ab ? ab.outerHTML : ""; if (ab) ab.remove(); wireAudio(spk); wireAudio(p);
     const bub = $("#bub"); bub.textContent = pages[i].b || ""; bub.style.animation = "none"; void bub.offsetWidth; bub.style.animation = "";
     $("#dots").innerHTML = pages.map((_, k) => `<i class="${k <= i ? "on" : ""}"></i>`).join("");
@@ -536,9 +543,9 @@ function exam(wid, onlyLesson) {
     wireAudio(app);
     const myq = tok;
     const playQ = () => speak(q.pq, null, q.stim ? () => speak(q.stim) : null);
-    $("#qplay").onclick = () => { FX.pop(); if (document.body.classList.contains("speaking")) stopSpeech(); else playQ(); };
+    $("#qplay").onclick = () => { FX.pop(); cancelIdle(); if (document.body.classList.contains("speaking")) stopSpeech(); else playQ(); };
     setTimeout(() => { if (myq === tok) playQ(); }, 500);
-    whenSpoken(myq, () => idleRepeat(myq, playQ, 8000, 10000), 5000);
+    whenSpoken(myq, () => idleRepeat(myq, playQ, 14000), 5000);
     const pose = (el, f) => { if (el) { el.src = f; el.dataset.src0 = f; } };
     const mood = e => { const T = $("#qteach"); if (T && T.hasAttribute("data-nolip")) { T.classList.remove("cheerhop"); void T.offsetWidth; if (e === "cheer") { T.classList.add("cheerhop"); setTimeout(() => FX.boing(), 80); }
       if (T.dataset.outfit === "o1") { const jp = e === "cheer" ? "j_clap" : e === "oops" ? "j_encourage" : null; if (jp) { T.src = `art/teacher/${jp}.webp`; setTimeout(() => { if (T.dataset.outfit === "o1") T.src = "art/teacher/o1.webp"; }, 1500); } } } const o = { cheer: "celebrate", oops: "encourage" }[e] || "happy"; pose($("#qowl"), `art/mascot/${o}.webp`); if (!$("#qteach").hasAttribute("data-nolip")) pose($("#qteach"), `art/teacher/${e === "cheer" ? "happy" : "idle"}.webp`); setTimeout(() => { pose($("#qowl"), "art/mascot/happy.webp"); if (!$("#qteach").hasAttribute("data-nolip")) pose($("#qteach"), "art/teacher/idle.webp"); }, 1400); };
