@@ -149,6 +149,18 @@ function whenSpoken(my, cb, fallback) {
   const tm = setTimeout(() => { if (!started) fin(); }, fallback);
   return () => { done = true; document.removeEventListener("mb-talk-start", st); document.removeEventListener("mb-talk-end", en); clearTimeout(tm); };
 }
+// Anything bigger than the board (long poems, stories, big words) is shrunk until it sits INSIDE the board — never cut off (4-6 Dec owner: Vemana shatakam / Uppu kappurambu ran outside)
+function fitPage(pg) {
+  if (!pg || !pg.isConnected) return;
+  for (let pass = 0; pass < 5; pass++) {
+    const hh = pg.scrollHeight, ww = pg.scrollWidth, ch = pg.clientHeight, cw = pg.clientWidth; if (!ch || (hh <= ch + 1 && ww <= cw + 1)) return;
+    const sc = Math.max(0.5, Math.min(ch / hh, cw / ww) * 0.97), els = [pg, ...pg.querySelectorAll("*")];
+    const sizes = els.map(e => parseFloat(getComputedStyle(e).fontSize));
+    els.forEach((e, i) => { if (e.classList.contains("pg-no")) return; e.style.fontSize = (sizes[i] * sc).toFixed(2) + "px"; });
+    pg.querySelectorAll("img").forEach(im => { if (im.classList.contains("fitdone")) return; });
+  }
+}
+const fitSoon = pg => { fitPage(pg); setTimeout(() => fitPage(pg), 350); setTimeout(() => fitPage(pg), 900); };
 let lastTouch = Date.now(), idleStop = null, idleBlock = -1;
 addEventListener("pointerdown", () => { lastTouch = Date.now(); }, true);
 // Say it again ONLY when the child has really been quiet: first after d1 ms of silence, and at most ONE repeat (never a loop).
@@ -458,7 +470,7 @@ function lesson(wid, lid) {
     const p = document.createElement("div"); p.className = "page" + (dir ? (dir > 0 ? " in-next" : " in-prev") : "");
     p.innerHTML = pages[i].h + `<span class="pg-no">${i + 1} / ${pages.length}</span>`;
     if (old) { old.classList.add(dir > 0 ? "out-next" : "out-prev"); setTimeout(() => old.remove(), 300); }
-    book.appendChild(p);
+    book.appendChild(p); fitSoon(p);
     { const nx = document.querySelector(".nxt"); if (nx) nx.classList.remove("ready"); whenSpoken(my, () => { frogReady(); if (pages[i].say && !pages[i].poem && String(pages[i].say).length < 70) idleRepeat(my, () => speak(pages[i].rep || pages[i].say), 12000); }, pages[i].say ? 4500 : 900); }
     const ab = p.querySelector(".audio"); const spk = $("#spk"); spk.innerHTML = ab ? ab.outerHTML : ""; if (ab) ab.remove(); wireAudio(spk); wireAudio(p);
     const bub = $("#bub"); bub.textContent = pages[i].b || ""; bub.style.animation = "none"; void bub.offsetWidth; bub.style.animation = "";
