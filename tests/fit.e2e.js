@@ -23,7 +23,7 @@ const types = process.argv[3] ? process.argv[3].split(',') : null;
         });
         if (!r) break; checked++;
         if (r.out.length) { bad++; console.log(`${W}x${H} ${L.w}/${L.l} (${L.t}) page ${r.no} "${r.txt}" -> ${r.out.join(' | ')}`); }
-        if (r.last) break; await p.click('#next').catch(() => {}); await p.waitForTimeout(680);
+        if (r.last) break; await p.click('#next').catch(() => {}); await p.waitForTimeout(1000);
       }
     }
     await c.close();

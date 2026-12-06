@@ -153,14 +153,16 @@ function whenSpoken(my, cb, fallback) {
 function fitPage(pg) {
   if (!pg || !pg.isConnected) return;
   for (let pass = 0; pass < 5; pass++) {
-    const hh = pg.scrollHeight, ww = pg.scrollWidth, ch = pg.clientHeight, cw = pg.clientWidth; if (!ch || (hh <= ch + 1 && ww <= cw + 1)) return;
-    const sc = Math.max(0.5, Math.min(ch / hh, cw / ww) * 0.97), els = [pg, ...pg.querySelectorAll("*")];
+    let hh = pg.scrollHeight, ww = pg.scrollWidth; const ch = pg.clientHeight, cw = pg.clientWidth, R = pg.getBoundingClientRect();
+    pg.querySelectorAll("*").forEach(e => { if (e.classList.contains("pg-no")) return; const r = e.getBoundingClientRect(); if (!r.width || !r.height) return; hh = Math.max(hh, r.bottom - R.top + 1); ww = Math.max(ww, r.right - R.left + 1); });   // what really hangs over the board edge
+    if (!ch || (hh <= ch + 1 && ww <= cw + 1)) return;
+    const sc = Math.max(0.5, Math.min(ch / hh, cw / ww) * 0.96), els = [pg, ...pg.querySelectorAll("*")];
     const sizes = els.map(e => parseFloat(getComputedStyle(e).fontSize));
-    els.forEach((e, i) => { if (e.classList.contains("pg-no")) return; e.style.fontSize = (sizes[i] * sc).toFixed(2) + "px"; });
+    els.forEach((e, i) => { if (e.classList.contains("pg-no")) return; e.style.setProperty("font-size", Math.max(9, sizes[i] * sc).toFixed(2) + "px", "important"); });   // !important: the board CSS uses !important sizes
     pg.querySelectorAll("img").forEach(im => { if (im.classList.contains("fitdone")) return; });
   }
 }
-const fitSoon = pg => { fitPage(pg); setTimeout(() => fitPage(pg), 350); setTimeout(() => fitPage(pg), 900); };
+const fitSoon = pg => { fitPage(pg); setTimeout(() => fitPage(pg), 350); setTimeout(() => fitPage(pg), 900); setTimeout(() => fitPage(pg), 1500); };
 let lastTouch = Date.now(), idleStop = null, idleBlock = -1;
 addEventListener("pointerdown", () => { lastTouch = Date.now(); }, true);
 // Say it again ONLY when the child has really been quiet: first after d1 ms of silence, and at most ONE repeat (never a loop).
