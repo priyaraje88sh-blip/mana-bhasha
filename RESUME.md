@@ -68,3 +68,9 @@ Owner's order after that: free marketing content by me first (SEO/ads prep), the
 - 6 Dec: fitPage() in js/app.js shrinks any lesson page that is bigger than the board (poems like Uppu kappurambu / Vemana were cut off). tests/fit.e2e.js (needs python3 -m http.server 8777): steps through EVERY page of all lessons; run at 360x640,390x844,810x1080,1366x768 = 687 pages, 0 outside the board. Quiz boards not yet covered by this test.
 - 7 Dec: Razorpay manabhasha.com VERIFIED by owner screenshot ('successfully verified'). Payments open. Real payment test still not done. Owner plan: start marketing AFTER voice is complete; extend course per daily clip quota; later other languages (Hindi/Tamil) in one app with language picker, one Razorpay.
 - 10 Dec: removed the who-is-learning screen (child mode default; Parent corner toggles grown-up). World intro speech once per visit (silent on Back). Ads cost research done (see chat 10 Dec): Meta education CPC ~$1-2, so cold-ad cost per paying customer is probably $35-200 vs $99/yr plan -> test small ($5-10/day for 7-10 days) only after free channels. Voice clips 109/~594.
+
+## FREE MARKETING ROUTINE (10 Dec) — owner approved; no paid ads (Meta account exists but no RuPay-proof; ads paused)
+- Facebook: owner's own profile; posts in groups (TelugusInUSA, Telugu NRI Association London UK approved; Telugu People Group removed his post = no promo). Rule: max 3 new groups/day, same group once a week, read Group rules first. Reminder routine fires daily 11:23 IST with 3 search terms + 3 texts.
+- Pinterest: owner's account, 4 pins posted (family/numbers/days/fruits). Routine Mon/Wed/Fri 11:41 IST: I make 2 new pin images (marketing/pins) + Title/Description/Link as separate copy blocks.
+- Sunday 18:17 IST: weekly results check (sales, comments, removed posts).
+- WhatsApp: owner skipped it for now. Never spend money without his OK. Never put his name/phone screenshots in the repo.
