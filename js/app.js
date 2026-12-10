@@ -270,7 +270,7 @@ function route() {
   document.body.classList.toggle("labpage", v === "voicelab");
   const wbg = (v === "world" || v === "lesson" || v === "exam") && ART.WBG[a] ? `url(/art/bg/world_${a}.webp)` : (!v || v === "welcome") ? "url(/art/bg/bg_home.webp)" : "";   // home/welcome = sunrise meadow; Vowels world keeps the waterfall scene   // each world has its own scenery when the art exists
   if (wbg) document.documentElement.style.setProperty("--bgimg", wbg); else document.documentElement.style.removeProperty("--bgimg");
-  if (!S.who) return onboarding();
+  if (!S.who) { S.who = "kid"; save(); }   // 10 Dec owner: no "who is learning" screen, straight into the course (grown-ups can switch in Parent corner)
   touchStreak();
   ({ world, lesson, exam, plans, cert, about, roadmap, parent, thanks, admin, welcome, voice, voicelab }[v] || welcome)(a, b);
 }
@@ -417,7 +417,7 @@ function world(id) {
     </div>`;
   app.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { const l = w.lessons.find(x => x.id === b.dataset.l); go(canLesson(w, l) ? `lesson/${w.id}/${l.id}` : "plans"); });
   $("[data-exam]").onclick = () => go(unlocked(w) ? "exam/" + w.id : "plans");
-  { const my = ++tok; setTimeout(() => { if (my === tok) speak(`ఇప్పుడు మనం ${w.te} నేర్చుకుందాం.`, null, () => speakEn(w.intro)); }, 600); }
+  { const my = ++tok, key = "mb_wsaid_" + w.id; if (!sessionStorage.getItem(key)) { sessionStorage.setItem(key, "1"); setTimeout(() => { if (my === tok) speak(`ఇప్పుడు మనం ${w.te} నేర్చుకుందాం.`, null, () => speakEn(w.intro)); }, 600); } }   // the world intro is said ONCE per visit to the app, not every time the child comes Back
 }
 
 const enLine = t => t ? "In English: " + String(t).replace(/\s*·.*$/, "") + "." : null;
@@ -799,11 +799,11 @@ function about() {
   app.innerHTML = `<h2>About Mana Bhasha</h2>
     <p class="foot" style="font-size:14px">Mana Bhasha helps children and grown-ups living abroad learn their mother tongue at home. Telugu first — more Indian languages coming.</p>
     ${installBanner()}
-    <div class="row"><button class="btn" data-who>🔁 Switch learner (child / grown-up)</button></div>
+    <div class="row"><button class="btn" data-who>🔁 ${adult() ? "Switch to child mode" : "Switch to grown-up mode"}</button></div>
     <p class="foot">Privacy: no account, no tracking, no child data. Progress is saved only in this browser.</p>
     <p class="foot">Credits: Teacher voice generated with Google Gemini text-to-speech (until it is ready, your phone's voice is used). Font: Noto Sans Telugu (SIL Open Font License). Characters and artwork: created for Mana Bhasha with AI image tools; sounds made in-app.</p>`;
   wireInstall();
-  $("[data-who]").onclick = () => { S.who = null; save(); go(""); };
+  $("[data-who]").onclick = () => { S.who = adult() ? "kid" : "adult"; save(); FX.good(); go(""); };
 }
 
 paintChips();

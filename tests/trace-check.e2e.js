@@ -6,7 +6,7 @@ const srv = http.createServer((q, r) => { let f = path.join(ROOT, decodeURICompo
   fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': mime[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); }).listen(8792);
 const { chromium, devices } = require('playwright');
 (async () => { const b = await chromium.launch(); const c = await b.newContext({ ...devices['Pixel 7'], serviceWorkers: 'block' }); const p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto('http://localhost:8792/?preview'); await p.click('[data-w=kid]'); await p.waitForTimeout(600);
+  await p.goto('http://localhost:8792/?preview'); await p.waitForTimeout(600);
   const lid = await p.evaluate(() => TE.worlds.find(w => w.id === 'chaduvu').lessons[0].id);
   await p.goto('http://localhost:8792/?preview#lesson/chaduvu/' + lid); await p.waitForTimeout(1500);
   const run = (mode) => p.evaluate(mode => { const cv = document.querySelector('#cv'), g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);

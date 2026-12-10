@@ -7,7 +7,7 @@ const srv = http.createServer((q, r) => { let f = path.join(ROOT, decodeURICompo
 const { chromium, devices } = require('playwright');
 (async () => { const [hash, out, sy] = process.argv.slice(2);
   const b = await chromium.launch(); const c = await b.newContext({ ...devices['Pixel 7'], serviceWorkers: 'block' }); const p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto('http://localhost:8779/?preview'); await p.click('[data-w=kid]'); await p.waitForTimeout(500);
+  await p.goto('http://localhost:8779/?preview'); await p.waitForTimeout(500);
   await p.goto('http://localhost:8779/?preview' + hash); await p.waitForTimeout(1300);
   if (sy) { await p.evaluate(y => window.scrollTo(0, +y), sy); await p.waitForTimeout(400); }
   await p.screenshot({ path: out }); console.log(errs); await b.close(); srv.close(); })();

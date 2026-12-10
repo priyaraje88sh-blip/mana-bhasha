@@ -10,7 +10,7 @@ const { chromium, devices } = require('playwright');
 (async () => {
   const b = await chromium.launch(); const c = await b.newContext({ ...devices['Pixel 7'], serviceWorkers: 'block' }); const p = await c.newPage();
   let bad = 0, checked = 0;
-  await p.goto('http://localhost:8785/?preview'); await p.click('[data-w=kid]'); await p.waitForTimeout(500);
+  await p.goto('http://localhost:8785/?preview'); await p.waitForTimeout(500);
   const worlds = await p.evaluate(() => TE.worlds.map(w => w.id));
   for (const w of worlds) {
     await p.goto('http://localhost:8785/?preview#exam/' + w); await p.waitForTimeout(900);

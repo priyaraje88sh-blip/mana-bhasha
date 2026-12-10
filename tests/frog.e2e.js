@@ -6,7 +6,7 @@ const srv = http.createServer((q, r) => { let f = path.join(ROOT, decodeURICompo
   fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': mime[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); }).listen(8789);
 const { chromium, devices } = require('playwright');
 (async () => { const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] }); const c = await b.newContext({ ...devices['Pixel 7'], serviceWorkers: 'block' }); const p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto('http://localhost:8789/?preview'); await p.click('[data-w=kid]'); await p.waitForTimeout(600);
+  await p.goto('http://localhost:8789/?preview'); await p.waitForTimeout(600);
   // simulated "speech": fake speak by firing the same events the app uses, to test timing logic deterministically
   await p.goto('http://localhost:8789/?preview#world/achulu'); await p.waitForTimeout(500); await p.click('[data-l]'); await p.waitForTimeout(300);
   const vis = () => p.evaluate(() => { const f = document.querySelector('.nxt .frog'); return !!f && getComputedStyle(f).display !== 'none'; });

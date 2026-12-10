@@ -10,7 +10,7 @@ const { chromium, devices } = require('playwright');
 (async () => {
   const b = await chromium.launch(); const c = await b.newContext({ ...devices['Pixel 7'], serviceWorkers: 'block' }); const p = await c.newPage(); const errs = [];
   p.on('pageerror', e => errs.push(e.message));
-  await p.goto('http://localhost:8780/?preview'); await p.click('[data-w=kid]'); await p.waitForTimeout(500);
+  await p.goto('http://localhost:8780/?preview'); await p.waitForTimeout(500);
   await p.goto('http://localhost:8780/?preview#world/achulu'); await p.waitForTimeout(600); await p.click('[data-l]'); await p.waitForTimeout(1500);
   let maxPages = 0;
   for (let i = 0; i < 12; i++) {

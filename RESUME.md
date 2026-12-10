@@ -1,3 +1,4 @@
+> FIRST read design/DESIGN_MEMORY.md (how the app looks, art pipeline, voice rules, tests). It is the compact memory of all design decisions.
 # RESUME — read THIS first (short). Full old history: design/archive/MEMORY_FULL_2026-12-03.md (do NOT read unless needed)
 Updated 3 Dec 2026. Project = "మన భాష / Mana Bhasha" Telugu-learning PWA. Repo = this one only (Raji-video-editing, mana-pathakalu = other projects: NEVER touch, never mention in this chat).
 
@@ -66,3 +67,4 @@ Owner's order after that: free marketing content by me first (SEO/ads prep), the
 - 6 Dec: idleRepeat rewritten: ONE repeat only after 12s (lesson) / 14s (quiz) of real silence, clock restarts after speech/song/touch, never on song pages or long text, any play-button tap cancels it for that screen (owner heard questions repeating after a song ended). tests/repeat.e2e.js now checks exactly-1-repeat, silent after play tap, silent on song page.
 - 6 Dec: fitPage() in js/app.js shrinks any lesson page that is bigger than the board (poems like Uppu kappurambu / Vemana were cut off). tests/fit.e2e.js (needs python3 -m http.server 8777): steps through EVERY page of all lessons; run at 360x640,390x844,810x1080,1366x768 = 687 pages, 0 outside the board. Quiz boards not yet covered by this test.
 - 7 Dec: Razorpay manabhasha.com VERIFIED by owner screenshot ('successfully verified'). Payments open. Real payment test still not done. Owner plan: start marketing AFTER voice is complete; extend course per daily clip quota; later other languages (Hindi/Tamil) in one app with language picker, one Razorpay.
+- 10 Dec: removed the who-is-learning screen (child mode default; Parent corner toggles grown-up). World intro speech once per visit (silent on Back). Ads cost research done (see chat 10 Dec): Meta education CPC ~$1-2, so cold-ad cost per paying customer is probably $35-200 vs $99/yr plan -> test small ($5-10/day for 7-10 days) only after free channels. Voice clips 109/~594.

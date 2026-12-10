@@ -11,7 +11,7 @@ const { chromium, devices } = require('playwright');
   const b = await chromium.launch(); const c = await b.newContext({ ...devices['Pixel 7'], serviceWorkers: 'block' }); const p = await c.newPage(); const errs = [];
   p.on('pageerror', e => errs.push(e.message));
   const stub = () => p.evaluate(() => { window.__mbsay = []; });
-  await p.goto('http://localhost:8791/?preview'); await p.click('[data-w=kid]'); await p.waitForTimeout(800);
+  await p.goto('http://localhost:8791/?preview'); await p.waitForTimeout(800);
   await p.goto('http://localhost:8791/?preview#world/achulu'); await p.waitForTimeout(500); await stub(); await p.click('[data-l]'); await p.waitForTimeout(40000);
   const lesson = await p.evaluate(() => window.__mbsay); const rep = lesson.filter(x => x === lesson[0]).length;
   console.log('lesson idle: teacher spoke', lesson.length, 'times; first word said', rep, 'times (want exactly 2: once + ONE repeat) ->', rep === 2 ? 'OK' : 'FAIL');

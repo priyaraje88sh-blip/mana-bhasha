@@ -7,7 +7,7 @@ const srv = http.createServer((q, r) => { let f = path.join(ROOT, decodeURICompo
 const { chromium, devices } = require('playwright');
 (async () => { const [w, li, pi, out] = process.argv.slice(2);
   const b = await chromium.launch(); const c = await b.newContext({ ...devices['Pixel 7'], serviceWorkers: 'block' }); const p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto('http://localhost:8778/?preview'); await p.click('[data-w=kid]'); await p.waitForTimeout(500);
+  await p.goto('http://localhost:8778/?preview'); await p.waitForTimeout(500);
   const lid = await p.evaluate(([w, li]) => TE.worlds.find(x => x.id === w).lessons[+li].id, [w, li]);
   await p.goto(`http://localhost:8778/?preview#lesson/${w}/${lid}`); await p.waitForTimeout(1200);
   for (let i = 0; i < +pi; i++) { await p.click('#next'); await p.waitForTimeout(900); }

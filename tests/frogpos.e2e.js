@@ -11,7 +11,7 @@ const { chromium, devices } = require('playwright');
     const probe = async (btnSel, label) => { await p.evaluate(() => document.querySelectorAll('.nxt').forEach(n => n.classList.add('ready'))); await p.waitForTimeout(450);
       const r = await p.evaluate(sel => { const f = document.querySelector('.nxt .frog'), bt = document.querySelector(sel); if (!f || !bt) return null; const a = f.getBoundingClientRect(), z = bt.getBoundingClientRect(); return { gap: Math.round(z.top - a.bottom), dx: Math.round(Math.abs((a.left + a.right) / 2 - (z.left + z.right) / 2)), w: Math.round(z.width) }; }, btnSel);
       const good = r && r.gap > -30 && r.gap < 24 && r.dx < r.w; ok = ok && !!good; console.log(dev, label, JSON.stringify(r), good ? 'OK' : 'BAD'); };
-    await p.goto('http://localhost:8790/?preview'); await p.click('[data-w=kid]'); await p.waitForTimeout(800);
+    await p.goto('http://localhost:8790/?preview'); await p.waitForTimeout(800);
     await probe('#wgo', 'welcome Start');
     await p.goto('http://localhost:8790/?preview#world/achulu'); await p.waitForTimeout(600); await p.click('[data-l]'); await p.waitForTimeout(1200);
     await probe('#next', 'lesson Next');

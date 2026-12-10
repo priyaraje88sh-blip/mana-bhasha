@@ -7,7 +7,7 @@ const srv = http.createServer((q, r) => { let f = path.join(ROOT, decodeURICompo
 const { chromium, devices } = require('playwright');
 (async () => { const b = await chromium.launch(); const c = await b.newContext({ ...devices['Pixel 7'], serviceWorkers: 'block' }); const p = await c.newPage();
   const cdp = await c.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 });
-  await p.goto('http://localhost:8782/?preview'); await p.click('[data-w=kid]'); await p.waitForTimeout(800);
+  await p.goto('http://localhost:8782/?preview'); await p.waitForTimeout(800);
   await p.goto('http://localhost:8782/?preview#world/hallulu'); await p.waitForTimeout(900); await p.click('[data-l]');
   for (let t = 0; t < 3; t++) { await p.waitForTimeout(450);
     console.log(t * 450 + 450, 'ms', await p.evaluate(() => { const g = s => { const e = document.querySelector(s); return e ? (+getComputedStyle(e).opacity).toFixed(2) : '-'; };

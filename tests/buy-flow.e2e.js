@@ -15,7 +15,7 @@ const { chromium, devices } = require('playwright');
   await p.route('https://checkout.razorpay.com/v1/checkout.js', r => r.fulfill({ contentType: 'text/javascript', body:
     'window.Razorpay = class { constructor(o){this.o=o;} on(){} open(){ window.__opts=this.o; this.o.handler({razorpay_order_id:this.o.order_id,razorpay_payment_id:"pay_FAKEPAYMENT01",razorpay_signature:"s"}); } };' }));
   const U = 'http://localhost:8765/';
-  await p.goto(U); await p.click('[data-w=kid]'); await p.waitForTimeout(500);
+  await p.goto(U); await p.waitForTimeout(500);
   // before paying: 2nd lesson is locked -> plans page
   await p.goto(U + '#world/padalu'); await p.waitForTimeout(400);
   console.log('locked lessons before:', await p.$$eval('.lesson.lockd', e => e.length));
